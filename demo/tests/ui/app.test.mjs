@@ -7,6 +7,7 @@ import { boot, flush, READY, RESULTS, audioBuffer, feed, key } from "./harness.m
 const click = (app, sel) => app.$(sel).dispatchEvent(new app.w.MouseEvent("click", { bubbles: true, detail: 1 }));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const searchRoute = { "POST /api/search": { status: 200, body: RESULTS() } };
+const mic = (deviceId, label = deviceId) => ({ kind: "audioinput", deviceId, label });
 const file = (name = "boom.wav") => ({ name, arrayBuffer: async () => new ArrayBuffer(8) });
 
 function dragEvent(app, type, files = true) {
@@ -521,6 +522,152 @@ test("recording stops by itself after 15 seconds and trims a long history", asyn
   app.close();
 });
 
+test("the system-default alias beats the browser mic and follows OS input changes", async () => {
+  const app = await boot({ routes: searchRoute, options: {
+    micDevices: [mic("teams"), mic("iphone"), mic("default", "Default: MacBook"), mic("macbook"), mic("headset")],
+    browserMicId: "iphone", systemMicId: "macbook",
+  } });
+  await app.w.startRecording();
+  assert.equal(app.mic.requests[0].audio.deviceId.exact, "default");
+  assert.equal(app.mic.streams[0].actualDeviceId, "macbook");
+  app.w.stopRecording(true);
+  app.mic.systemDeviceId = "headset";
+  await app.w.startRecording();
+  assert.equal(app.mic.requests[1].audio.deviceId.exact, "default");
+  assert.equal(app.mic.streams[1].actualDeviceId, "headset");
+  app.w.stopRecording(true);
+  app.close();
+});
+
+test("the first enumerated input is the system-default fallback without a default alias", async () => {
+  const app = await boot({ options: { micDevices: [mic("macbook"), mic("browser-choice"), mic("headset")], browserMicId: "browser-choice" } });
+  await app.w.startRecording();
+  assert.equal(app.mic.requests[0].audio.deviceId.exact, "macbook");
+  assert.equal(app.mic.streams[0].actualDeviceId, "macbook");
+  app.w.stopRecording(true);
+  app.mic.devices = [mic("headset"), mic("macbook"), mic("browser-choice")];
+  await app.w.startRecording();
+  assert.equal(app.mic.requests[1].audio.deviceId.exact, "headset");
+  assert.equal(app.mic.streams[1].actualDeviceId, "headset");
+  app.w.stopRecording(true);
+  app.close();
+});
+
+test("first-use permission is followed by exact system-mic selection", async () => {
+  const app = await boot({ options: {
+    micDevices: [mic("browser-choice"), mic("default"), mic("macbook")],
+    browserMicId: "browser-choice", systemMicId: "macbook", hideMicIdsUntilPermission: true,
+  } });
+  await app.w.startRecording();
+  assert.equal(app.mic.requests.length, 2);
+  assert.equal(app.mic.requests[0].audio.deviceId, undefined);
+  assert.equal(app.mic.requests[1].audio.deviceId.exact, "default");
+  assert.equal(app.mic.streams[0].track.readyState, "ended");
+  assert.equal(app.mic.streams[1].actualDeviceId, "macbook");
+  assert.equal(app.ev("S.rec.stream"), app.mic.streams[1]);
+  app.w.stopRecording(true);
+  app.close();
+});
+
+test("first-use permission stream is reused when it is already the concrete system default", async () => {
+  const app = await boot({ options: {
+    micDevices: [mic("macbook"), mic("browser-choice")],
+    browserMicId: "macbook", hideMicIdsUntilPermission: true,
+  } });
+  await app.w.startRecording();
+  assert.equal(app.mic.requests.length, 1);
+  assert.equal(app.ev("S.rec.stream"), app.mic.streams[0]);
+  assert.equal(app.mic.streams[0].track.readyState, "live");
+  app.w.stopRecording(true);
+  assert.equal(app.mic.streams[0].track.readyState, "ended");
+  app.close();
+});
+
+test("a missing selected device is re-enumerated and retried", async () => {
+  const app = await boot({ options: {
+    micDevices: [mic("removed"), mic("browser-choice")],
+    micFailures: [{ name: "NotFoundError", devicesAfter: [mic("new-default"), mic("browser-choice")] }],
+  } });
+  await app.w.startRecording();
+  assert.deepEqual(app.mic.requests.map((r) => r.audio.deviceId.exact), ["removed", "new-default"]);
+  assert.equal(app.mic.streams[0].actualDeviceId, "new-default");
+  app.w.stopRecording(true);
+  app.close();
+});
+
+test("a still-missing system default is reported instead of using the stale mic", async () => {
+  const app = await boot({ options: {
+    micDevices: [mic("removed"), mic("browser-choice")],
+    micFailures: [{ name: "NotFoundError", devicesAfter: [] }],
+  } });
+  await app.w.startRecording();
+  assert.equal(app.mic.requests.length, 1);
+  assert.equal(app.mic.streams.length, 0);
+  assert.match(app.$("#notice").textContent, /system default microphone/i);
+  app.close();
+});
+
+test("a refreshed device that also fails to open is not silently replaced", async () => {
+  const app = await boot({ options: {
+    micDevices: [mic("removed"), mic("browser-choice")],
+    micFailures: [
+      { name: "NotFoundError", devicesAfter: [mic("new-default")] },
+      { name: "NotFoundError" },
+    ],
+  } });
+  await app.w.startRecording();
+  assert.deepEqual(app.mic.requests.map((r) => r.audio.deviceId.exact), ["removed", "new-default"]);
+  assert.equal(app.mic.streams.length, 0);
+  assert.match(app.$("#notice").textContent, /system default microphone/i);
+  app.close();
+});
+
+test("if the browser still hides device IDs after permission, the permission stream is recorded", async () => {
+  const app = await boot({ options: {
+    micDevices: [mic("browser-choice"), mic("default")],
+    browserMicId: "browser-choice", hideMicIdsUntilPermission: true, hideMicIdsAfterPermission: true,
+  } });
+  await app.w.startRecording();
+  assert.equal(app.mic.requests.length, 1);
+  assert.equal(app.ev("S.rec.stream"), app.mic.streams[0]);
+  assert.equal(app.mic.streams[0].track.readyState, "live");
+  app.w.stopRecording(true);
+  assert.equal(app.mic.streams[0].track.readyState, "ended");
+  app.close();
+});
+
+test("without device enumeration the browser's default mic is used", async () => {
+  const app = await boot({ options: { micDevices: [mic("macbook")], browserMicId: "macbook" } });
+  app.ev("delete navigator.mediaDevices.enumerateDevices");
+  await app.w.startRecording();
+  assert.equal(app.mic.requests.length, 1);
+  assert.equal(app.mic.requests[0].audio.deviceId, undefined);
+  assert.equal(app.ev("S.rec.stream"), app.mic.streams[0]);
+  app.w.stopRecording(true);
+  app.close();
+});
+
+test("a microphone held by another app gets its own message", async () => {
+  const app = await boot({ options: { micDevices: [mic("macbook")], micFailures: [{ name: "NotReadableError" }] } });
+  await app.w.startRecording();
+  assert.equal(app.mic.streams.length, 0);
+  assert.match(app.$("#notice").textContent, /in use by another app/i);
+  app.close();
+});
+
+test("microphone denial after permission bootstrap stops its temporary stream", async () => {
+  const app = await boot({ options: {
+    micDevices: [mic("browser-choice"), mic("default"), mic("macbook")],
+    browserMicId: "browser-choice", hideMicIdsUntilPermission: true,
+    micFailures: [null, { name: "NotAllowedError" }],
+  } });
+  await app.w.startRecording();
+  assert.equal(app.mic.streams.length, 1);
+  assert.equal(app.mic.streams[0].track.readyState, "ended");
+  assert.match(app.$("#notice").textContent, /access was denied/i);
+  app.close();
+});
+
 test("the microphone may be missing or denied", async () => {
   const none = await boot({ options: { noMic: true } });
   await none.w.startRecording();
@@ -528,7 +675,7 @@ test("the microphone may be missing or denied", async () => {
   none.close();
   const denied = await boot({ options: { micDenied: true } });
   await denied.w.startRecording();
-  assert.match(denied.$("#notice").textContent, /denied/);
+  assert.match(denied.$("#notice").textContent, /access was denied/i);
   denied.ev("S.online = false");
   await denied.w.startRecording();
   denied.close();

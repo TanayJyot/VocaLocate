@@ -140,10 +140,43 @@ export async function boot({ routes = {}, status = READY(), storage = {}, option
   }
   w.AudioContext = FakeCtx;
   w.AudioWorkletNode = class { constructor() { const n = node(); Object.assign(this, n); app.worklet = this; } };
+  const micState = {
+    devices: (options.micDevices || [{ kind: "audioinput", deviceId: "default", label: "System default" }]).map((d) => ({ ...d })),
+    systemDeviceId: options.systemMicId || "system-default",
+    browserDeviceId: options.browserMicId || "browser-default",
+    visible: !options.hideMicIdsUntilPermission,
+    requests: [], streams: [],
+  };
+  app.mic = micState;
   if (options.noMic) Object.defineProperty(w.navigator, "mediaDevices", { configurable: true, value: undefined });
   else Object.defineProperty(w.navigator, "mediaDevices", {
     configurable: true,
-    value: { getUserMedia: async () => { if (options.micDenied) throw new Error("denied"); return { getTracks: () => [{ stop() { app.trackStopped = true; } }] }; } },
+    value: {
+      enumerateDevices: async () => micState.devices.map((d) => micState.visible && !options.hideMicIdsAfterPermission ? { ...d } : { kind: d.kind, deviceId: "", label: "" }),
+      getUserMedia: async (constraints = {}) => {
+        micState.requests.push(constraints);
+        if (options.micDenied) { const e = new Error("denied"); e.name = "NotAllowedError"; throw e; }
+        const failure = options.micFailures?.shift();
+        if (failure) {
+          if (failure.devicesAfter) micState.devices = failure.devicesAfter.map((d) => ({ ...d }));
+          const e = new Error(failure.name); e.name = failure.name; throw e;
+        }
+        const audio = constraints.audio;
+        const requestedId = audio && typeof audio === "object" ? audio.deviceId?.exact : undefined;
+        const deviceId = requestedId ?? micState.browserDeviceId;
+        const available = micState.devices.some((d) => d.kind === "audioinput" && (deviceId === "default" ? d.deviceId === "default" : d.deviceId === deviceId));
+        if (!available) { const e = new Error("microphone not found"); e.name = "NotFoundError"; throw e; }
+        micState.visible = true;
+        const track = {
+          readyState: "live",
+          getSettings: () => ({ deviceId }),
+          stop() { this.readyState = "ended"; app.trackStopped = true; },
+        };
+        const stream = { getTracks: () => [track], getAudioTracks: () => [track], track, actualDeviceId: deviceId === "default" ? micState.systemDeviceId : deviceId };
+        micState.streams.push(stream);
+        return stream;
+      },
+    },
   });
 
   open.add(app);
