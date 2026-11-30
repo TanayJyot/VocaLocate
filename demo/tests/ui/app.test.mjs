@@ -185,7 +185,8 @@ test("the bar and progress strip describe each library state", async () => {
   const show = async (libs) => { app.set("GET /api/status", { status: 200, body: { ...READY(), libraries: libs } }); await app.w.poll(); };
   await show([{ ...scanning, name: "SFX" }]);
   assert.equal(app.$("#lib-sub").textContent, "Scanning 5 files…");
-  assert.match(app.$("#strip-text").textContent, /Scanning 5 files\. Search opens/);
+  assert.match(app.$("#strip-text").textContent, /Scanning 5 files\./);
+  assert.doesNotMatch(app.$("#strip-text").textContent, /Search opens/);
   await show([{ name: "SFX", state: "queued", roots: ["x"], message: "waiting for the GPU" }]);
   assert.equal(app.$("#lib-sub").textContent, "Indexing");
   assert.match(app.$("#strip-text").textContent, /Waiting for the GPU\./);
@@ -365,9 +366,12 @@ test("search waits for a library or model, retries on 503 and queues the latest 
   const st = { ...READY(), libraries: [{ name: "SFX", state: "indexing", roots: ["D:\\SFX"] }] };
   let n = 0;
   const app = await boot({ status: st, routes: { "POST /api/search": () => (++n === 1 ? { status: 503, body: { error: "warming up" } } : { status: 200, body: RESULTS() }) } });
+  assert.match(app.$("#r-empty").textContent, /Indexing SFX…/);
+  assert.match(app.$("#r-empty").textContent, /record or upload a vocal imitation/i);
   app.w.chooseExample(READY().examples[0]);
   await flush();
-  assert.match(app.$("#notice").textContent, /runs as soon as the library's first model is ready/);
+  assert.match(app.$("#notice").textContent, /vocal imitation is ready/i);
+  assert.match(app.$("#r-empty").textContent, /search will start automatically when the library is ready/i);
   app.set("GET /api/status", { status: 200, body: READY() });
   await app.w.poll();
   await flush();
@@ -398,6 +402,33 @@ test("without a library a query asks the user to add one", async () => {
   assert.match(app.$("#r-empty").textContent, /No library selected/);
   app.w.requestSearch.call(null);
   app.ev("S.query = null"); app.w.requestSearch();
+  app.close();
+});
+
+test("indexing failures explain the error for a waiting or newly selected query", async () => {
+  const pending = { ...READY(), libraries: [{ name: "SFX", roots: ["/sfx"], state: "scanning", models_ready: [] }] };
+  const app = await boot({ status: pending });
+  app.w.openDrawer();
+  await app.w.chooseExample(READY().examples[0]);
+  assert.match(app.$("#notice").textContent, /vocal imitation is ready/i);
+
+  // A library can fail after a query has already been queued.
+  const failed = { ...pending, libraries: [{ ...pending.libraries[0], state: "error", message: "disk unavailable" }] };
+  app.set("GET /api/status", { status: 200, body: failed });
+  await app.w.poll();
+  assert.match(app.$("#notice").textContent, /couldn't index SFX: disk unavailable/i);
+  assert.match(app.$("#r-empty").textContent, /disk unavailable/i);
+  assert.equal(app.ev("S.waiting"), false);
+  assert.equal(app.calls.filter(c => c.url === "/api/search").length, 0);
+
+  // A new query against an already-failed library must report the same failure.
+  app.w.requestSearch();
+  assert.match(app.$("#notice").textContent, /couldn't index SFX: disk unavailable/i);
+  const noMessage = { ...failed, libraries: [{ ...failed.libraries[0], message: "" }] };
+  app.set("GET /api/status", { status: 200, body: noMessage });
+  await app.w.poll();
+  app.w.requestSearch();
+  assert.match(app.$("#notice").textContent, /try rescanning/i);
   app.close();
 });
 
@@ -593,7 +624,7 @@ test("the drawer lists libraries and switches, rescans and removes them", async 
   app.$("[data-k='remove-Foley']").click();
   await flush();
   assert.ok(app.calls.some((c) => c.method === "DELETE"));
-  assert.equal(app.ev("S.lib"), "");
+  assert.equal(app.ev("S.lib"), "SFX"); // falls back to the remaining library right away
   // Escape and a click outside close the drawer.
   key(app, { key: "Escape" });
   assert.equal(app.$("#drawer").hidden, true);
