@@ -1,0 +1,3826 @@
+{
+  "_meta": {
+    "llm": "Qwen/Qwen2.5-3B-Instruct",
+    "prompt": "combined_text_hint_instruction.txt",
+    "n": 217,
+    "retried": 0,
+    "fallbacks": 0,
+    "no_acoustic_keywords": 0
+  },
+  "qvim_dev:Birds/Bird Noise-10.wav": {
+    "literal_acoustic": "birds bird noise, high-pitched, clear, melodic",
+    "combined": "High-pitched, clear, melodic bird noise",
+    "_fields": {
+      "sound_category": "birds",
+      "additional_literal_descriptors": "bird noise",
+      "acoustic_keywords": [
+        "high-pitched",
+        "clear",
+        "melodic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Birds making a bird noise.\", \"combined_text_hint\": \"High-pitched, clear, melodic bird noise\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, clear, melodic"
+  },
+  "qvim_dev:Birds/BirdNoise-4.wav": {
+    "literal_acoustic": "birds bird noise, high-pitched, rapid, continuous, sharp, metallic",
+    "combined": "High-pitched, rapid, continuous, sharp, metallic bird noise.",
+    "_fields": {
+      "sound_category": "birds",
+      "additional_literal_descriptors": "bird noise",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "continuous",
+        "sharp",
+        "metallic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Bird noise.\", \"combined_text_hint\": \"High-pitched, rapid, continuous, sharp, metallic bird noise.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, continuous, sharp, metallic"
+  },
+  "qvim_dev:Birds/BirdNoise-6.wav": {
+    "literal_acoustic": "birds bird noise, high-pitched, rapid, continuous, clear, natural",
+    "combined": "High-pitched rapid continuous clear bird noise",
+    "_fields": {
+      "sound_category": "birds",
+      "additional_literal_descriptors": "bird noise",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "continuous",
+        "clear",
+        "natural"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Birds making a bird noise.\", \"combined_text_hint\": \"High-pitched rapid continuous clear bird noise\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, continuous, clear, natural"
+  },
+  "qvim_dev:Birds/agapornis chirping 2.wav": {
+    "literal_acoustic": "birds agapornis chirping, high-pitched, sharp, rapid, staccato, metallic",
+    "combined": "Agapornis bird chirping with high-pitched, sharp, rapid, staccato, metallic tones.",
+    "_fields": {
+      "sound_category": "birds",
+      "additional_literal_descriptors": "agapornis chirping",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sharp",
+        "rapid",
+        "staccato",
+        "metallic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Agapornis bird chirping.\", \"combined_text_hint\": \"Agapornis bird chirping with high-pitched, sharp, rapid, staccato, metallic tones.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sharp, rapid, staccato, metallic"
+  },
+  "qvim_dev:Birds/amb-bird-chirping-001.flac.wav": {
+    "literal_acoustic": "birds amb bird chirping, high-pitched, sharp, rapid, squeaky, staccato",
+    "combined": "Birds chirping with high-pitched, sharp, rapid, squeaky, staccato notes.",
+    "_fields": {
+      "sound_category": "birds",
+      "additional_literal_descriptors": "amb bird chirping",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sharp",
+        "rapid",
+        "squeaky",
+        "staccato"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Birds chirping.\", \"combined_text_hint\": \"Birds chirping with high-pitched, sharp, rapid, squeaky, staccato notes.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sharp, rapid, squeaky, staccato"
+  },
+  "qvim_dev:BreakingGlass/Bones Breaking.wav": {
+    "literal_acoustic": "breaking glass bones, sharp, high-pitched, rapid, brittle, percussive",
+    "combined": "Breaking glass near bones with a sharp, high-pitched, rapid, brittle, percussive sound.",
+    "_fields": {
+      "sound_category": "breaking glass",
+      "additional_literal_descriptors": "bones",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "rapid",
+        "brittle",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Breaking glass near bones.\", \"combined_text_hint\": \"Breaking glass near bones with a sharp, high-pitched, rapid, brittle, percussive sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, rapid, brittle, percussive"
+  },
+  "qvim_dev:BreakingGlass/Break Mirror003.wav": {
+    "literal_acoustic": "breaking glass break, loud, sharp, high-pitched, brief, metallic",
+    "combined": "Glass breaking with a loud, sharp, high-pitched, brief metallic sound.",
+    "_fields": {
+      "sound_category": "breaking glass",
+      "additional_literal_descriptors": "break",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Glass breaking.\", \"combined_text_hint\": \"Glass breaking with a loud, sharp, high-pitched, brief metallic sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, high-pitched, brief, metallic"
+  },
+  "qvim_dev:BreakingGlass/Breaking Glass Jar on Cement.wav": {
+    "literal_acoustic": "breaking glass jar on cement, sharp, high-pitched, brief, metallic, impact",
+    "combined": "A jar breaking on cement with a sharp, high-pitched, brief metallic impact sound.",
+    "_fields": {
+      "sound_category": "breaking glass",
+      "additional_literal_descriptors": "jar on cement",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "impact"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A jar breaking on cement.\", \"combined_text_hint\": \"A jar breaking on cement with a sharp, high-pitched, brief metallic impact sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief, metallic, impact"
+  },
+  "qvim_dev:BreakingGlass/Breaking ice.wav": {
+    "literal_acoustic": "breaking glass ice, sharp, high-pitched, rapid, brittle, transient",
+    "combined": "Breaking ice with glass, sharp high-pitched rapid brittle transient",
+    "_fields": {
+      "sound_category": "breaking glass",
+      "additional_literal_descriptors": "ice",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "rapid",
+        "brittle",
+        "transient"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Breaking ice with glass.\", \"combined_text_hint\": \"Breaking ice with glass, sharp high-pitched rapid brittle transient\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, rapid, brittle, transient"
+  },
+  "qvim_dev:BreakingGlass/break05.wav": {
+    "literal_acoustic": "breaking glass, sharp, high-pitched, brief, metallic, transient",
+    "combined": "Breaking glass with a sharp, high-pitched, brief, metallic, transient sound.",
+    "_fields": {
+      "sound_category": "breaking glass",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "transient"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Breaking glass.\", \"combined_text_hint\": \"Breaking glass with a sharp, high-pitched, brief, metallic, transient sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief, metallic, transient"
+  },
+  "qvim_dev:CarHorn/05 Horn.wav": {
+    "literal_acoustic": "car horn, high-pitched, sharp, brief, metallic, percussive",
+    "combined": "A high-pitched, sharp, brief, metallic, percussive car horn.",
+    "_fields": {
+      "sound_category": "car horn",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sharp",
+        "brief",
+        "metallic",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A car horn.\", \"combined_text_hint\": \"A high-pitched, sharp, brief, metallic, percussive car horn.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sharp, brief, metallic, percussive"
+  },
+  "qvim_dev:CarHorn/Car Horn Honk.wav": {
+    "literal_acoustic": "car horn honk, high-pitched, sharp, metallic, brief, percussive",
+    "combined": "A car horn honks with a high-pitched, sharp, metallic, brief, and percussive sound.",
+    "_fields": {
+      "sound_category": "car horn",
+      "additional_literal_descriptors": "honk",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sharp",
+        "metallic",
+        "brief",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A car horn honks.\", \"combined_text_hint\": \"A car horn honks with a high-pitched, sharp, metallic, brief, and percussive sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sharp, metallic, brief, percussive"
+  },
+  "qvim_dev:CarHorn/Car horn alarm.wav": {
+    "literal_acoustic": "car horn alarm, loud, high-pitched, continuous",
+    "combined": "A car horn sounding an alarm with a loud high-pitched continuous tone.",
+    "_fields": {
+      "sound_category": "car horn",
+      "additional_literal_descriptors": "alarm",
+      "acoustic_keywords": [
+        "loud",
+        "high-pitched",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A car horn sounding an alarm.\", \"combined_text_hint\": \"A car horn sounding an alarm with a loud high-pitched continuous tone.\" }",
+    "_fallback": false,
+    "acoustic": "loud, high-pitched, continuous"
+  },
+  "qvim_dev:CarHorn/boedie_alfa_romeo_MiTo_honking_car_horn.wav": {
+    "literal_acoustic": "car horn boedie alfa romeo mi to honking, loud, sharp, metallic, high-pitched, brief",
+    "combined": "A Boedie Alfa Romeo Mi To car horn honking loudly with a sharp, metallic, high-pitched sound and a brief duration.",
+    "_fields": {
+      "sound_category": "car horn",
+      "additional_literal_descriptors": "boedie alfa romeo mi to honking",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A car horn from a Boedie Alfa Romeo Mi To honking.\", \"combined_text_hint\": \"A Boedie Alfa Romeo Mi To car horn honking loudly with a sharp, metallic, high-pitched sound and a brief duration.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, metallic, high-pitched, brief"
+  },
+  "qvim_dev:CarHorn/car horn honking.wav": {
+    "literal_acoustic": "car horn honking, loud, high-pitched, sharp, brief, metallic",
+    "combined": "A car horn honking with a loud, high-pitched, sharp, brief, metallic sound.",
+    "_fields": {
+      "sound_category": "car horn",
+      "additional_literal_descriptors": "honking",
+      "acoustic_keywords": [
+        "loud",
+        "high-pitched",
+        "sharp",
+        "brief",
+        "metallic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A car horn honking.\", \"combined_text_hint\": \"A car horn honking with a loud, high-pitched, sharp, brief, metallic sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, high-pitched, sharp, brief, metallic"
+  },
+  "qvim_dev:Crumple/FOLYProp_Coffee Bag Crumple Handle_PSE_GEN4_Ol6Pp.wav": {
+    "literal_acoustic": "crumple coffee bag handle, crinkling, rustling, high-frequency, continuous, close-mic",
+    "combined": "A coffee bag handle crumples with crinkling, rustling, high-frequency sounds and a continuous close-mic quality.",
+    "_fields": {
+      "sound_category": "crumple",
+      "additional_literal_descriptors": "coffee bag handle",
+      "acoustic_keywords": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A coffee bag handle crumples.\", \"combined_text_hint\": \"A coffee bag handle crumples with crinkling, rustling, high-frequency sounds and a continuous close-mic quality.\" }",
+    "_fallback": false,
+    "acoustic": "crinkling, rustling, high-frequency, continuous, close-mic"
+  },
+  "qvim_dev:Crumple/GOREMisc_Ribs Unwrap Removing from Hunk of Beef_PSE_OCX_IZfk3.wav": {
+    "literal_acoustic": "crumple ribs unwrap removing from hunk of beef, crinkling, rustling, high-frequency, continuous, close-mic",
+    "combined": "Ribs crumple and unwrap from a hunk of beef with crinkling and rustling sounds at high frequencies and a continuous close-mic quality.",
+    "_fields": {
+      "sound_category": "crumple",
+      "additional_literal_descriptors": "ribs unwrap removing from hunk of beef",
+      "acoustic_keywords": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Ribs crumpling and unwrapping from a hunk of beef.\", \"combined_text_hint\": \"Ribs crumple and unwrap from a hunk of beef with crinkling and rustling sounds at high frequencies and a continuous close-mic quality.\" }",
+    "_fallback": false,
+    "acoustic": "crinkling, rustling, high-frequency, continuous, close-mic"
+  },
+  "qvim_dev:Crumple/OBJWrite_Paper Single Sheet Crumple Long_PSE_GEN_DXR4m.wav": {
+    "literal_acoustic": "crumple paper single sheet long, crinkling, rustling, high-frequency, continuous, close-mic",
+    "combined": "A single sheet of paper crumples with crinkling, rustling, high-frequency sounds and a continuous close-mic quality.",
+    "_fields": {
+      "sound_category": "crumple",
+      "additional_literal_descriptors": "paper single sheet long",
+      "acoustic_keywords": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A single sheet of paper crumples.\", \"combined_text_hint\": \"A single sheet of paper crumples with crinkling, rustling, high-frequency sounds and a continuous close-mic quality.\" }",
+    "_fallback": false,
+    "acoustic": "crinkling, rustling, high-frequency, continuous, close-mic"
+  },
+  "qvim_dev:Crumple/PAPRHndl_Crumple Crunch Handle_PSE_GEN_xeXZk.wav": {
+    "literal_acoustic": "crumple crunch handle, crinkling, rustling, high-frequency, continuous, close-mic",
+    "combined": "A crumple sound from a crunching handle with crinkling, rustling, high-frequency, continuous, and close-mic qualities.",
+    "_fields": {
+      "sound_category": "crumple",
+      "additional_literal_descriptors": "crunch handle",
+      "acoustic_keywords": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A crumple sound from a crunching handle.\", \"combined_text_hint\": \"A crumple sound from a crunching handle with crinkling, rustling, high-frequency, continuous, and close-mic qualities.\" }",
+    "_fallback": false,
+    "acoustic": "crinkling, rustling, high-frequency, continuous, close-mic"
+  },
+  "qvim_dev:Crumple/PAPRHndl_Paper Crumple_PSE_BW-BD3_tkdrS.wav": {
+    "literal_acoustic": "crumple paper, crinkling, rustling, high-frequency, continuous, close-mic",
+    "combined": "Paper crumples with crinkling, rustling, high-frequency sounds, continuous, and close-mic",
+    "_fields": {
+      "sound_category": "crumple",
+      "additional_literal_descriptors": "paper",
+      "acoustic_keywords": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Paper crumples.\", \"combined_text_hint\": \"Paper crumples with crinkling, rustling, high-frequency sounds, continuous, and close-mic\" }",
+    "_fallback": false,
+    "acoustic": "crinkling, rustling, high-frequency, continuous, close-mic"
+  },
+  "qvim_dev:DogBarks/ANMLDog_Animal Dog Chihuahua Bark Triple02_PSE_SL-FL_B7W1Q.wav": {
+    "literal_acoustic": "dog barks animal chihuahua bark, high-pitched, rapid, sharp, staccato, loud",
+    "combined": "A chihuahua barks with a high-pitched, rapid, sharp, staccato, and loud sound.",
+    "_fields": {
+      "sound_category": "dog barks",
+      "additional_literal_descriptors": "animal chihuahua bark",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "sharp",
+        "staccato",
+        "loud"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A chihuahua barks.\", \"combined_text_hint\": \"A chihuahua barks with a high-pitched, rapid, sharp, staccato, and loud sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, sharp, staccato, loud"
+  },
+  "qvim_dev:DogBarks/ANMLDog_Chihuahua Bark Dog Barks Mildly Aggressive_PSE_OC_r3z2F.wav": {
+    "literal_acoustic": "dog barks chihuahua bark mildly aggressive, high-pitched, rapid, sharp, staccato, loud",
+    "combined": "A chihuahua barks mildly aggressively with a high-pitched, rapid, sharp, staccato, and loud sound.",
+    "_fields": {
+      "sound_category": "dog barks",
+      "additional_literal_descriptors": "chihuahua bark mildly aggressive",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "sharp",
+        "staccato",
+        "loud"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A chihuahua barks mildly aggressively.\", \"combined_text_hint\": \"A chihuahua barks mildly aggressively with a high-pitched, rapid, sharp, staccato, and loud sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, sharp, staccato, loud"
+  },
+  "qvim_dev:DogBarks/ANMLDog_Dog Barking Terrier Medium Small Sized Interior_PSE_GEN_7utoG(2).wav": {
+    "literal_acoustic": "dog barks barking terrier medium small sized interior, sharp, high-pitched, brief",
+    "combined": "A sharp, high-pitched bark from a medium-small sized terrier inside with a brief duration.",
+    "_fields": {
+      "sound_category": "dog barks",
+      "additional_literal_descriptors": "barking terrier medium small sized interior",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A barking terrier of medium-small size inside.\", \"combined_text_hint\": \"A sharp, high-pitched bark from a medium-small sized terrier inside with a brief duration.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief"
+  },
+  "qvim_dev:DogBarks/ANMLDog_Dog Barking Terrier Medium Small Sized Interior_PSE_GEN_7utoG.wav": {
+    "literal_acoustic": "dog barks barking terrier medium small sized interior, high-pitched, sharp, rapid, staccato, reverberant",
+    "combined": "A high-pitched, sharp, rapid, staccato barking from a terrier medium small size inside with reverberant qualities.",
+    "_fields": {
+      "sound_category": "dog barks",
+      "additional_literal_descriptors": "barking terrier medium small sized interior",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sharp",
+        "rapid",
+        "staccato",
+        "reverberant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A barking terrier medium small sized inside.\", \"combined_text_hint\": \"A high-pitched, sharp, rapid, staccato barking from a terrier medium small size inside with reverberant qualities.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sharp, rapid, staccato, reverberant"
+  },
+  "qvim_dev:DogBarks/ANMLDog_Dog Border Collie Barking Strong Warning_PSE_GEN_lS1zu.wav": {
+    "literal_acoustic": "dog barks border collie barking strong warning, high-pitched, rapid, staccato, sharp, repetitive",
+    "combined": "A high-pitched, rapid, staccato, sharp, repetitive bark from a border collie as a strong warning.",
+    "_fields": {
+      "sound_category": "dog barks",
+      "additional_literal_descriptors": "border collie barking strong warning",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "staccato",
+        "sharp",
+        "repetitive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A border collie barking strongly as a warning.\", \"combined_text_hint\": \"A high-pitched, rapid, staccato, sharp, repetitive bark from a border collie as a strong warning.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, staccato, sharp, repetitive"
+  },
+  "qvim_dev:Doorbell/Doorbell(3).wav": {
+    "literal_acoustic": "doorbell, metallic, resonant, high-pitched, brief, clear",
+    "combined": "A doorbell with metallic, resonant, high-pitched, brief, and clear tones.",
+    "_fields": {
+      "sound_category": "doorbell",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "metallic",
+        "resonant",
+        "high-pitched",
+        "brief",
+        "clear"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A doorbell.\", \"combined_text_hint\": \"A doorbell with metallic, resonant, high-pitched, brief, and clear tones.\" }",
+    "_fallback": false,
+    "acoustic": "metallic, resonant, high-pitched, brief, clear"
+  },
+  "qvim_dev:Doorbell/Doorbell(4).wav": {
+    "literal_acoustic": "doorbell, sharp, metallic, high-pitched, brief, resonant",
+    "combined": "A doorbell with a sharp, metallic, high-pitched, brief, and resonant sound.",
+    "_fields": {
+      "sound_category": "doorbell",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A doorbell.\", \"combined_text_hint\": \"A doorbell with a sharp, metallic, high-pitched, brief, and resonant sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, metallic, high-pitched, brief, resonant"
+  },
+  "qvim_dev:Doorbell/Doorbell.wav": {
+    "literal_acoustic": "doorbell, loud, abrupt, reverberant",
+    "combined": "A doorbell with a loud, abrupt, and reverberant sound.",
+    "_fields": {
+      "sound_category": "doorbell",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "loud",
+        "abrupt",
+        "reverberant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A doorbell.\", \"combined_text_hint\": \"A doorbell with a loud, abrupt, and reverberant sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, abrupt, reverberant"
+  },
+  "qvim_dev:Doorbell/doorbell 80's-1.wav": {
+    "literal_acoustic": "doorbell, metallic, high-pitched, resonant, brief, clear",
+    "combined": "A doorbell with metallic, high-pitched, resonant, brief, and clear tones.",
+    "_fields": {
+      "sound_category": "doorbell",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "metallic",
+        "high-pitched",
+        "resonant",
+        "brief",
+        "clear"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A doorbell.\", \"combined_text_hint\": \"A doorbell with metallic, high-pitched, resonant, brief, and clear tones.\" }",
+    "_fallback": false,
+    "acoustic": "metallic, high-pitched, resonant, brief, clear"
+  },
+  "qvim_dev:Doorbell/doorbell note 08.wav": {
+    "literal_acoustic": "doorbell note, high-pitched, sustained, pure tone",
+    "combined": "A high-pitched sustained pure-tone doorbell ring.",
+    "_fields": {
+      "sound_category": "doorbell",
+      "additional_literal_descriptors": "note",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sustained",
+        "pure tone"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A doorbell rings with a note.\", \"combined_text_hint\": \"A high-pitched sustained pure-tone doorbell ring.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sustained, pure tone"
+  },
+  "qvim_dev:Footsteps/FX SaSc Heavy Impact Stone Glass Tiles Jump Walk Footstep.wav": {
+    "literal_acoustic": "footsteps sa heavy impact stone glass tiles jump walk footstep, sharp, high-pitched, brief, metallic, percussive",
+    "combined": "Heavy impact on stone glass tiles with jumps and walks, sharp high-pitched percussive footsteps, brief metallic sound.",
+    "_fields": {
+      "sound_category": "footsteps",
+      "additional_literal_descriptors": "sa heavy impact stone glass tiles jump walk footstep",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Heavy impact on stone glass tiles with jumps and walks.\", \"combined_text_hint\": \"Heavy impact on stone glass tiles with jumps and walks, sharp high-pitched percussive footsteps, brief metallic sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief, metallic, percussive"
+  },
+  "qvim_dev:Footsteps/Footsteps Gold coins - Walk & run.wav": {
+    "literal_acoustic": "footsteps gold coins walk run, sharp, high-pitched, rapid, brittle, transient",
+    "combined": "Gold coins walking or running with sharp, high-pitched, rapid, brittle, transient footsteps.",
+    "_fields": {
+      "sound_category": "footsteps",
+      "additional_literal_descriptors": "gold coins walk run",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "rapid",
+        "brittle",
+        "transient"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Gold coins walking or running.\", \"combined_text_hint\": \"Gold coins walking or running with sharp, high-pitched, rapid, brittle, transient footsteps.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, rapid, brittle, transient"
+  },
+  "qvim_dev:Footsteps/Footsteps High Heels - Pavement, walk & run.wav": {
+    "literal_acoustic": "footsteps high heels pavement walk run, sharp, percussive, metallic",
+    "combined": "High heels footsteps on pavement with sharp percussive metallic sound.",
+    "_fields": {
+      "sound_category": "footsteps",
+      "additional_literal_descriptors": "high heels pavement walk run",
+      "acoustic_keywords": [
+        "sharp",
+        "percussive",
+        "metallic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"High heels footsteps on pavement.\", \"combined_text_hint\": \"High heels footsteps on pavement with sharp percussive metallic sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, percussive, metallic"
+  },
+  "qvim_dev:Footsteps/Footsteps in garage.wav": {
+    "literal_acoustic": "footsteps in garage, sharp, metallic, high-pitched, brief, resonant",
+    "combined": "Footsteps in a garage with sharp, metallic, high-pitched, brief, and resonant sounds.",
+    "_fields": {
+      "sound_category": "footsteps",
+      "additional_literal_descriptors": "in garage",
+      "acoustic_keywords": [
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Footsteps in a garage.\", \"combined_text_hint\": \"Footsteps in a garage with sharp, metallic, high-pitched, brief, and resonant sounds.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, metallic, high-pitched, brief, resonant"
+  },
+  "qvim_dev:Footsteps/Realistic Footsteps.wav": {
+    "literal_acoustic": "footsteps realistic, thud, rustle, soft, muffled, close",
+    "combined": "Realistic footsteps with a thud, rustle, soft, muffled, and close quality.",
+    "_fields": {
+      "sound_category": "footsteps",
+      "additional_literal_descriptors": "realistic",
+      "acoustic_keywords": [
+        "thud",
+        "rustle",
+        "soft",
+        "muffled",
+        "close"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Realistic footsteps.\", \"combined_text_hint\": \"Realistic footsteps with a thud, rustle, soft, muffled, and close quality.\" }",
+    "_fallback": false,
+    "acoustic": "thud, rustle, soft, muffled, close"
+  },
+  "qvim_dev:Grunts/ANMLFarm_Pig Big Aggressive Grunt Breath Snort_PSE_GEN_89NPm.wav": {
+    "literal_acoustic": "grunts pig big aggressive grunt breath snort, loud, low-pitched, guttural, abrupt, resonant",
+    "combined": "A pig makes a loud, low-pitched, guttural, abrupt, resonant grunt.",
+    "_fields": {
+      "sound_category": "grunts",
+      "additional_literal_descriptors": "pig big aggressive grunt breath snort",
+      "acoustic_keywords": [
+        "loud",
+        "low-pitched",
+        "guttural",
+        "abrupt",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A pig makes an aggressive grunt.\", \"combined_text_hint\": \"A pig makes a loud, low-pitched, guttural, abrupt, resonant grunt.\" }",
+    "_fallback": false,
+    "acoustic": "loud, low-pitched, guttural, abrupt, resonant"
+  },
+  "qvim_dev:Grunts/ANMLFarm_Pig Grunts_PSE_OE_LMebg(2).wav": {
+    "literal_acoustic": "grunts pig, low-pitched, guttural, rhythmic, resonant, continuous",
+    "combined": "A pig grunts with low-pitched, guttural, rhythmic, resonant, and continuous sounds.",
+    "_fields": {
+      "sound_category": "grunts",
+      "additional_literal_descriptors": "pig",
+      "acoustic_keywords": [
+        "low-pitched",
+        "guttural",
+        "rhythmic",
+        "resonant",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A pig grunts.\", \"combined_text_hint\": \"A pig grunts with low-pitched, guttural, rhythmic, resonant, and continuous sounds.\" }",
+    "_fallback": false,
+    "acoustic": "low-pitched, guttural, rhythmic, resonant, continuous"
+  },
+  "qvim_dev:Grunts/ANMLFarm_Pig Grunts_PSE_OE_LMebg.wav": {
+    "literal_acoustic": "grunts pig, low-frequency, guttural, continuous, resonant, rhythmic",
+    "combined": "A pig grunts with low-frequency, guttural, continuous, resonant, and rhythmic sounds.",
+    "_fields": {
+      "sound_category": "grunts",
+      "additional_literal_descriptors": "pig",
+      "acoustic_keywords": [
+        "low-frequency",
+        "guttural",
+        "continuous",
+        "resonant",
+        "rhythmic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A pig grunts.\", \"combined_text_hint\": \"A pig grunts with low-frequency, guttural, continuous, resonant, and rhythmic sounds.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, guttural, continuous, resonant, rhythmic"
+  },
+  "qvim_dev:Grunts/ANMLFarm_Pigs Group Grunt Snort Move Sniffle_PSE_GEN_IohJC.wav": {
+    "literal_acoustic": "grunts pigs group grunt snort move sniffle, low-frequency, rhythmic, guttural, wet, continuous",
+    "combined": "Pigs group grunts, snorts, moves, and sniffles with low-frequency, rhythmic, guttural, wet, continuous sounds.",
+    "_fields": {
+      "sound_category": "grunts",
+      "additional_literal_descriptors": "pigs group grunt snort move sniffle",
+      "acoustic_keywords": [
+        "low-frequency",
+        "rhythmic",
+        "guttural",
+        "wet",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Pigs group grunting, snorting, moving, and sniffling.\", \"combined_text_hint\": \"Pigs group grunts, snorts, moves, and sniffles with low-frequency, rhythmic, guttural, wet, continuous sounds.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, rhythmic, guttural, wet, continuous"
+  },
+  "qvim_dev:Grunts/ANMLHors_Horse Grunts Deep Snorting Exhales_PSE_GEN_RfxFH.wav": {
+    "literal_acoustic": "grunts horse deep snorting exhales, low-pitched, guttural, rhythmic, resonant, continuous",
+    "combined": "A horse deep snorts exhaling with a low-pitched, guttural, rhythmic, resonant, continuous sound.",
+    "_fields": {
+      "sound_category": "grunts",
+      "additional_literal_descriptors": "horse deep snorting exhales",
+      "acoustic_keywords": [
+        "low-pitched",
+        "guttural",
+        "rhythmic",
+        "resonant",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A horse deep snorts exhaling.\", \"combined_text_hint\": \"A horse deep snorts exhaling with a low-pitched, guttural, rhythmic, resonant, continuous sound.\" }",
+    "_fallback": false,
+    "acoustic": "low-pitched, guttural, rhythmic, resonant, continuous"
+  },
+  "qvim_dev:Grunts/ANMLHors_Horse Snort Deep Throaty Grunts Many_PSE_GEN_WsMpI.wav": {
+    "literal_acoustic": "grunts horse snort deep throaty many, low-pitched, guttural, rhythmic, forceful, continuous",
+    "combined": "Horse snorts deeply and throatily with low-pitched, guttural, rhythmic, forceful, continuous grunts.",
+    "_fields": {
+      "sound_category": "grunts",
+      "additional_literal_descriptors": "horse snort deep throaty many",
+      "acoustic_keywords": [
+        "low-pitched",
+        "guttural",
+        "rhythmic",
+        "forceful",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Horse snorts deeply and throatily.\", \"combined_text_hint\": \"Horse snorts deeply and throatily with low-pitched, guttural, rhythmic, forceful, continuous grunts.\" }",
+    "_fallback": false,
+    "acoustic": "low-pitched, guttural, rhythmic, forceful, continuous"
+  },
+  "qvim_dev:Grunts/CREABeast_Evil Creature Grunt Exertion_PSE_OC_hVbw0.wav": {
+    "literal_acoustic": "grunts evil creature grunt exertion, guttural, strained, forceful, abrupt, non-verbal",
+    "combined": "An evil creature grunts with a guttural, strained, forceful, abrupt, non-verbal sound.",
+    "_fields": {
+      "sound_category": "grunts",
+      "additional_literal_descriptors": "evil creature grunt exertion",
+      "acoustic_keywords": [
+        "guttural",
+        "strained",
+        "forceful",
+        "abrupt",
+        "non-verbal"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"An evil creature grunts during exertion.\", \"combined_text_hint\": \"An evil creature grunts with a guttural, strained, forceful, abrupt, non-verbal sound.\" }",
+    "_fallback": false,
+    "acoustic": "guttural, strained, forceful, abrupt, non-verbal"
+  },
+  "qvim_dev:MachineGun/Clean Machine Gun Burst.wav": {
+    "literal_acoustic": "machine gun clean burst, rapid, metallic, percussive, sharp, high-frequency",
+    "combined": "A machine gun produces clean bursts with rapid, metallic, percussive, sharp, and high-frequency sounds.",
+    "_fields": {
+      "sound_category": "machine gun",
+      "additional_literal_descriptors": "clean burst",
+      "acoustic_keywords": [
+        "rapid",
+        "metallic",
+        "percussive",
+        "sharp",
+        "high-frequency"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A machine gun produces clean bursts.\", \"combined_text_hint\": \"A machine gun produces clean bursts with rapid, metallic, percussive, sharp, and high-frequency sounds.\" }",
+    "_fallback": false,
+    "acoustic": "rapid, metallic, percussive, sharp, high-frequency"
+  },
+  "qvim_dev:MachineGun/FNP90 burst.wav": {
+    "literal_acoustic": "machine gun burst, rapid, metallic, percussive, sharp, high-frequency",
+    "combined": "A machine gun bursts with rapid metallic percussive and sharp high-frequency sounds.",
+    "_fields": {
+      "sound_category": "machine gun",
+      "additional_literal_descriptors": "burst",
+      "acoustic_keywords": [
+        "rapid",
+        "metallic",
+        "percussive",
+        "sharp",
+        "high-frequency"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A machine gun bursts.\", \"combined_text_hint\": \"A machine gun bursts with rapid metallic percussive and sharp high-frequency sounds.\" }",
+    "_fallback": false,
+    "acoustic": "rapid, metallic, percussive, sharp, high-frequency"
+  },
+  "qvim_dev:MachineGun/HeavyMachineGun.wav": {
+    "literal_acoustic": "machine gun heavy, rapid, metallic, percussive, high-frequency, continuous",
+    "combined": "A heavy machine gun with rapid, metallic, percussive, high-frequency, continuous sound",
+    "_fields": {
+      "sound_category": "machine gun",
+      "additional_literal_descriptors": "heavy",
+      "acoustic_keywords": [
+        "rapid",
+        "metallic",
+        "percussive",
+        "high-frequency",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A heavy machine gun.\", \"combined_text_hint\": \"A heavy machine gun with rapid, metallic, percussive, high-frequency, continuous sound\" }",
+    "_fallback": false,
+    "acoustic": "rapid, metallic, percussive, high-frequency, continuous"
+  },
+  "qvim_dev:MachineGun/LightMachineGun1.wav": {
+    "literal_acoustic": "machine gun light, loud, sharp, metallic, high-pitched, brief",
+    "combined": "A light machine gun fire with loud, sharp, metallic, high-pitched, and brief bursts.",
+    "_fields": {
+      "sound_category": "machine gun",
+      "additional_literal_descriptors": "light",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A light machine gun fire.\", \"combined_text_hint\": \"A light machine gun fire with loud, sharp, metallic, high-pitched, and brief bursts.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, metallic, high-pitched, brief"
+  },
+  "qvim_dev:MachineGun/LightMachineGun2.wav": {
+    "literal_acoustic": "machine gun light, loud, sharp, reverberant",
+    "combined": "A light machine gun fire with loud, sharp, and reverberant sounds.",
+    "_fields": {
+      "sound_category": "machine gun",
+      "additional_literal_descriptors": "light",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "reverberant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A light machine gun fire.\", \"combined_text_hint\": \"A light machine gun fire with loud, sharp, and reverberant sounds.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, reverberant"
+  },
+  "qvim_dev:MachineGun/LightMachineGun3.wav": {
+    "literal_acoustic": "machine gun light, loud, sharp, metallic, rapid, reverberant",
+    "combined": "A light machine gun fire with loud, sharp, metallic, rapid, and reverberant sounds.",
+    "_fields": {
+      "sound_category": "machine gun",
+      "additional_literal_descriptors": "light",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "metallic",
+        "rapid",
+        "reverberant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A light machine gun fire.\", \"combined_text_hint\": \"A light machine gun fire with loud, sharp, metallic, rapid, and reverberant sounds.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, metallic, rapid, reverberant"
+  },
+  "qvim_dev:Pig/ANMLFarm_Pig CU Deep Grunts Scream Snarl_PSE_GEN_u3NqG.wav": {
+    "literal_acoustic": "pig deep grunts scream snarl, rapid, sharp, metallic, high-pitched, percussive",
+    "combined": "A pig rapidly makes sharp metallic high-pitched percussive sounds",
+    "_fields": {
+      "sound_category": "pig",
+      "additional_literal_descriptors": "deep grunts scream snarl",
+      "acoustic_keywords": [
+        "rapid",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A pig makes deep grunts, screams, and snarls.\", \"combined_text_hint\": \"A pig rapidly makes sharp metallic high-pitched percussive sounds\" }",
+    "_fallback": false,
+    "acoustic": "rapid, sharp, metallic, high-pitched, percussive"
+  },
+  "qvim_dev:Pig/ANMLFarm_Pig Grunts_PSE_OE_1xE5v(2).wav": {
+    "literal_acoustic": "pig grunts, high-pitched, loud, abrupt, sharp, piercing",
+    "combined": "A pig grunts with high-pitched, loud, abrupt, sharp, and piercing sounds.",
+    "_fields": {
+      "sound_category": "pig",
+      "additional_literal_descriptors": "grunts",
+      "acoustic_keywords": [
+        "high-pitched",
+        "loud",
+        "abrupt",
+        "sharp",
+        "piercing"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A pig grunts.\", \"combined_text_hint\": \"A pig grunts with high-pitched, loud, abrupt, sharp, and piercing sounds.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, loud, abrupt, sharp, piercing"
+  },
+  "qvim_dev:Pig/ANMLFarm_Pig Grunts_PSE_OE_1xE5v(3).wav": {
+    "literal_acoustic": "pig grunts, loud, guttural, low-pitched, raspy, continuous",
+    "combined": "A pig grunts loudly with a guttural, low-pitched, raspy, continuous sound.",
+    "_fields": {
+      "sound_category": "pig",
+      "additional_literal_descriptors": "grunts",
+      "acoustic_keywords": [
+        "loud",
+        "guttural",
+        "low-pitched",
+        "raspy",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A pig grunts.\", \"combined_text_hint\": \"A pig grunts loudly with a guttural, low-pitched, raspy, continuous sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, guttural, low-pitched, raspy, continuous"
+  },
+  "qvim_dev:Pig/ANMLFarm_Pig Grunts_PSE_OE_1xE5v.wav": {
+    "literal_acoustic": "pig grunts, low-pitched, guttural, rhythmic, forceful, continuous",
+    "combined": "A pig grunts with low-pitched, guttural, rhythmic, forceful, and continuous sounds.",
+    "_fields": {
+      "sound_category": "pig",
+      "additional_literal_descriptors": "grunts",
+      "acoustic_keywords": [
+        "low-pitched",
+        "guttural",
+        "rhythmic",
+        "forceful",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A pig grunts.\", \"combined_text_hint\": \"A pig grunts with low-pitched, guttural, rhythmic, forceful, and continuous sounds.\" }",
+    "_fallback": false,
+    "acoustic": "low-pitched, guttural, rhythmic, forceful, continuous"
+  },
+  "qvim_dev:Pig/ANMLFarm_Pig Some Shrill_PSE_OS_MrsVF(2).wav": {
+    "literal_acoustic": "pig some shrill, rapid, wet, guttural, rhythmic, forceful",
+    "combined": "A pig making some shrill rapid wet guttural rhythmic forceful sounds",
+    "_fields": {
+      "sound_category": "pig",
+      "additional_literal_descriptors": "some shrill",
+      "acoustic_keywords": [
+        "rapid",
+        "wet",
+        "guttural",
+        "rhythmic",
+        "forceful"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A pig making some shrill sounds.\", \"combined_text_hint\": \"A pig making some shrill rapid wet guttural rhythmic forceful sounds\" }",
+    "_fallback": false,
+    "acoustic": "rapid, wet, guttural, rhythmic, forceful"
+  },
+  "qvim_dev:Pig/ANMLFarm_Pig Some Shrill_PSE_OS_MrsVF.wav": {
+    "literal_acoustic": "pig some shrill, low-pitched, guttural, rhythmic, forceful, continuous",
+    "combined": "A pig making low-pitched, guttural, rhythmic, forceful, continuous sounds.",
+    "_fields": {
+      "sound_category": "pig",
+      "additional_literal_descriptors": "some shrill",
+      "acoustic_keywords": [
+        "low-pitched",
+        "guttural",
+        "rhythmic",
+        "forceful",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A pig making some shrill sounds.\", \"combined_text_hint\": \"A pig making low-pitched, guttural, rhythmic, forceful, continuous sounds.\" }",
+    "_fallback": false,
+    "acoustic": "low-pitched, guttural, rhythmic, forceful, continuous"
+  },
+  "qvim_dev:Rain/20150925 Kijjaz - Bangkok Rain 06.wav": {
+    "literal_acoustic": "rain kijjaz bangkok, low-frequency rumble, high-frequency hiss, continuous texture, steady rhythm, moderate intensity",
+    "combined": "Rain in Bangkok with a low-frequency rumble, high-frequency hiss, continuous texture, steady rhythm, and moderate intensity.",
+    "_fields": {
+      "sound_category": "rain",
+      "additional_literal_descriptors": "kijjaz bangkok",
+      "acoustic_keywords": [
+        "low-frequency rumble",
+        "high-frequency hiss",
+        "continuous texture",
+        "steady rhythm",
+        "moderate intensity"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Rain in Bangkok.\", \"combined_text_hint\": \"Rain in Bangkok with a low-frequency rumble, high-frequency hiss, continuous texture, steady rhythm, and moderate intensity.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency rumble, high-frequency hiss, continuous texture, steady rhythm, moderate intensity"
+  },
+  "qvim_dev:Rain/Ambience-summer rain 02-090718.wav": {
+    "literal_acoustic": "rain ambience summer, high-pitched, rapid, metallic, rhythmic, continuous",
+    "combined": "High-pitched rapid metallic rhythmic continuous rain in an ambient summer setting.",
+    "_fields": {
+      "sound_category": "rain",
+      "additional_literal_descriptors": "ambience summer",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "metallic",
+        "rhythmic",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Rain in an ambient summer setting.\", \"combined_text_hint\": \"High-pitched rapid metallic rhythmic continuous rain in an ambient summer setting.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, metallic, rhythmic, continuous"
+  },
+  "qvim_dev:Rain/Ambience-summer rain 03-090718.wav": {
+    "literal_acoustic": "rain ambience summer, heavy, continuous, low-frequency, rhythmic, dense",
+    "combined": "Heavy continuous rain in an ambient summer setting with low-frequency and rhythmic sounds and dense reverberation.",
+    "_fields": {
+      "sound_category": "rain",
+      "additional_literal_descriptors": "ambience summer",
+      "acoustic_keywords": [
+        "heavy",
+        "continuous",
+        "low-frequency",
+        "rhythmic",
+        "dense"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Rain in an ambient summer setting.\", \"combined_text_hint\": \"Heavy continuous rain in an ambient summer setting with low-frequency and rhythmic sounds and dense reverberation.\" }",
+    "_fallback": false,
+    "acoustic": "heavy, continuous, low-frequency, rhythmic, dense"
+  },
+  "qvim_dev:Rain/R22-23-Rain Falls Hard on Cement.wav": {
+    "literal_acoustic": "rain falls hard on cement, loud, continuous, high-frequency, mechanical, rhythmic",
+    "combined": "Rain falls hard on cement with a loud, continuous, high-frequency, mechanical, rhythmic sound.",
+    "_fields": {
+      "sound_category": "rain",
+      "additional_literal_descriptors": "falls hard on cement",
+      "acoustic_keywords": [
+        "loud",
+        "continuous",
+        "high-frequency",
+        "mechanical",
+        "rhythmic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Rain falls hard on cement.\", \"combined_text_hint\": \"Rain falls hard on cement with a loud, continuous, high-frequency, mechanical, rhythmic sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, continuous, high-frequency, mechanical, rhythmic"
+  },
+  "qvim_dev:Rain/R23-32-Rain Downpour.wav": {
+    "literal_acoustic": "rain downpour, loud, continuous, high-pitched, metallic, rhythmic",
+    "combined": "A downpour of rain with loud, continuous, high-pitched metallic rhythmic sounds.",
+    "_fields": {
+      "sound_category": "rain",
+      "additional_literal_descriptors": "downpour",
+      "acoustic_keywords": [
+        "loud",
+        "continuous",
+        "high-pitched",
+        "metallic",
+        "rhythmic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A downpour of rain.\", \"combined_text_hint\": \"A downpour of rain with loud, continuous, high-pitched metallic rhythmic sounds.\" }",
+    "_fallback": false,
+    "acoustic": "loud, continuous, high-pitched, metallic, rhythmic"
+  },
+  "qvim_dev:Rain/R23-34-Raining on Ground.wav": {
+    "literal_acoustic": "rain raining on ground, loud, continuous, high-frequency, rhythmic, metallic",
+    "combined": "Rain falling on the ground with loud, continuous, high-frequency, rhythmic metallic sounds.",
+    "_fields": {
+      "sound_category": "rain",
+      "additional_literal_descriptors": "raining on ground",
+      "acoustic_keywords": [
+        "loud",
+        "continuous",
+        "high-frequency",
+        "rhythmic",
+        "metallic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Rain falling on the ground.\", \"combined_text_hint\": \"Rain falling on the ground with loud, continuous, high-frequency, rhythmic metallic sounds.\" }",
+    "_fallback": false,
+    "acoustic": "loud, continuous, high-frequency, rhythmic, metallic"
+  },
+  "qvim_dev:Rip/CLOTHRip_Cloth Rip Huge 01_PSE_CLACK_w2qeM.wav": {
+    "literal_acoustic": "rip cloth huge, loud, high-pitched, continuous, metallic, abrasive",
+    "combined": "A huge rip in cloth with a loud, high-pitched, continuous, metallic, and abrasive sound.",
+    "_fields": {
+      "sound_category": "rip",
+      "additional_literal_descriptors": "cloth huge",
+      "acoustic_keywords": [
+        "loud",
+        "high-pitched",
+        "continuous",
+        "metallic",
+        "abrasive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A huge rip in cloth.\", \"combined_text_hint\": \"A huge rip in cloth with a loud, high-pitched, continuous, metallic, and abrasive sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, high-pitched, continuous, metallic, abrasive"
+  },
+  "qvim_dev:Rip/CLOTHRip_Cloth Rip Huge 03_PSE_CLACK_te84J.wav": {
+    "literal_acoustic": "rip cloth huge, loud, sharp, metallic, high-pitched, brief",
+    "combined": "A huge cloth rip with a loud, sharp, metallic, high-pitched, and brief sound.",
+    "_fields": {
+      "sound_category": "rip",
+      "additional_literal_descriptors": "cloth huge",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A cloth rip.\", \"combined_text_hint\": \"A huge cloth rip with a loud, sharp, metallic, high-pitched, and brief sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, metallic, high-pitched, brief"
+  },
+  "qvim_dev:Rip/CLOTHRip_Cloth Rip Linen_PSE_OE_HhgFs(2).wav": {
+    "literal_acoustic": "rip cloth linen, loud, sharp, high-pitched",
+    "combined": "A cloth linen rip with a loud, sharp, high-pitched sound.",
+    "_fields": {
+      "sound_category": "rip",
+      "additional_literal_descriptors": "cloth linen",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "high-pitched"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A cloth linen rip.\", \"combined_text_hint\": \"A cloth linen rip with a loud, sharp, high-pitched sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, high-pitched"
+  },
+  "qvim_dev:Rip/CLOTHRip_Cloth Rip Linen_PSE_OE_HhgFs(3).wav": {
+    "literal_acoustic": "rip cloth linen, sharp, metallic, rapid, percussive, high-frequency",
+    "combined": "A cloth linen rip with a sharp, metallic, rapid, percussive, high-frequency sound.",
+    "_fields": {
+      "sound_category": "rip",
+      "additional_literal_descriptors": "cloth linen",
+      "acoustic_keywords": [
+        "sharp",
+        "metallic",
+        "rapid",
+        "percussive",
+        "high-frequency"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A cloth linen rip.\", \"combined_text_hint\": \"A cloth linen rip with a sharp, metallic, rapid, percussive, high-frequency sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, metallic, rapid, percussive, high-frequency"
+  },
+  "qvim_dev:Rip/CLOTHRip_Cloth Rip Linen_PSE_OE_HhgFs.wav": {
+    "literal_acoustic": "rip cloth linen, sharp, high-pitched, brief, metallic, percussive",
+    "combined": "A cloth linen rip with a sharp, high-pitched, brief, metallic, percussive sound.",
+    "_fields": {
+      "sound_category": "rip",
+      "additional_literal_descriptors": "cloth linen",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A cloth linen rip.\", \"combined_text_hint\": \"A cloth linen rip with a sharp, high-pitched, brief, metallic, percussive sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief, metallic, percussive"
+  },
+  "qvim_dev:Rip/CLOTHRip_Tear Fabric Rip Quickly CU_PSE_GEN2_OZE4f.wav": {
+    "literal_acoustic": "rip tear fabric quickly, loud, abrupt, sharp",
+    "combined": "A tear quickly rips fabric with a loud, abrupt, and sharp sound.",
+    "_fields": {
+      "sound_category": "rip",
+      "additional_literal_descriptors": "tear fabric quickly",
+      "acoustic_keywords": [
+        "loud",
+        "abrupt",
+        "sharp"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A tear quickly rips fabric.\", \"combined_text_hint\": \"A tear quickly rips fabric with a loud, abrupt, and sharp sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, abrupt, sharp"
+  },
+  "qvim_dev:Scratch/Needle Scratches Tin - yt 2015.wav": {
+    "literal_acoustic": "scratch needle scratches tin yt, low-frequency, continuous, rumbling, deep, resonant",
+    "combined": "A needle scratches tin with a low-frequency, continuous rumbling and deep, resonant sound.",
+    "_fields": {
+      "sound_category": "scratch",
+      "additional_literal_descriptors": "needle scratches tin yt",
+      "acoustic_keywords": [
+        "low-frequency",
+        "continuous",
+        "rumbling",
+        "deep",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A needle scratches tin.\", \"combined_text_hint\": \"A needle scratches tin with a low-frequency, continuous rumbling and deep, resonant sound.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, continuous, rumbling, deep, resonant"
+  },
+  "qvim_dev:Scratch/Scratch Jitter Pop.wav": {
+    "literal_acoustic": "scratch jitter pop, sharp, high-pitched, brief, percussive, transient",
+    "combined": "A scratch with a sharp, high-pitched, brief, percussive, transient sound",
+    "_fields": {
+      "sound_category": "scratch",
+      "additional_literal_descriptors": "jitter pop",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "percussive",
+        "transient"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A scratch with a jitter pop.\", \"combined_text_hint\": \"A scratch with a sharp, high-pitched, brief, percussive, transient sound\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief, percussive, transient"
+  },
+  "qvim_dev:Scratch/ScratchHead.wav": {
+    "literal_acoustic": "scratch head, high-pitched, rapid, continuous, sharp, metallic",
+    "combined": "A high-pitched, rapid, continuous, sharp, metallic scratch on the head.",
+    "_fields": {
+      "sound_category": "scratch",
+      "additional_literal_descriptors": "head",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "continuous",
+        "sharp",
+        "metallic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A scratch on the head.\", \"combined_text_hint\": \"A high-pitched, rapid, continuous, sharp, metallic scratch on the head.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, continuous, sharp, metallic"
+  },
+  "qvim_dev:Scratch/Scratching.wav": {
+    "literal_acoustic": "scratch scratching, rhythmic, metallic, scraping, continuous, high-frequency",
+    "combined": "A rhythmic metallic scraping sound with high frequency and continuous quality.",
+    "_fields": {
+      "sound_category": "scratch",
+      "additional_literal_descriptors": "scratching",
+      "acoustic_keywords": [
+        "rhythmic",
+        "metallic",
+        "scraping",
+        "continuous",
+        "high-frequency"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A scratching sound.\", \"combined_text_hint\": \"A rhythmic metallic scraping sound with high frequency and continuous quality.\" }",
+    "_fallback": false,
+    "acoustic": "rhythmic, metallic, scraping, continuous, high-frequency"
+  },
+  "qvim_dev:Scratch/metal scraping.wav": {
+    "literal_acoustic": "scratch metal scraping, loud, sharp, metallic, high-pitched, brief",
+    "combined": "A metal object scratches loudly with a sharp, metallic, high-pitched sound that lasts briefly.",
+    "_fields": {
+      "sound_category": "scratch",
+      "additional_literal_descriptors": "metal scraping",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A metal object scratches.\", \"combined_text_hint\": \"A metal object scratches loudly with a sharp, metallic, high-pitched sound that lasts briefly.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, metallic, high-pitched, brief"
+  },
+  "qvim_dev:Smash/Bottles Smashing.wav": {
+    "literal_acoustic": "smash bottles smashing, loud, sharp, metallic, high-pitched, brief",
+    "combined": "Bottles smashing with a loud, sharp, metallic, high-pitched, and brief sound.",
+    "_fields": {
+      "sound_category": "smash",
+      "additional_literal_descriptors": "bottles smashing",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Bottles smashing.\", \"combined_text_hint\": \"Bottles smashing with a loud, sharp, metallic, high-pitched, and brief sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, metallic, high-pitched, brief"
+  },
+  "qvim_dev:Smash/Bricks.wav": {
+    "literal_acoustic": "smash bricks, loud, sharp, percussive",
+    "combined": "Bricks being smashed with a loud, sharp, percussive sound.",
+    "_fields": {
+      "sound_category": "smash",
+      "additional_literal_descriptors": "bricks",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Bricks being smashed.\", \"combined_text_hint\": \"Bricks being smashed with a loud, sharp, percussive sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, percussive"
+  },
+  "qvim_dev:Smash/Glass Bottle Breaking.wav": {
+    "literal_acoustic": "smash glass bottle breaking, high-pitched, sharp, brief, metallic, transient",
+    "combined": "A glass bottle smashing with a high-pitched, sharp, brief, metallic, transient sound.",
+    "_fields": {
+      "sound_category": "smash",
+      "additional_literal_descriptors": "glass bottle breaking",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sharp",
+        "brief",
+        "metallic",
+        "transient"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A glass bottle smashing.\", \"combined_text_hint\": \"A glass bottle smashing with a high-pitched, sharp, brief, metallic, transient sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sharp, brief, metallic, transient"
+  },
+  "qvim_dev:Smash/Glass Breaking.wav": {
+    "literal_acoustic": "smash glass breaking, sharp, high-pitched, metallic, rapid, percussive",
+    "combined": "Glass smashing with a sharp, high-pitched, metallic, rapid, percussive sound.",
+    "_fields": {
+      "sound_category": "smash",
+      "additional_literal_descriptors": "glass breaking",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "metallic",
+        "rapid",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Glass smashing.\", \"combined_text_hint\": \"Glass smashing with a sharp, high-pitched, metallic, rapid, percussive sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, metallic, rapid, percussive"
+  },
+  "qvim_dev:Smash/Glass bottle shatter 5.wav": {
+    "literal_acoustic": "smash glass bottle shatter, sharp, high-pitched, brief",
+    "combined": "A glass bottle smashes with a sharp and high-pitched sound lasting briefly.",
+    "_fields": {
+      "sound_category": "smash",
+      "additional_literal_descriptors": "glass bottle shatter",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A glass bottle smashes.\", \"combined_text_hint\": \"A glass bottle smashes with a sharp and high-pitched sound lasting briefly.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief"
+  },
+  "qvim_dev:Smash/box_smash.wav": {
+    "literal_acoustic": "smash box, sharp, high-pitched, brief, metallic, percussive",
+    "combined": "A box is smashed with a sharp, high-pitched, brief, metallic, percussive sound.",
+    "_fields": {
+      "sound_category": "smash",
+      "additional_literal_descriptors": "box",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A box is smashed.\", \"combined_text_hint\": \"A box is smashed with a sharp, high-pitched, brief, metallic, percussive sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief, metallic, percussive"
+  },
+  "qvim_dev:SnakeHissing/Angry snake hissing. OWI.wav": {
+    "literal_acoustic": "snake hissing angry, high-pitched, continuous, hissing, steady, intense",
+    "combined": "An angry snake hissing with a high-pitched, continuous, intense, steady hiss.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "angry",
+      "acoustic_keywords": [
+        "high-pitched",
+        "continuous",
+        "hissing",
+        "steady",
+        "intense"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"An angry snake hissing.\", \"combined_text_hint\": \"An angry snake hissing with a high-pitched, continuous, intense, steady hiss.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, continuous, hissing, steady, intense"
+  },
+  "qvim_dev:SnakeHissing/Angry_snake_hissing.wav": {
+    "literal_acoustic": "snake hissing angry, high-pitched, continuous, hissing, steady, intense",
+    "combined": "An angry snake hissing with a high-pitched, continuous, intense, steady hiss.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "angry",
+      "acoustic_keywords": [
+        "high-pitched",
+        "continuous",
+        "hissing",
+        "steady",
+        "intense"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"An angry snake hissing.\", \"combined_text_hint\": \"An angry snake hissing with a high-pitched, continuous, intense, steady hiss.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, continuous, hissing, steady, intense"
+  },
+  "qvim_dev:SnakeHissing/Angry_snake_hissing3.wav": {
+    "literal_acoustic": "snake hissing angry, high-pitched, continuous, hissing, steady, intense",
+    "combined": "An angry snake hissing with a high-pitched, continuous, intense, steady hiss.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "angry",
+      "acoustic_keywords": [
+        "high-pitched",
+        "continuous",
+        "hissing",
+        "steady",
+        "intense"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"An angry snake hissing.\", \"combined_text_hint\": \"An angry snake hissing with a high-pitched, continuous, intense, steady hiss.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, continuous, hissing, steady, intense"
+  },
+  "qvim_dev:SnakeHissing/Angry_snake_hissing4.wav": {
+    "literal_acoustic": "snake hissing angry, high-pitched, rapid, continuous, metallic, sharp",
+    "combined": "An angry snake hisses with a high-pitched, rapid, continuous, metallic, and sharp sound.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "angry",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "continuous",
+        "metallic",
+        "sharp"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"An angry snake hisses.\", \"combined_text_hint\": \"An angry snake hisses with a high-pitched, rapid, continuous, metallic, and sharp sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, continuous, metallic, sharp"
+  },
+  "qvim_dev:SnakeHissing/SnakeTongueHiss.wav": {
+    "literal_acoustic": "snake hissing tongue hiss, rapid, rhythmic, high-pitched, percussive, mechanical",
+    "combined": "A snake hisses with rapid rhythmic high-pitched percussive mechanical qualities.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "tongue hiss",
+      "acoustic_keywords": [
+        "rapid",
+        "rhythmic",
+        "high-pitched",
+        "percussive",
+        "mechanical"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A snake hisses with its tongue.\", \"combined_text_hint\": \"A snake hisses with rapid rhythmic high-pitched percussive mechanical qualities.\" }",
+    "_fallback": false,
+    "acoustic": "rapid, rhythmic, high-pitched, percussive, mechanical"
+  },
+  "qvim_dev:SnakeHissing/angry snake hiss pass long_CsG_.wav": {
+    "literal_acoustic": "snake hissing angry hiss pass long, high-pitched, continuous, metallic, sharp, resonant",
+    "combined": "An angry snake hisses with a high-pitched, continuous, metallic, sharp, and resonant sound.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "angry hiss pass long",
+      "acoustic_keywords": [
+        "high-pitched",
+        "continuous",
+        "metallic",
+        "sharp",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"An angry snake hisses.\", \"combined_text_hint\": \"An angry snake hisses with a high-pitched, continuous, metallic, sharp, and resonant sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, continuous, metallic, sharp, resonant"
+  },
+  "qvim_dev:SnakeHissing/snarling Snake.wav": {
+    "literal_acoustic": "snake hissing snarling, loud, abrupt, metallic, sharp, resonant",
+    "combined": "A snarling snake hissing with a loud, abrupt, metallic, sharp, and resonant sound.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "snarling",
+      "acoustic_keywords": [
+        "loud",
+        "abrupt",
+        "metallic",
+        "sharp",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A snarling snake hissing.\", \"combined_text_hint\": \"A snarling snake hissing with a loud, abrupt, metallic, sharp, and resonant sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, abrupt, metallic, sharp, resonant"
+  },
+  "qvim_dev:Snoring/Cat snoring.wav": {
+    "literal_acoustic": "snoring cat, low-pitched, guttural, sustained",
+    "combined": "A cat snoring with a low-pitched, guttural, sustained sound.",
+    "_fields": {
+      "sound_category": "snoring",
+      "additional_literal_descriptors": "cat",
+      "acoustic_keywords": [
+        "low-pitched",
+        "guttural",
+        "sustained"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A cat snoring.\", \"combined_text_hint\": \"A cat snoring with a low-pitched, guttural, sustained sound.\" }",
+    "_fallback": false,
+    "acoustic": "low-pitched, guttural, sustained"
+  },
+  "qvim_dev:Snoring/Male Snore 1.wav": {
+    "literal_acoustic": "snoring male snore, low-frequency, sustained, resonant, smooth, continuous",
+    "combined": "A male snore with low-frequency, sustained, resonant, smooth, continuous sound qualities.",
+    "_fields": {
+      "sound_category": "snoring",
+      "additional_literal_descriptors": "male snore",
+      "acoustic_keywords": [
+        "low-frequency",
+        "sustained",
+        "resonant",
+        "smooth",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A male snore.\", \"combined_text_hint\": \"A male snore with low-frequency, sustained, resonant, smooth, continuous sound qualities.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, sustained, resonant, smooth, continuous"
+  },
+  "qvim_dev:Snoring/Male Snore 2.wav": {
+    "literal_acoustic": "snoring male snore, low-frequency, continuous, steady, deep, resonant",
+    "combined": "A male snore with low-frequency, continuous, steady, deep, and resonant tones.",
+    "_fields": {
+      "sound_category": "snoring",
+      "additional_literal_descriptors": "male snore",
+      "acoustic_keywords": [
+        "low-frequency",
+        "continuous",
+        "steady",
+        "deep",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A male snore.\", \"combined_text_hint\": \"A male snore with low-frequency, continuous, steady, deep, and resonant tones.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, continuous, steady, deep, resonant"
+  },
+  "qvim_dev:Snoring/Male Snore 3.wav": {
+    "literal_acoustic": "snoring male snore, low-frequency, sustained, resonant, continuous, deep",
+    "combined": "A male snore with low-frequency, sustained, resonant, continuous, and deep tones.",
+    "_fields": {
+      "sound_category": "snoring",
+      "additional_literal_descriptors": "male snore",
+      "acoustic_keywords": [
+        "low-frequency",
+        "sustained",
+        "resonant",
+        "continuous",
+        "deep"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A male snore.\", \"combined_text_hint\": \"A male snore with low-frequency, sustained, resonant, continuous, and deep tones.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, sustained, resonant, continuous, deep"
+  },
+  "qvim_dev:Snoring/Night snoring during sleep.wav": {
+    "literal_acoustic": "snoring night during sleep, loud, low-pitched, continuous, guttural, resonant",
+    "combined": "Snoring during sleep with a loud, low-pitched, continuous, guttural, resonant sound.",
+    "_fields": {
+      "sound_category": "snoring",
+      "additional_literal_descriptors": "night during sleep",
+      "acoustic_keywords": [
+        "loud",
+        "low-pitched",
+        "continuous",
+        "guttural",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Snoring during sleep at night.\", \"combined_text_hint\": \"Snoring during sleep with a loud, low-pitched, continuous, guttural, resonant sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, low-pitched, continuous, guttural, resonant"
+  },
+  "qvim_dev:Snoring/snoring child 3 years old field recording.wav": {
+    "literal_acoustic": "snoring child years old field recording, low-frequency, continuous, steady, deep, resonant",
+    "combined": "A child snoring in a field recording with low-frequency, continuous, steady, deep, and resonant sounds.",
+    "_fields": {
+      "sound_category": "snoring",
+      "additional_literal_descriptors": "child years old field recording",
+      "acoustic_keywords": [
+        "low-frequency",
+        "continuous",
+        "steady",
+        "deep",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A child snoring in a field recording.\", \"combined_text_hint\": \"A child snoring in a field recording with low-frequency, continuous, steady, deep, and resonant sounds.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, continuous, steady, deep, resonant"
+  },
+  "qvim_dev:Spring/SPRTMisc_Pinball Pull Spring 3_PSE_BR-C_kYsSP.wav": {
+    "literal_acoustic": "spring pinball pull, sharp, high-pitched, brief, metallic, percussive",
+    "combined": "A spring used in a pinball pull mechanism with a sharp, high-pitched, brief, metallic, and percussive sound.",
+    "_fields": {
+      "sound_category": "spring",
+      "additional_literal_descriptors": "pinball pull",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A spring used in a pinball pull mechanism.\", \"combined_text_hint\": \"A spring used in a pinball pull mechanism with a sharp, high-pitched, brief, metallic, and percussive sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief, metallic, percussive"
+  },
+  "qvim_dev:Spring/TOONBoing_Boing Box String Pull and Wobble 08_PSE_ODY4_6fOzy(2).wav": {
+    "literal_acoustic": "spring boing box string pull and wobble, low-pitched, guttural, continuous, raspy, forceful",
+    "combined": "A low-pitched, guttural, continuous, raspy, forceful spring boing",
+    "_fields": {
+      "sound_category": "spring",
+      "additional_literal_descriptors": "boing box string pull and wobble",
+      "acoustic_keywords": [
+        "low-pitched",
+        "guttural",
+        "continuous",
+        "raspy",
+        "forceful"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A spring boings.\", \"combined_text_hint\": \"A low-pitched, guttural, continuous, raspy, forceful spring boing\" }",
+    "_fallback": false,
+    "acoustic": "low-pitched, guttural, continuous, raspy, forceful"
+  },
+  "qvim_dev:Spring/TOONBoing_Boing Box String Pull and Wobble 08_PSE_ODY4_6fOzy.wav": {
+    "literal_acoustic": "spring boing box string pull and wobble, high-pitched, sustained, reedy, continuous, nasal",
+    "combined": "A high-pitched, sustained, reedy, continuous, and nasal spring boing.",
+    "_fields": {
+      "sound_category": "spring",
+      "additional_literal_descriptors": "boing box string pull and wobble",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sustained",
+        "reedy",
+        "continuous",
+        "nasal"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A spring boings.\", \"combined_text_hint\": \"A high-pitched, sustained, reedy, continuous, and nasal spring boing.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sustained, reedy, continuous, nasal"
+  },
+  "qvim_dev:Spring/TOONBoing_Boing Comic Spring Bounce_PSE_OE_Vhw5x.wav": {
+    "literal_acoustic": "spring boing comic bounce, low-frequency, sustained, synthetic, smooth, continuous",
+    "combined": "A synthetic spring boing from a comic book with low-frequency, sustained, smooth, and continuous sound.",
+    "_fields": {
+      "sound_category": "spring",
+      "additional_literal_descriptors": "boing comic bounce",
+      "acoustic_keywords": [
+        "low-frequency",
+        "sustained",
+        "synthetic",
+        "smooth",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A spring makes a boing sound from a comic book.\", \"combined_text_hint\": \"A synthetic spring boing from a comic book with low-frequency, sustained, smooth, and continuous sound.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, sustained, synthetic, smooth, continuous"
+  },
+  "qvim_dev:Spring/TOONBoing_Boings Wavering Spring Tones 05_PSE_ODY4_gYZub(2).wav": {
+    "literal_acoustic": "spring boings wavering tones, metallic, resonant, sustained, high-pitched, clear",
+    "combined": "A metallic resonant high-pitched spring with sustained clear boings",
+    "_fields": {
+      "sound_category": "spring",
+      "additional_literal_descriptors": "boings wavering tones",
+      "acoustic_keywords": [
+        "metallic",
+        "resonant",
+        "sustained",
+        "high-pitched",
+        "clear"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A spring makes boings with wavering tones.\", \"combined_text_hint\": \"A metallic resonant high-pitched spring with sustained clear boings\" }",
+    "_fallback": false,
+    "acoustic": "metallic, resonant, sustained, high-pitched, clear"
+  },
+  "qvim_dev:Spring/TOONBoing_Boings Wavering Spring Tones 05_PSE_ODY4_gYZub(3).wav": {
+    "literal_acoustic": "spring boings wavering tones, high-pitched, sustained, resonant, metallic, abrupt",
+    "combined": "A spring makes high-pitched, sustained, resonant, metallic, abrupt boings.",
+    "_fields": {
+      "sound_category": "spring",
+      "additional_literal_descriptors": "boings wavering tones",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sustained",
+        "resonant",
+        "metallic",
+        "abrupt"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A spring makes boings with wavering tones.\", \"combined_text_hint\": \"A spring makes high-pitched, sustained, resonant, metallic, abrupt boings.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sustained, resonant, metallic, abrupt"
+  },
+  "qvim_dev:Spring/TOONBoing_Boings Wavering Spring Tones 05_PSE_ODY4_gYZub.wav": {
+    "literal_acoustic": "spring boings wavering tones, loud, abrupt, metallic, sharp, resonant",
+    "combined": "A spring makes loud, abrupt, metallic, sharp, resonant boings.",
+    "_fields": {
+      "sound_category": "spring",
+      "additional_literal_descriptors": "boings wavering tones",
+      "acoustic_keywords": [
+        "loud",
+        "abrupt",
+        "metallic",
+        "sharp",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A spring makes boings with wavering tones.\", \"combined_text_hint\": \"A spring makes loud, abrupt, metallic, sharp, resonant boings.\" }",
+    "_fallback": false,
+    "acoustic": "loud, abrupt, metallic, sharp, resonant"
+  },
+  "qvim_dev:SwordShing/FOLYProp_Toy Swords Mock Combat_PSE_OF_D7Otf.wav": {
+    "literal_acoustic": "sword shing toy swords mock combat, metallic, sharp, high-pitched, rapid, percussive",
+    "combined": "Toy swords make a metallic, sharp, high-pitched, rapid, percussive sound during mock combat.",
+    "_fields": {
+      "sound_category": "sword shing",
+      "additional_literal_descriptors": "toy swords mock combat",
+      "acoustic_keywords": [
+        "metallic",
+        "sharp",
+        "high-pitched",
+        "rapid",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Toy swords make a metallic sound during mock combat.\", \"combined_text_hint\": \"Toy swords make a metallic, sharp, high-pitched, rapid, percussive sound during mock combat.\" }",
+    "_fallback": false,
+    "acoustic": "metallic, sharp, high-pitched, rapid, percussive"
+  },
+  "qvim_dev:SwordShing/WEAPSwrd_Sword Archer Schwings Fast Lite Scrapes 1_PSE_BR-C_Hk5xJ(2).wav": {
+    "literal_acoustic": "sword shing archer schwings fast lite scrapes, high-pitched, metallic, sharp, brief, resonant",
+    "combined": "An archer swings a sword fast and lightly with a high-pitched, metallic, sharp, brief, and resonant sound.",
+    "_fields": {
+      "sound_category": "sword shing",
+      "additional_literal_descriptors": "archer schwings fast lite scrapes",
+      "acoustic_keywords": [
+        "high-pitched",
+        "metallic",
+        "sharp",
+        "brief",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"An archer swings a sword fast and lightly.\", \"combined_text_hint\": \"An archer swings a sword fast and lightly with a high-pitched, metallic, sharp, brief, and resonant sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, metallic, sharp, brief, resonant"
+  },
+  "qvim_dev:SwordShing/WEAPSwrd_Sword Archer Schwings Fast Lite Scrapes 1_PSE_BR-C_Hk5xJ(3).wav": {
+    "literal_acoustic": "sword shing archer schwings fast lite scrapes, high-pitched, metallic, sharp, brief, resonant",
+    "combined": "An archer swings a sword fast and lightly with a high-pitched, metallic, sharp, brief, and resonant sound.",
+    "_fields": {
+      "sound_category": "sword shing",
+      "additional_literal_descriptors": "archer schwings fast lite scrapes",
+      "acoustic_keywords": [
+        "high-pitched",
+        "metallic",
+        "sharp",
+        "brief",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"An archer swings a sword fast and lightly.\", \"combined_text_hint\": \"An archer swings a sword fast and lightly with a high-pitched, metallic, sharp, brief, and resonant sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, metallic, sharp, brief, resonant"
+  },
+  "qvim_dev:SwordShing/WEAPSwrd_Sword Archer Schwings Fast Lite Scrapes 1_PSE_BR-C_Hk5xJ.wav": {
+    "literal_acoustic": "sword shing archer schwings fast lite scrapes, high-pitched, metallic, sharp, brief, resonant",
+    "combined": "An archer swings a sword fast and lightly with a high-pitched, metallic, sharp, brief, and resonant sound.",
+    "_fields": {
+      "sound_category": "sword shing",
+      "additional_literal_descriptors": "archer schwings fast lite scrapes",
+      "acoustic_keywords": [
+        "high-pitched",
+        "metallic",
+        "sharp",
+        "brief",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"An archer swings a sword fast and lightly.\", \"combined_text_hint\": \"An archer swings a sword fast and lightly with a high-pitched, metallic, sharp, brief, and resonant sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, metallic, sharp, brief, resonant"
+  },
+  "qvim_dev:SwordShing/WEAPSwrd_Sword Archer Scrapes Double Med_PSE_BR-C_3zoYB.wav": {
+    "literal_acoustic": "sword shing archer scrapes double med, high-pitched, metallic, sharp, brief, resonant",
+    "combined": "An archer scrapes a sword with a high-pitched, metallic, sharp, brief, resonant sound.",
+    "_fields": {
+      "sound_category": "sword shing",
+      "additional_literal_descriptors": "archer scrapes double med",
+      "acoustic_keywords": [
+        "high-pitched",
+        "metallic",
+        "sharp",
+        "brief",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"An archer scrapes a sword.\", \"combined_text_hint\": \"An archer scrapes a sword with a high-pitched, metallic, sharp, brief, resonant sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, metallic, sharp, brief, resonant"
+  },
+  "qvim_dev:SwordShing/WEAPSwrd_Sword Broad Hits Hard 1_PSE_BR-C_I5QP9.wav": {
+    "literal_acoustic": "sword shing broad hits hard, high-pitched, metallic, resonant, sustained, clear",
+    "combined": "Broad hits of a sword with high-pitched, metallic, resonant, sustained, and clear sounds.",
+    "_fields": {
+      "sound_category": "sword shing",
+      "additional_literal_descriptors": "broad hits hard",
+      "acoustic_keywords": [
+        "high-pitched",
+        "metallic",
+        "resonant",
+        "sustained",
+        "clear"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Broad hits of a sword with a metallic sound.\", \"combined_text_hint\": \"Broad hits of a sword with high-pitched, metallic, resonant, sustained, and clear sounds.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, metallic, resonant, sustained, clear"
+  },
+  "qvim_dev:Thunder/THUN_Dry Thunder Strong Clap Rumble_PSE_GEN3_MO9xZ.wav": {
+    "literal_acoustic": "thunder dry strong clap rumble, thunder, low-frequency rumble, reverberation",
+    "combined": "Dry strong clap rumble of thunder with low-frequency rumble and reverberation.",
+    "_fields": {
+      "sound_category": "thunder",
+      "additional_literal_descriptors": "dry strong clap rumble",
+      "acoustic_keywords": [
+        "thunder",
+        "low-frequency rumble",
+        "reverberation"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Dry strong clap rumble of thunder.\", \"combined_text_hint\": \"Dry strong clap rumble of thunder with low-frequency rumble and reverberation.\" }",
+    "_fallback": false,
+    "acoustic": "thunder, low-frequency rumble, reverberation"
+  },
+  "qvim_dev:Thunder/THUN_Thunder Cracks Intense 02_PSE_SMV1_6WZQ0.wav": {
+    "literal_acoustic": "thunder cracks intense, low-frequency, rumbling, sustained",
+    "combined": "Thunder with cracks and sustained low-frequency rumbling",
+    "_fields": {
+      "sound_category": "thunder",
+      "additional_literal_descriptors": "cracks intense",
+      "acoustic_keywords": [
+        "low-frequency",
+        "rumbling",
+        "sustained"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Thunder with cracks.\", \"combined_text_hint\": \"Thunder with cracks and sustained low-frequency rumbling\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, rumbling, sustained"
+  },
+  "qvim_dev:Thunder/THUN_Thunder Rumble Rolls No Rain_PSE_BR-C_0eBgn(2).wav": {
+    "literal_acoustic": "thunder rumble rolls no rain, thunder, low-frequency rumble, reverberation",
+    "combined": "A thunder rumble with low-frequency tones and reverberation",
+    "_fields": {
+      "sound_category": "thunder",
+      "additional_literal_descriptors": "rumble rolls no rain",
+      "acoustic_keywords": [
+        "thunder",
+        "low-frequency rumble",
+        "reverberation"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A thunder rumble without rain.\", \"combined_text_hint\": \"A thunder rumble with low-frequency tones and reverberation\" }",
+    "_fallback": false,
+    "acoustic": "thunder, low-frequency rumble, reverberation"
+  },
+  "qvim_dev:Thunder/THUN_Thunder Rumble Rolls No Rain_PSE_BR-C_0eBgn(3).wav": {
+    "literal_acoustic": "thunder rumble rolls no rain, low-frequency, rumbling, sustained, resonant, reverberant",
+    "combined": "A sustained low-frequency rumbling sound with a resonant and reverberant tone",
+    "_fields": {
+      "sound_category": "thunder",
+      "additional_literal_descriptors": "rumble rolls no rain",
+      "acoustic_keywords": [
+        "low-frequency",
+        "rumbling",
+        "sustained",
+        "resonant",
+        "reverberant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A rumble rolls without rain.\", \"combined_text_hint\": \"A sustained low-frequency rumbling sound with a resonant and reverberant tone\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, rumbling, sustained, resonant, reverberant"
+  },
+  "qvim_dev:Thunder/THUN_Thunder Rumble Rolls No Rain_PSE_BR-C_0eBgn(5).wav": {
+    "literal_acoustic": "thunder rumble rolls no rain, low-frequency, rumbling, continuous, deep, resonant",
+    "combined": "A rumble rolls continuously with low-frequency, deep, and resonant tones.",
+    "_fields": {
+      "sound_category": "thunder",
+      "additional_literal_descriptors": "rumble rolls no rain",
+      "acoustic_keywords": [
+        "low-frequency",
+        "rumbling",
+        "continuous",
+        "deep",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A rumble rolls without rain.\", \"combined_text_hint\": \"A rumble rolls continuously with low-frequency, deep, and resonant tones.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, rumbling, continuous, deep, resonant"
+  },
+  "qvim_dev:Thunder/THUN_Thunder Rumble Rolls No Rain_PSE_BR-C_0eBgn.wav": {
+    "literal_acoustic": "thunder rumble rolls no rain, low-frequency, sustained, resonant, rumbling, continuous",
+    "combined": "A sustained, resonant, continuous low-frequency rumble without rain",
+    "_fields": {
+      "sound_category": "thunder",
+      "additional_literal_descriptors": "rumble rolls no rain",
+      "acoustic_keywords": [
+        "low-frequency",
+        "sustained",
+        "resonant",
+        "rumbling",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A rumble rolls without rain.\", \"combined_text_hint\": \"A sustained, resonant, continuous low-frequency rumble without rain\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, sustained, resonant, rumbling, continuous"
+  },
+  "qvim_dev:Whip/Small Whip 2.wav": {
+    "literal_acoustic": "whip small, sharp, high-pitched, brief",
+    "combined": "A small whip with a sharp and high-pitched brief crack.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "small",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A small whip.\", \"combined_text_hint\": \"A small whip with a sharp and high-pitched brief crack.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief"
+  },
+  "qvim_dev:Whip/Small Whip 3.wav": {
+    "literal_acoustic": "whip small, sharp, high-pitched, brief",
+    "combined": "A small whip with a sharp and high-pitched brief crack.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "small",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A small whip.\", \"combined_text_hint\": \"A small whip with a sharp and high-pitched brief crack.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief"
+  },
+  "qvim_dev:Whip/Small Whip 8.wav": {
+    "literal_acoustic": "whip small, sharp, high-pitched, transient",
+    "combined": "A small whip with a sharp, high-pitched transient sound.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "small",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "transient"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A small whip.\", \"combined_text_hint\": \"A small whip with a sharp, high-pitched transient sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, transient"
+  },
+  "qvim_dev:Whip/Whip 16.wav": {
+    "literal_acoustic": "whip, sharp, high-pitched, brief",
+    "combined": "A whip with a sharp, high-pitched, and brief sound.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A whip.\", \"combined_text_hint\": \"A whip with a sharp, high-pitched, and brief sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief"
+  },
+  "qvim_dev:Whip/Whip 17.wav": {
+    "literal_acoustic": "whip, sharp, high-pitched, brief",
+    "combined": "A whip with a sharp, high-pitched, and brief sound.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A whip.\", \"combined_text_hint\": \"A whip with a sharp, high-pitched, and brief sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief"
+  },
+  "qvim_dev:Whip/Whip 2.wav": {
+    "literal_acoustic": "whip, sharp, high-pitched, brief",
+    "combined": "A whip with a sharp, high-pitched, and brief sound.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A whip.\", \"combined_text_hint\": \"A whip with a sharp, high-pitched, and brief sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief"
+  },
+  "qvim_dev:Whip/Whip01.wav": {
+    "literal_acoustic": "whip, loud, sharp, abrupt",
+    "combined": "A whip with a loud, sharp, and abrupt sound.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "abrupt"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A whip.\", \"combined_text_hint\": \"A whip with a loud, sharp, and abrupt sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, abrupt"
+  },
+  "qvim_dev:Whip/Whip05.wav": {
+    "literal_acoustic": "whip, loud, sharp, percussive",
+    "combined": "A whip with a loud, sharp, percussive sound.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A whip.\", \"combined_text_hint\": \"A whip with a loud, sharp, percussive sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, percussive"
+  },
+  "qvim_dev:Whip/Whip06.wav": {
+    "literal_acoustic": "whip, sharp, high-pitched, brief",
+    "combined": "A whip with a sharp, high-pitched, and brief sound.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A whip.\", \"combined_text_hint\": \"A whip with a sharp, high-pitched, and brief sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief"
+  },
+  "qvim_dev:Whip/Whip22.wav": {
+    "literal_acoustic": "whip, low-pitched, sustained, resonant, smooth, continuous",
+    "combined": "A whip with a low-pitched, sustained, resonant, smooth, and continuous sound.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "low-pitched",
+        "sustained",
+        "resonant",
+        "smooth",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A whip.\", \"combined_text_hint\": \"A whip with a low-pitched, sustained, resonant, smooth, and continuous sound.\" }",
+    "_fallback": false,
+    "acoustic": "low-pitched, sustained, resonant, smooth, continuous"
+  },
+  "qvim_eval:Birds/Bird Noise - 3.wav": {
+    "literal_acoustic": "birds bird noise, high-pitched, clear, melodic, continuous, natural",
+    "combined": "High-pitched, clear, melodic, continuous bird noise",
+    "_fields": {
+      "sound_category": "birds",
+      "additional_literal_descriptors": "bird noise",
+      "acoustic_keywords": [
+        "high-pitched",
+        "clear",
+        "melodic",
+        "continuous",
+        "natural"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Birds making a bird noise.\", \"combined_text_hint\": \"High-pitched, clear, melodic, continuous bird noise\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, clear, melodic, continuous, natural"
+  },
+  "qvim_eval:Birds/Bird Noise - 8.wav": {
+    "literal_acoustic": "birds bird noise, high-pitched, clear, melodic",
+    "combined": "High-pitched, clear, melodic bird noise",
+    "_fields": {
+      "sound_category": "birds",
+      "additional_literal_descriptors": "bird noise",
+      "acoustic_keywords": [
+        "high-pitched",
+        "clear",
+        "melodic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Birds making a bird noise.\", \"combined_text_hint\": \"High-pitched, clear, melodic bird noise\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, clear, melodic"
+  },
+  "qvim_eval:Birds/Single Bird Chirp 2.wav": {
+    "literal_acoustic": "birds single bird chirp, high-pitched, sharp, brief, metallic, resonant",
+    "combined": "A single bird chirps with a high-pitched, sharp, brief, metallic, and resonant sound.",
+    "_fields": {
+      "sound_category": "birds",
+      "additional_literal_descriptors": "single bird chirp",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sharp",
+        "brief",
+        "metallic",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A single bird chirps.\", \"combined_text_hint\": \"A single bird chirps with a high-pitched, sharp, brief, metallic, and resonant sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sharp, brief, metallic, resonant"
+  },
+  "qvim_eval:Birds/Single Bird Chirping(2).wav": {
+    "literal_acoustic": "birds single bird chirping, high-pitched, rapid, sharp, rhythmic, continuous",
+    "combined": "A single bird chirping with high-pitched, rapid, sharp, rhythmic, and continuous notes.",
+    "_fields": {
+      "sound_category": "birds",
+      "additional_literal_descriptors": "single bird chirping",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "sharp",
+        "rhythmic",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A single bird chirping.\", \"combined_text_hint\": \"A single bird chirping with high-pitched, rapid, sharp, rhythmic, and continuous notes.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, sharp, rhythmic, continuous"
+  },
+  "qvim_eval:Birds/budgie_chirp1.wav": {
+    "literal_acoustic": "birds budgie, high-pitched, sharp, staccato, repetitive, clear",
+    "combined": "High-pitched, sharp, staccato, repetitive, clear bird sounds from a budgie",
+    "_fields": {
+      "sound_category": "birds",
+      "additional_literal_descriptors": "budgie",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sharp",
+        "staccato",
+        "repetitive",
+        "clear"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Birds, specifically a budgie.\", \"combined_text_hint\": \"High-pitched, sharp, staccato, repetitive, clear bird sounds from a budgie\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sharp, staccato, repetitive, clear"
+  },
+  "qvim_eval:BreakingGlass/Smashing Breaking Porcelain Clay Ceramic Pieces 4.wav": {
+    "literal_acoustic": "breaking glass smashing porcelain clay ceramic pieces, sharp, high-pitched, brief, metallic, percussive",
+    "combined": "Breaking glass with smashing porcelain, clay, or ceramic pieces, sharp high-pitched brief metallic percussive",
+    "_fields": {
+      "sound_category": "breaking glass",
+      "additional_literal_descriptors": "smashing porcelain clay ceramic pieces",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Breaking glass with smashing porcelain, clay, or ceramic pieces.\", \"combined_text_hint\": \"Breaking glass with smashing porcelain, clay, or ceramic pieces, sharp high-pitched brief metallic percussive\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief, metallic, percussive"
+  },
+  "qvim_eval:BreakingGlass/breaking_concrete.wav": {
+    "literal_acoustic": "breaking glass concrete, loud, sharp, metallic, high-pitched, brief",
+    "combined": "Breaking glass on concrete with a loud, sharp, metallic, high-pitched, and brief sound.",
+    "_fields": {
+      "sound_category": "breaking glass",
+      "additional_literal_descriptors": "concrete",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Breaking glass on concrete.\", \"combined_text_hint\": \"Breaking glass on concrete with a loud, sharp, metallic, high-pitched, and brief sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, metallic, high-pitched, brief"
+  },
+  "qvim_eval:BreakingGlass/laptop drop1.wav": {
+    "literal_acoustic": "breaking glass laptop, loud, sharp, metallic, brief, high-pitched",
+    "combined": "A laptop breaks glass with a loud, sharp, metallic, brief, high-pitched sound.",
+    "_fields": {
+      "sound_category": "breaking glass",
+      "additional_literal_descriptors": "laptop",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "metallic",
+        "brief",
+        "high-pitched"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A laptop breaks a piece of glass.\", \"combined_text_hint\": \"A laptop breaks glass with a loud, sharp, metallic, brief, high-pitched sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, metallic, brief, high-pitched"
+  },
+  "qvim_eval:BreakingGlass/plate_breaking.wav": {
+    "literal_acoustic": "breaking glass plate, loud, sharp, high-pitched, abrupt, transient",
+    "combined": "A plate breaks with a loud, sharp, high-pitched, abrupt, transient sound.",
+    "_fields": {
+      "sound_category": "breaking glass",
+      "additional_literal_descriptors": "plate",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "high-pitched",
+        "abrupt",
+        "transient"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A plate breaks.\", \"combined_text_hint\": \"A plate breaks with a loud, sharp, high-pitched, abrupt, transient sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, high-pitched, abrupt, transient"
+  },
+  "qvim_eval:BreakingGlass/wood breaking.aiff.wav": {
+    "literal_acoustic": "breaking glass wood, sharp, metallic, brief, high-pitched, percussive",
+    "combined": "Glass breaking against wood with a sharp metallic high-pitched percussive sound and brief duration",
+    "_fields": {
+      "sound_category": "breaking glass",
+      "additional_literal_descriptors": "wood",
+      "acoustic_keywords": [
+        "sharp",
+        "metallic",
+        "brief",
+        "high-pitched",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Glass breaking against wood.\", \"combined_text_hint\": \"Glass breaking against wood with a sharp metallic high-pitched percussive sound and brief duration\" }",
+    "_fallback": false,
+    "acoustic": "sharp, metallic, brief, high-pitched, percussive"
+  },
+  "qvim_eval:CarHorn/Car Horn.wav": {
+    "literal_acoustic": "car horn, loud, sharp, high-pitched, brief, metallic",
+    "combined": "A car horn with a loud, sharp, high-pitched, brief, metallic sound.",
+    "_fields": {
+      "sound_category": "car horn",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A car horn.\", \"combined_text_hint\": \"A car horn with a loud, sharp, high-pitched, brief, metallic sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, high-pitched, brief, metallic"
+  },
+  "qvim_eval:CarHorn/Car Horn_Irritated driver stuck in traffic.wav": {
+    "literal_acoustic": "car horn irritated driver stuck in traffic, loud, high-pitched, sharp, brief, metallic",
+    "combined": "An irritated driver honks a car horn with a loud, high-pitched, sharp, brief metallic sound.",
+    "_fields": {
+      "sound_category": "car horn",
+      "additional_literal_descriptors": "irritated driver stuck in traffic",
+      "acoustic_keywords": [
+        "loud",
+        "high-pitched",
+        "sharp",
+        "brief",
+        "metallic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"An irritated driver honks a car horn.\", \"combined_text_hint\": \"An irritated driver honks a car horn with a loud, high-pitched, sharp, brief metallic sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, high-pitched, sharp, brief, metallic"
+  },
+  "qvim_eval:CarHorn/VEHHorn_Car Horn_PSE_BW-BD3HL_jbZ7x.wav": {
+    "literal_acoustic": "car horn, loud, sustained, high-pitched, continuous, resonant",
+    "combined": "A car horn with a loud, sustained, high-pitched, continuous, and resonant sound.",
+    "_fields": {
+      "sound_category": "car horn",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "loud",
+        "sustained",
+        "high-pitched",
+        "continuous",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A car horn.\", \"combined_text_hint\": \"A car horn with a loud, sustained, high-pitched, continuous, and resonant sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sustained, high-pitched, continuous, resonant"
+  },
+  "qvim_eval:CarHorn/car horn.aif.wav": {
+    "literal_acoustic": "car horn, loud, sharp, metallic, high-pitched, brief",
+    "combined": "A car horn with a loud, sharp, metallic, high-pitched, and brief sound.",
+    "_fields": {
+      "sound_category": "car horn",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A car horn.\", \"combined_text_hint\": \"A car horn with a loud, sharp, metallic, high-pitched, and brief sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, metallic, high-pitched, brief"
+  },
+  "qvim_eval:Crumple/PAPRHndl_Paper Crumple_PSE_BW-BD3HL_FTnO9.wav": {
+    "literal_acoustic": "crumple paper, sharp, high-pitched, brief, metallic, transient",
+    "combined": "Paper crumples with a sharp, high-pitched, brief metallic transient sound.",
+    "_fields": {
+      "sound_category": "crumple",
+      "additional_literal_descriptors": "paper",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "transient"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Paper crumples.\", \"combined_text_hint\": \"Paper crumples with a sharp, high-pitched, brief metallic transient sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief, metallic, transient"
+  },
+  "qvim_eval:Crumple/PAPRHndl_Wrapper Crumple_PSE_BW-BD3HL_vnw5s.wav": {
+    "literal_acoustic": "crumple wrapper, crinkling, rustling, high-frequency, continuous, close-mic",
+    "combined": "A wrapper crumples with crinkling, rustling, high-frequency sounds, continuous and close-mic.",
+    "_fields": {
+      "sound_category": "crumple",
+      "additional_literal_descriptors": "wrapper",
+      "acoustic_keywords": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A wrapper crumples.\", \"combined_text_hint\": \"A wrapper crumples with crinkling, rustling, high-frequency sounds, continuous and close-mic.\" }",
+    "_fallback": false,
+    "acoustic": "crinkling, rustling, high-frequency, continuous, close-mic"
+  },
+  "qvim_eval:Crumple/PLASFric_Plastic Crumple 01_PSE_OE_cWJOY.wav": {
+    "literal_acoustic": "crumple plastic, crinkling, rustling, high-frequency, continuous, close-mic",
+    "combined": "Plastic crumpling with crinkling, rustling, high-frequency, continuous sound and close-mic",
+    "_fields": {
+      "sound_category": "crumple",
+      "additional_literal_descriptors": "plastic",
+      "acoustic_keywords": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Plastic crumpling.\", \"combined_text_hint\": \"Plastic crumpling with crinkling, rustling, high-frequency, continuous sound and close-mic\" }",
+    "_fallback": false,
+    "acoustic": "crinkling, rustling, high-frequency, continuous, close-mic"
+  },
+  "qvim_eval:Crumple/PLASFric_Ziploc Bag Crumple_PSE_BW-BD3_haACr.wav": {
+    "literal_acoustic": "crumple ziploc bag, crinkling, rustling, high-frequency, continuous, close-mic",
+    "combined": "A ziploc bag crumples with crinkling, rustling, high-frequency sounds and a continuous close-mic quality.",
+    "_fields": {
+      "sound_category": "crumple",
+      "additional_literal_descriptors": "ziploc bag",
+      "acoustic_keywords": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A ziploc bag crumples.\", \"combined_text_hint\": \"A ziploc bag crumples with crinkling, rustling, high-frequency sounds and a continuous close-mic quality.\" }",
+    "_fallback": false,
+    "acoustic": "crinkling, rustling, high-frequency, continuous, close-mic"
+  },
+  "qvim_eval:Crumple/PLASMvmt_Plastic Bag Crumple Movements Handle_PSE_GEN4_wohvg.wav": {
+    "literal_acoustic": "crumple plastic bag movements handle, crinkling, rustling, high-frequency, continuous, close-mic",
+    "combined": "A plastic bag crumples with handle movements, crinkling and rustling at high frequencies and a continuous sound close-mic'd.",
+    "_fields": {
+      "sound_category": "crumple",
+      "additional_literal_descriptors": "plastic bag movements handle",
+      "acoustic_keywords": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A plastic bag crumples with handle movements.\", \"combined_text_hint\": \"A plastic bag crumples with handle movements, crinkling and rustling at high frequencies and a continuous sound close-mic'd.\" }",
+    "_fallback": false,
+    "acoustic": "crinkling, rustling, high-frequency, continuous, close-mic"
+  },
+  "qvim_eval:DogBarks/ANMLDog_Dog Border Collie Barking Strong Warning_PSE_GEN_lS1zu(2).wav": {
+    "literal_acoustic": "dog barks border collie barking strong warning, high-pitched, rapid, staccato, sharp, loud",
+    "combined": "A high-pitched, rapid, staccato, sharp, loud dog bark from a border collie giving a strong warning.",
+    "_fields": {
+      "sound_category": "dog barks",
+      "additional_literal_descriptors": "border collie barking strong warning",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "staccato",
+        "sharp",
+        "loud"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A border collie barking strongly as a warning.\", \"combined_text_hint\": \"A high-pitched, rapid, staccato, sharp, loud dog bark from a border collie giving a strong warning.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, staccato, sharp, loud"
+  },
+  "qvim_eval:DogBarks/ANMLDog_Dog Large Bark 02_PSE_SCSE_zBEfl.wav": {
+    "literal_acoustic": "dog barks large bark, high-pitched, rapid, sharp, staccato, loud",
+    "combined": "A large dog barks with a high-pitched, rapid, sharp, staccato, and loud sound.",
+    "_fields": {
+      "sound_category": "dog barks",
+      "additional_literal_descriptors": "large bark",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "sharp",
+        "staccato",
+        "loud"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A large dog barks.\", \"combined_text_hint\": \"A large dog barks with a high-pitched, rapid, sharp, staccato, and loud sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, sharp, staccato, loud"
+  },
+  "qvim_eval:DogBarks/ANMLDog_English Shepherd Deep Barking Lively 001 c_PSE_K9_czpPB.wav": {
+    "literal_acoustic": "dog barks english shepherd deep barking lively, high-pitched, rapid, staccato, sharp, repetitive",
+    "combined": "An English Shepherd dog barks deeply and lively with high-pitched, rapid, staccato, sharp, repetitive sounds.",
+    "_fields": {
+      "sound_category": "dog barks",
+      "additional_literal_descriptors": "english shepherd deep barking lively",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "staccato",
+        "sharp",
+        "repetitive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"An English Shepherd dog barks deeply and lively.\", \"combined_text_hint\": \"An English Shepherd dog barks deeply and lively with high-pitched, rapid, staccato, sharp, repetitive sounds.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, staccato, sharp, repetitive"
+  },
+  "qvim_eval:DogBarks/ANMLDog_Several Dogs Barking CU and Distant_PSE_GEN3_2mHdW.wav": {
+    "literal_acoustic": "dog barks several dogs barking and distant, loud, sharp, reverberant",
+    "combined": "Several dogs bark loudly and sharply with reverberant sounds.",
+    "_fields": {
+      "sound_category": "dog barks",
+      "additional_literal_descriptors": "several dogs barking and distant",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "reverberant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Several dogs bark.\", \"combined_text_hint\": \"Several dogs bark loudly and sharply with reverberant sounds.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, reverberant"
+  },
+  "qvim_eval:DogBarks/ANMLDog_Two Dogs Barking Terrier and Mix Interior_PSE_GEN_7OCTw.wav": {
+    "literal_acoustic": "dog barks two dogs barking terrier and mix interior, loud, sharp, reverberant",
+    "combined": "Two dogs barking, one terrier and one mix inside with loud, sharp, and reverberant sounds.",
+    "_fields": {
+      "sound_category": "dog barks",
+      "additional_literal_descriptors": "two dogs barking terrier and mix interior",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "reverberant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Two dogs barking, one terrier and one mixed breed, inside.\", \"combined_text_hint\": \"Two dogs barking, one terrier and one mix inside with loud, sharp, and reverberant sounds.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, reverberant"
+  },
+  "qvim_eval:Doorbell/DoorBellVarious2.wav": {
+    "literal_acoustic": "doorbell door bell, high-pitched, metallic, resonant, brief, clear",
+    "combined": "A doorbell rings with a high-pitched, metallic, resonant, brief, and clear sound.",
+    "_fields": {
+      "sound_category": "doorbell",
+      "additional_literal_descriptors": "door bell",
+      "acoustic_keywords": [
+        "high-pitched",
+        "metallic",
+        "resonant",
+        "brief",
+        "clear"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A doorbell rings.\", \"combined_text_hint\": \"A doorbell rings with a high-pitched, metallic, resonant, brief, and clear sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, metallic, resonant, brief, clear"
+  },
+  "qvim_eval:Doorbell/Doorbell(6).wav": {
+    "literal_acoustic": "doorbell, high-pitched, sustained, pure tone",
+    "combined": "A high-pitched sustained pure tone from a doorbell.",
+    "_fields": {
+      "sound_category": "doorbell",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sustained",
+        "pure tone"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A doorbell.\", \"combined_text_hint\": \"A high-pitched sustained pure tone from a doorbell.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sustained, pure tone"
+  },
+  "qvim_eval:Doorbell/SFX_DOORBELL_EXT.wav": {
+    "literal_acoustic": "doorbell, metallic, high-pitched, sharp, brief, resonant",
+    "combined": "A doorbell with metallic high-pitched sharp tones and resonant brief beeps.",
+    "_fields": {
+      "sound_category": "doorbell",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "metallic",
+        "high-pitched",
+        "sharp",
+        "brief",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A doorbell.\", \"combined_text_hint\": \"A doorbell with metallic high-pitched sharp tones and resonant brief beeps.\" }",
+    "_fallback": false,
+    "acoustic": "metallic, high-pitched, sharp, brief, resonant"
+  },
+  "qvim_eval:Doorbell/Victorian Twist Doorbell 02.wav": {
+    "literal_acoustic": "doorbell victorian twist, metallic, sharp, high-pitched, brief, resonant",
+    "combined": "A Victorian twist on a metallic, sharp, high-pitched, brief, resonant doorbell chime.",
+    "_fields": {
+      "sound_category": "doorbell",
+      "additional_literal_descriptors": "victorian twist",
+      "acoustic_keywords": [
+        "metallic",
+        "sharp",
+        "high-pitched",
+        "brief",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A doorbell chime.\", \"combined_text_hint\": \"A Victorian twist on a metallic, sharp, high-pitched, brief, resonant doorbell chime.\" }",
+    "_fallback": false,
+    "acoustic": "metallic, sharp, high-pitched, brief, resonant"
+  },
+  "qvim_eval:Doorbell/Vintage Doorbell Buzz.wav": {
+    "literal_acoustic": "doorbell vintage buzz, loud, sharp, metallic, high-pitched, brief",
+    "combined": "A vintage doorbell with a loud, sharp, metallic, high-pitched, and brief sound.",
+    "_fields": {
+      "sound_category": "doorbell",
+      "additional_literal_descriptors": "vintage buzz",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A vintage doorbell.\", \"combined_text_hint\": \"A vintage doorbell with a loud, sharp, metallic, high-pitched, and brief sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, metallic, high-pitched, brief"
+  },
+  "qvim_eval:Doorbell/doorbell(5).wav": {
+    "literal_acoustic": "doorbell, high-pitched, metallic, brief, resonant, clear",
+    "combined": "A high-pitched metallic doorbell with a brief resonant and clear sound.",
+    "_fields": {
+      "sound_category": "doorbell",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "high-pitched",
+        "metallic",
+        "brief",
+        "resonant",
+        "clear"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A doorbell.\", \"combined_text_hint\": \"A high-pitched metallic doorbell with a brief resonant and clear sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, metallic, brief, resonant, clear"
+  },
+  "qvim_eval:Doorbell/doorbell3.wav": {
+    "literal_acoustic": "doorbell, low-frequency hum, steady rhythm, continuous texture",
+    "combined": "A doorbell with a low-frequency hum, steady rhythm, and continuous texture.",
+    "_fields": {
+      "sound_category": "doorbell",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "low-frequency hum",
+        "steady rhythm",
+        "continuous texture"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A doorbell.\", \"combined_text_hint\": \"A doorbell with a low-frequency hum, steady rhythm, and continuous texture.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency hum, steady rhythm, continuous texture"
+  },
+  "qvim_eval:Footsteps/Snow walk.wav": {
+    "literal_acoustic": "footsteps snow walk, loud, sharp, high-pitched, abrupt, percussive",
+    "combined": "Snowy footsteps with loud, sharp, high-pitched, abrupt, percussive sounds.",
+    "_fields": {
+      "sound_category": "footsteps",
+      "additional_literal_descriptors": "snow walk",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "high-pitched",
+        "abrupt",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Snowy footsteps.\", \"combined_text_hint\": \"Snowy footsteps with loud, sharp, high-pitched, abrupt, percussive sounds.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, high-pitched, abrupt, percussive"
+  },
+  "qvim_eval:Footsteps/Walking2_gravel.wav": {
+    "literal_acoustic": "footsteps gravel, rustling, crinkling, high-frequency, continuous, close-mic",
+    "combined": "Footsteps on gravel with rustling and crinkling sounds, high-frequency, continuous, close-mic",
+    "_fields": {
+      "sound_category": "footsteps",
+      "additional_literal_descriptors": "gravel",
+      "acoustic_keywords": [
+        "rustling",
+        "crinkling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Footsteps on gravel.\", \"combined_text_hint\": \"Footsteps on gravel with rustling and crinkling sounds, high-frequency, continuous, close-mic\" }",
+    "_fallback": false,
+    "acoustic": "rustling, crinkling, high-frequency, continuous, close-mic"
+  },
+  "qvim_eval:Footsteps/sand_footsteps.wav": {
+    "literal_acoustic": "footsteps sand, sharp, high-pitched, rapid, brittle, transient",
+    "combined": "Footsteps on sand with sharp, high-pitched, rapid, brittle, transient sounds.",
+    "_fields": {
+      "sound_category": "footsteps",
+      "additional_literal_descriptors": "sand",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "rapid",
+        "brittle",
+        "transient"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Footsteps on sand.\", \"combined_text_hint\": \"Footsteps on sand with sharp, high-pitched, rapid, brittle, transient sounds.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, rapid, brittle, transient"
+  },
+  "qvim_eval:Footsteps/soil_11c_sneakers_run.wav": {
+    "literal_acoustic": "footsteps soil sneakers run, rapid, rhythmic, percussive, sharp, continuous",
+    "combined": "Footsteps on soil from sneakers running with rapid, rhythmic, percussive, and sharp continuous sounds.",
+    "_fields": {
+      "sound_category": "footsteps",
+      "additional_literal_descriptors": "soil sneakers run",
+      "acoustic_keywords": [
+        "rapid",
+        "rhythmic",
+        "percussive",
+        "sharp",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Footsteps on soil from sneakers running.\", \"combined_text_hint\": \"Footsteps on soil from sneakers running with rapid, rhythmic, percussive, and sharp continuous sounds.\" }",
+    "_fallback": false,
+    "acoustic": "rapid, rhythmic, percussive, sharp, continuous"
+  },
+  "qvim_eval:Footsteps/walking on concrete.wav": {
+    "literal_acoustic": "footsteps walking on concrete, sharp, metallic, rapid, percussive, high-pitched",
+    "combined": "Footsteps walking on concrete with sharp, metallic, rapid, percussive, and high-pitched sounds.",
+    "_fields": {
+      "sound_category": "footsteps",
+      "additional_literal_descriptors": "walking on concrete",
+      "acoustic_keywords": [
+        "sharp",
+        "metallic",
+        "rapid",
+        "percussive",
+        "high-pitched"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Footsteps walking on concrete.\", \"combined_text_hint\": \"Footsteps walking on concrete with sharp, metallic, rapid, percussive, and high-pitched sounds.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, metallic, rapid, percussive, high-pitched"
+  },
+  "qvim_eval:Grunts/CREABeast_Evil Creature Grunt Growls_PSE_OC_wRJAB.wav": {
+    "literal_acoustic": "grunts evil creature grunt growls, low-pitched, guttural, forceful, abrupt, resonant",
+    "combined": "An evil creature grunts with a low-pitched, guttural, forceful, abrupt, resonant sound.",
+    "_fields": {
+      "sound_category": "grunts",
+      "additional_literal_descriptors": "evil creature grunt growls",
+      "acoustic_keywords": [
+        "low-pitched",
+        "guttural",
+        "forceful",
+        "abrupt",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"An evil creature grunts.\", \"combined_text_hint\": \"An evil creature grunts with a low-pitched, guttural, forceful, abrupt, resonant sound.\" }",
+    "_fallback": false,
+    "acoustic": "low-pitched, guttural, forceful, abrupt, resonant"
+  },
+  "qvim_eval:Grunts/CREABeast_Monster Struggle Grunt 037_PSE_SB-SS2_TQSwb.wav": {
+    "literal_acoustic": "grunts monster struggle grunt, loud, abrupt, low-pitched",
+    "combined": "A monster struggles and grunts with a loud, abrupt, low-pitched sound.",
+    "_fields": {
+      "sound_category": "grunts",
+      "additional_literal_descriptors": "monster struggle grunt",
+      "acoustic_keywords": [
+        "loud",
+        "abrupt",
+        "low-pitched"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A monster struggles and grunts.\", \"combined_text_hint\": \"A monster struggles and grunts with a loud, abrupt, low-pitched sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, abrupt, low-pitched"
+  },
+  "qvim_eval:Grunts/CREABeast_Monster Struggle Grunt 125_PSE_SB-SS2_IFMYD.wav": {
+    "literal_acoustic": "grunts monster struggle grunt, low-pitched, guttural, sustained",
+    "combined": "A monster struggles with a low-pitched, guttural, sustained grunting sound.",
+    "_fields": {
+      "sound_category": "grunts",
+      "additional_literal_descriptors": "monster struggle grunt",
+      "acoustic_keywords": [
+        "low-pitched",
+        "guttural",
+        "sustained"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A monster struggles with a grunting sound.\", \"combined_text_hint\": \"A monster struggles with a low-pitched, guttural, sustained grunting sound.\" }",
+    "_fallback": false,
+    "acoustic": "low-pitched, guttural, sustained"
+  },
+  "qvim_eval:Grunts/CREABeast_Monster Struggle Grunt 126_PSE_SB-SS2_uTrtF.wav": {
+    "literal_acoustic": "grunts monster struggle grunt, low-pitched, sustained, resonant, smooth, continuous",
+    "combined": "Monster struggle grunt with low-pitched, sustained, resonant, smooth, continuous quality",
+    "_fields": {
+      "sound_category": "grunts",
+      "additional_literal_descriptors": "monster struggle grunt",
+      "acoustic_keywords": [
+        "low-pitched",
+        "sustained",
+        "resonant",
+        "smooth",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A monster struggling with a sustained grunting sound.\", \"combined_text_hint\": \"Monster struggle grunt with low-pitched, sustained, resonant, smooth, continuous quality\" }",
+    "_fallback": false,
+    "acoustic": "low-pitched, sustained, resonant, smooth, continuous"
+  },
+  "qvim_eval:MachineGun/Machine Gun 001 - triple shot.wav": {
+    "literal_acoustic": "machine gun triple shot, loud, sharp, abrupt",
+    "combined": "A machine gun fires a triple shot with a loud, sharp, and abrupt sound.",
+    "_fields": {
+      "sound_category": "machine gun",
+      "additional_literal_descriptors": "triple shot",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "abrupt"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A machine gun fires a triple shot.\", \"combined_text_hint\": \"A machine gun fires a triple shot with a loud, sharp, and abrupt sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, abrupt"
+  },
+  "qvim_eval:MachineGun/Machine Gun(2).wav": {
+    "literal_acoustic": "machine gun, loud, sharp, reverberant",
+    "combined": "A machine gun with loud, sharp, and reverberant sound.",
+    "_fields": {
+      "sound_category": "machine gun",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "reverberant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A machine gun.\", \"combined_text_hint\": \"A machine gun with loud, sharp, and reverberant sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, reverberant"
+  },
+  "qvim_eval:MachineGun/Machine Gun.wav": {
+    "literal_acoustic": "machine gun, loud, sharp, metallic, rapid, percussive",
+    "combined": "A machine gun with loud, sharp, metallic, rapid, and percussive sounds.",
+    "_fields": {
+      "sound_category": "machine gun",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "metallic",
+        "rapid",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A machine gun.\", \"combined_text_hint\": \"A machine gun with loud, sharp, metallic, rapid, and percussive sounds.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, metallic, rapid, percussive"
+  },
+  "qvim_eval:MachineGun/Machine gun firing (blanks. In studio shoot).wav": {
+    "literal_acoustic": "machine gun firing blanks in studio shoot, loud, abrupt, sharp",
+    "combined": "A machine gun firing blanks in a studio shoot with a loud, abrupt, and sharp sound.",
+    "_fields": {
+      "sound_category": "machine gun",
+      "additional_literal_descriptors": "firing blanks in studio shoot",
+      "acoustic_keywords": [
+        "loud",
+        "abrupt",
+        "sharp"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A machine gun firing blanks in a studio shoot.\", \"combined_text_hint\": \"A machine gun firing blanks in a studio shoot with a loud, abrupt, and sharp sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, abrupt, sharp"
+  },
+  "qvim_eval:Pig/ANMLFarm_Pig Squeals_PSE_OS_zhaMD.wav": {
+    "literal_acoustic": "pig squeals, high-pitched, rapid, staccato, sharp, piercing",
+    "combined": "A pig squeals with high-pitched, rapid, staccato, sharp, and piercing sounds.",
+    "_fields": {
+      "sound_category": "pig",
+      "additional_literal_descriptors": "squeals",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "staccato",
+        "sharp",
+        "piercing"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A pig squeals.\", \"combined_text_hint\": \"A pig squeals with high-pitched, rapid, staccato, sharp, and piercing sounds.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, staccato, sharp, piercing"
+  },
+  "qvim_eval:Pig/ANMLFarm_Pig Various Versions_PSE_OS_7mkaH.wav": {
+    "literal_acoustic": "pig various versions, high-pitched, rapid, squeaky, sharp, continuous",
+    "combined": "Various high-pitched, rapid, squeaky, sharp, continuous pig sounds",
+    "_fields": {
+      "sound_category": "pig",
+      "additional_literal_descriptors": "various versions",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "squeaky",
+        "sharp",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Various versions of a pig sound.\", \"combined_text_hint\": \"Various high-pitched, rapid, squeaky, sharp, continuous pig sounds\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, squeaky, sharp, continuous"
+  },
+  "qvim_eval:Pig/ANMLFarm_Pigs Group Grunt Snort Move Sniffle_PSE_GEN_IohJC.wav": {
+    "literal_acoustic": "pig pigs group grunt snort move sniffle, low-frequency, rhythmic, guttural, wet, continuous",
+    "combined": "Pigs group together with low-frequency, rhythmic, guttural, wet, continuous sounds.",
+    "_fields": {
+      "sound_category": "pig",
+      "additional_literal_descriptors": "pigs group grunt snort move sniffle",
+      "acoustic_keywords": [
+        "low-frequency",
+        "rhythmic",
+        "guttural",
+        "wet",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Pigs group together to make grunts, snorts, and sniffles.\", \"combined_text_hint\": \"Pigs group together with low-frequency, rhythmic, guttural, wet, continuous sounds.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, rhythmic, guttural, wet, continuous"
+  },
+  "qvim_eval:Rain/R22-25-General Rain.wav": {
+    "literal_acoustic": "rain general, loud, continuous, high-pitched, metallic, rhythmic",
+    "combined": "General rain with loud, continuous, high-pitched metallic rhythmic sounds.",
+    "_fields": {
+      "sound_category": "rain",
+      "additional_literal_descriptors": "general",
+      "acoustic_keywords": [
+        "loud",
+        "continuous",
+        "high-pitched",
+        "metallic",
+        "rhythmic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"General rain.\", \"combined_text_hint\": \"General rain with loud, continuous, high-pitched metallic rhythmic sounds.\" }",
+    "_fallback": false,
+    "acoustic": "loud, continuous, high-pitched, metallic, rhythmic"
+  },
+  "qvim_eval:Rain/R30-25a-Steady Heavy Rain.wav": {
+    "literal_acoustic": "rain steady heavy, loud, continuous, rushing, high-frequency, reverberant",
+    "combined": "Steady heavy rain with loud, continuous, rushing high-frequency sounds and reverberant qualities.",
+    "_fields": {
+      "sound_category": "rain",
+      "additional_literal_descriptors": "steady heavy",
+      "acoustic_keywords": [
+        "loud",
+        "continuous",
+        "rushing",
+        "high-frequency",
+        "reverberant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Steady heavy rain.\", \"combined_text_hint\": \"Steady heavy rain with loud, continuous, rushing high-frequency sounds and reverberant qualities.\" }",
+    "_fallback": false,
+    "acoustic": "loud, continuous, rushing, high-frequency, reverberant"
+  },
+  "qvim_eval:Rain/Rain_03.wav": {
+    "literal_acoustic": "rain, loud, continuous, high-frequency, intense, sustained",
+    "combined": "Rain with loud, continuous, high-frequency, intense, and sustained sounds.",
+    "_fields": {
+      "sound_category": "rain",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "loud",
+        "continuous",
+        "high-frequency",
+        "intense",
+        "sustained"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Rain.\", \"combined_text_hint\": \"Rain with loud, continuous, high-frequency, intense, and sustained sounds.\" }",
+    "_fallback": false,
+    "acoustic": "loud, continuous, high-frequency, intense, sustained"
+  },
+  "qvim_eval:Rain/Rain_04.wav": {
+    "literal_acoustic": "rain, loud, continuous, high-frequency, steady, intense",
+    "combined": "Rain with loud, continuous, high-frequency, steady, intense sounds.",
+    "_fields": {
+      "sound_category": "rain",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "loud",
+        "continuous",
+        "high-frequency",
+        "steady",
+        "intense"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Rain.\", \"combined_text_hint\": \"Rain with loud, continuous, high-frequency, steady, intense sounds.\" }",
+    "_fallback": false,
+    "acoustic": "loud, continuous, high-frequency, steady, intense"
+  },
+  "qvim_eval:Rain/Raining in Bangkok 2 June 2018.wav": {
+    "literal_acoustic": "rain raining in bangkok june, loud, continuous, high-frequency, intense, sustained",
+    "combined": "Rainfall in Bangkok in June with loud, continuous, high-frequency, intense, sustained sounds.",
+    "_fields": {
+      "sound_category": "rain",
+      "additional_literal_descriptors": "raining in bangkok june",
+      "acoustic_keywords": [
+        "loud",
+        "continuous",
+        "high-frequency",
+        "intense",
+        "sustained"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Rain falling in Bangkok in June.\", \"combined_text_hint\": \"Rainfall in Bangkok in June with loud, continuous, high-frequency, intense, sustained sounds.\" }",
+    "_fallback": false,
+    "acoustic": "loud, continuous, high-frequency, intense, sustained"
+  },
+  "qvim_eval:Rain/Raining on the Glass Window 20180905-4.wav": {
+    "literal_acoustic": "rain raining on the glass window, rapid, metallic, clattering, sharp, high-pitched",
+    "combined": "Rain clattering on a glass window with rapid metallic sounds, sharp and high-pitched.",
+    "_fields": {
+      "sound_category": "rain",
+      "additional_literal_descriptors": "raining on the glass window",
+      "acoustic_keywords": [
+        "rapid",
+        "metallic",
+        "clattering",
+        "sharp",
+        "high-pitched"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Rain falling on a glass window.\", \"combined_text_hint\": \"Rain clattering on a glass window with rapid metallic sounds, sharp and high-pitched.\" }",
+    "_fallback": false,
+    "acoustic": "rapid, metallic, clattering, sharp, high-pitched"
+  },
+  "qvim_eval:Rip/FOLYProp_Cord Package Remove_PSE_BW-BD3HL_n7RXJ.wav": {
+    "literal_acoustic": "rip cord package remove, sharp, high-pitched, brief, metallic, percussive",
+    "combined": "A cord package being ripped open with a sharp high-pitched metallic percussive sound and a brief duration.",
+    "_fields": {
+      "sound_category": "rip",
+      "additional_literal_descriptors": "cord package remove",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A cord package being ripped open.\", \"combined_text_hint\": \"A cord package being ripped open with a sharp high-pitched metallic percussive sound and a brief duration.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief, metallic, percussive"
+  },
+  "qvim_eval:Rip/OBJPack_Cardboard Rip_PSE_BW-BD3HL_7D2S9.wav": {
+    "literal_acoustic": "rip cardboard, loud, sharp, high-pitched, abrupt, metallic",
+    "combined": "A loud, sharp, high-pitched, abrupt metallic rip in cardboard.",
+    "_fields": {
+      "sound_category": "rip",
+      "additional_literal_descriptors": "cardboard",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "high-pitched",
+        "abrupt",
+        "metallic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A rip in a cardboard material.\", \"combined_text_hint\": \"A loud, sharp, high-pitched, abrupt metallic rip in cardboard.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, high-pitched, abrupt, metallic"
+  },
+  "qvim_eval:Rip/PAPRRip_Paper Rip Long 02_PSE_CLACK_wENWz.wav": {
+    "literal_acoustic": "rip paper long, sharp, high-pitched, brief, metallic, transient",
+    "combined": "A long piece of paper rips with a sharp, high-pitched, brief, metallic, transient sound.",
+    "_fields": {
+      "sound_category": "rip",
+      "additional_literal_descriptors": "paper long",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "transient"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A long piece of paper rips.\", \"combined_text_hint\": \"A long piece of paper rips with a sharp, high-pitched, brief, metallic, transient sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief, metallic, transient"
+  },
+  "qvim_eval:Rip/PAPRRip_Paper Tear Light Slow 3_PSE_BR-C_fd20o.wav": {
+    "literal_acoustic": "rip paper tear light slow, loud, sharp, high-pitched, abrupt, metallic",
+    "combined": "A paper rip with a loud, sharp, high-pitched, abrupt metallic sound.",
+    "_fields": {
+      "sound_category": "rip",
+      "additional_literal_descriptors": "paper tear light slow",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "high-pitched",
+        "abrupt",
+        "metallic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A paper rip.\", \"combined_text_hint\": \"A paper rip with a loud, sharp, high-pitched, abrupt metallic sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, high-pitched, abrupt, metallic"
+  },
+  "qvim_eval:Scratch/Scratching pants.wav": {
+    "literal_acoustic": "scratch scratching pants, rapid, rhythmic, high-frequency, percussive, consistent",
+    "combined": "A person scratching their pants with rapid, rhythmic, high-frequency, percussive, and consistent scratching sounds.",
+    "_fields": {
+      "sound_category": "scratch",
+      "additional_literal_descriptors": "scratching pants",
+      "acoustic_keywords": [
+        "rapid",
+        "rhythmic",
+        "high-frequency",
+        "percussive",
+        "consistent"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A person scratching their pants.\", \"combined_text_hint\": \"A person scratching their pants with rapid, rhythmic, high-frequency, percussive, and consistent scratching sounds.\" }",
+    "_fallback": false,
+    "acoustic": "rapid, rhythmic, high-frequency, percussive, consistent"
+  },
+  "qvim_eval:Scratch/Scratching(2).wav": {
+    "literal_acoustic": "scratch scratching, high-pitched, rapid, staccato, sharp, continuous",
+    "combined": "A high-pitched, rapid, staccato, sharp, continuous scratch sound.",
+    "_fields": {
+      "sound_category": "scratch",
+      "additional_literal_descriptors": "scratching",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "staccato",
+        "sharp",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A scratching sound.\", \"combined_text_hint\": \"A high-pitched, rapid, staccato, sharp, continuous scratch sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, staccato, sharp, continuous"
+  },
+  "qvim_eval:Scratch/Scratching(3).wav": {
+    "literal_acoustic": "scratch scratching, loud, rhythmic, metallic, sharp, continuous",
+    "combined": "A loud, rhythmic, metallic, sharp, continuous scratch sound.",
+    "_fields": {
+      "sound_category": "scratch",
+      "additional_literal_descriptors": "scratching",
+      "acoustic_keywords": [
+        "loud",
+        "rhythmic",
+        "metallic",
+        "sharp",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A scratching sound.\", \"combined_text_hint\": \"A loud, rhythmic, metallic, sharp, continuous scratch sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, rhythmic, metallic, sharp, continuous"
+  },
+  "qvim_eval:Scratch/Skin scratch - Itchy sound.wav": {
+    "literal_acoustic": "scratch skin itchy sound, high-pitched, rapid, metallic, continuous, sharp",
+    "combined": "A high-pitched, rapid, metallic, continuous, sharp skin scratch",
+    "_fields": {
+      "sound_category": "scratch",
+      "additional_literal_descriptors": "skin itchy sound",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "metallic",
+        "continuous",
+        "sharp"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A high-pitched, rapid, metallic, continuous, sharp skin scratch.\", \"combined_text_hint\": \"A high-pitched, rapid, metallic, continuous, sharp skin scratch\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, metallic, continuous, sharp"
+  },
+  "qvim_eval:Scratch/scratching metal with fingernails 02.wav": {
+    "literal_acoustic": "scratch scratching metal with fingernails, metallic, clinking, rapid, high-pitched, continuous",
+    "combined": "A fingernail scratches metal with metallic clinking, rapid high-pitched continuous sound",
+    "_fields": {
+      "sound_category": "scratch",
+      "additional_literal_descriptors": "scratching metal with fingernails",
+      "acoustic_keywords": [
+        "metallic",
+        "clinking",
+        "rapid",
+        "high-pitched",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A fingernail scratches metal.\", \"combined_text_hint\": \"A fingernail scratches metal with metallic clinking, rapid high-pitched continuous sound\" }",
+    "_fallback": false,
+    "acoustic": "metallic, clinking, rapid, high-pitched, continuous"
+  },
+  "qvim_eval:Smash/Glass Smash 5.wav": {
+    "literal_acoustic": "smash glass, loud, sharp, high-pitched, abrupt, metallic",
+    "combined": "Glass is being smashed with a loud, sharp, high-pitched, abrupt, metallic sound.",
+    "_fields": {
+      "sound_category": "smash",
+      "additional_literal_descriptors": "glass",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "high-pitched",
+        "abrupt",
+        "metallic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Glass is being smashed.\", \"combined_text_hint\": \"Glass is being smashed with a loud, sharp, high-pitched, abrupt, metallic sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, high-pitched, abrupt, metallic"
+  },
+  "qvim_eval:Smash/S30-15 Crash inside building.wav": {
+    "literal_acoustic": "smash crash inside building, loud, abrupt, metallic",
+    "combined": "A smash inside a building with a loud and abrupt metallic sound.",
+    "_fields": {
+      "sound_category": "smash",
+      "additional_literal_descriptors": "crash inside building",
+      "acoustic_keywords": [
+        "loud",
+        "abrupt",
+        "metallic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A smash inside a building.\", \"combined_text_hint\": \"A smash inside a building with a loud and abrupt metallic sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, abrupt, metallic"
+  },
+  "qvim_eval:Smash/S38-23 Huge skid and good crash bits.wav": {
+    "literal_acoustic": "smash huge skid and good crash bits, high-pitched, sustained, piercing, intense, reverberant",
+    "combined": "A huge skid and good crash bits with high-pitched, sustained, piercing, intense, and reverberant sounds.",
+    "_fields": {
+      "sound_category": "smash",
+      "additional_literal_descriptors": "huge skid and good crash bits",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sustained",
+        "piercing",
+        "intense",
+        "reverberant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A huge skid and good crash bits.\", \"combined_text_hint\": \"A huge skid and good crash bits with high-pitched, sustained, piercing, intense, and reverberant sounds.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sustained, piercing, intense, reverberant"
+  },
+  "qvim_eval:Smash/SFX_Destruction_Ice_x04.wav": {
+    "literal_acoustic": "smash destruction ice, loud, sharp, percussive",
+    "combined": "Destructive ice smashing with a loud, sharp, percussive sound.",
+    "_fields": {
+      "sound_category": "smash",
+      "additional_literal_descriptors": "destruction ice",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "percussive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Something destructive made of ice smashes.\", \"combined_text_hint\": \"Destructive ice smashing with a loud, sharp, percussive sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, percussive"
+  },
+  "qvim_eval:Smash/Smash plastic.wav": {
+    "literal_acoustic": "smash plastic, sharp, high-pitched, brief",
+    "combined": "A plastic item is smashed with a sharp high-pitched sound and brief duration.",
+    "_fields": {
+      "sound_category": "smash",
+      "additional_literal_descriptors": "plastic",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A plastic item is smashed.\", \"combined_text_hint\": \"A plastic item is smashed with a sharp high-pitched sound and brief duration.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief"
+  },
+  "qvim_eval:Smash/SmashCeramic.wav": {
+    "literal_acoustic": "smash ceramic, sharp, metallic, rapid, percussive, high-pitched",
+    "combined": "A ceramic item is smashed with a sharp, metallic, rapid, percussive, high-pitched sound.",
+    "_fields": {
+      "sound_category": "smash",
+      "additional_literal_descriptors": "ceramic",
+      "acoustic_keywords": [
+        "sharp",
+        "metallic",
+        "rapid",
+        "percussive",
+        "high-pitched"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A ceramic item is smashed.\", \"combined_text_hint\": \"A ceramic item is smashed with a sharp, metallic, rapid, percussive, high-pitched sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, metallic, rapid, percussive, high-pitched"
+  },
+  "qvim_eval:Smash/squishing.wav": {
+    "literal_acoustic": "smash squishing, sharp, percussive, metallic",
+    "combined": "A smash squishing with a sharp and percussive metallic sound.",
+    "_fields": {
+      "sound_category": "smash",
+      "additional_literal_descriptors": "squishing",
+      "acoustic_keywords": [
+        "sharp",
+        "percussive",
+        "metallic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A smash squishing with metallic sound.\", \"combined_text_hint\": \"A smash squishing with a sharp and percussive metallic sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, percussive, metallic"
+  },
+  "qvim_eval:SnakeHissing/HIS_hissing_cat_snake.wav": {
+    "literal_acoustic": "snake hissing cat, hiss, high-frequency, continuous, steady, faint",
+    "combined": "A cat hisses at a snake with a high-frequency hiss, continuous, steady, and faint.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "cat",
+      "acoustic_keywords": [
+        "hiss",
+        "high-frequency",
+        "continuous",
+        "steady",
+        "faint"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A cat hisses at a snake.\", \"combined_text_hint\": \"A cat hisses at a snake with a high-frequency hiss, continuous, steady, and faint.\" }",
+    "_fallback": false,
+    "acoustic": "hiss, high-frequency, continuous, steady, faint"
+  },
+  "qvim_eval:SnakeHissing/Hiss_hissing_cat_snake.wav": {
+    "literal_acoustic": "snake hissing hiss cat, high-pitched, continuous, metallic, sharp, resonant",
+    "combined": "A high-pitched, continuous, metallic, sharp, resonant hiss near a cat.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "hiss cat",
+      "acoustic_keywords": [
+        "high-pitched",
+        "continuous",
+        "metallic",
+        "sharp",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A snake hissing near a cat.\", \"combined_text_hint\": \"A high-pitched, continuous, metallic, sharp, resonant hiss near a cat.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, continuous, metallic, sharp, resonant"
+  },
+  "qvim_eval:SnakeHissing/Hiss_hissing_cat_snake2.wav": {
+    "literal_acoustic": "snake hissing hiss cat, hiss, high-frequency, continuous, steady, faint",
+    "combined": "A snake hissing sound similar to a cat with a high-frequency, continuous, steady, and faint hiss.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "hiss cat",
+      "acoustic_keywords": [
+        "hiss",
+        "high-frequency",
+        "continuous",
+        "steady",
+        "faint"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A snake hissing sound similar to a cat.\", \"combined_text_hint\": \"A snake hissing sound similar to a cat with a high-frequency, continuous, steady, and faint hiss.\" }",
+    "_fallback": false,
+    "acoustic": "hiss, high-frequency, continuous, steady, faint"
+  },
+  "qvim_eval:SnakeHissing/Hissing.wav": {
+    "literal_acoustic": "snake hissing, high-pitched, sustained, metallic, sharp, resonant",
+    "combined": "A snake hissing with a high-pitched, sustained, metallic, sharp, and resonant sound.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sustained",
+        "metallic",
+        "sharp",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A snake hissing.\", \"combined_text_hint\": \"A snake hissing with a high-pitched, sustained, metallic, sharp, and resonant sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sustained, metallic, sharp, resonant"
+  },
+  "qvim_eval:SnakeHissing/Hisss.wav": {
+    "literal_acoustic": "snake hissing hisss, hiss, low-frequency, continuous",
+    "combined": "A snake hisses with a low-frequency and continuous sound.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "hisss",
+      "acoustic_keywords": [
+        "hiss",
+        "low-frequency",
+        "continuous"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A snake hisses.\", \"combined_text_hint\": \"A snake hisses with a low-frequency and continuous sound.\" }",
+    "_fallback": false,
+    "acoustic": "hiss, low-frequency, continuous"
+  },
+  "qvim_eval:SnakeHissing/Siseo Hiss.wav": {
+    "literal_acoustic": "snake hissing siseo hiss, high-pitched, rapid, continuous, metallic, abrasive",
+    "combined": "A snake hisses with a high-pitched, rapid, continuous, metallic, and abrasive sound.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "siseo hiss",
+      "acoustic_keywords": [
+        "high-pitched",
+        "rapid",
+        "continuous",
+        "metallic",
+        "abrasive"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A snake hisses.\", \"combined_text_hint\": \"A snake hisses with a high-pitched, rapid, continuous, metallic, and abrasive sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, rapid, continuous, metallic, abrasive"
+  },
+  "qvim_eval:SnakeHissing/SnakeHiss.wav": {
+    "literal_acoustic": "snake hissing hiss, high-pitched, continuous, hissing, steady, intense",
+    "combined": "A snake hissing with a high-pitched, continuous, intense, steady hiss.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "hiss",
+      "acoustic_keywords": [
+        "high-pitched",
+        "continuous",
+        "hissing",
+        "steady",
+        "intense"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A snake hissing.\", \"combined_text_hint\": \"A snake hissing with a high-pitched, continuous, intense, steady hiss.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, continuous, hissing, steady, intense"
+  },
+  "qvim_eval:SnakeHissing/snakeecho2.wav": {
+    "literal_acoustic": "snake hissing, high-pitched, continuous, hissing, steady, intense",
+    "combined": "A snake hissing with a high-pitched, continuous, intense, steady hiss.",
+    "_fields": {
+      "sound_category": "snake hissing",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "high-pitched",
+        "continuous",
+        "hissing",
+        "steady",
+        "intense"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A snake hissing.\", \"combined_text_hint\": \"A snake hissing with a high-pitched, continuous, intense, steady hiss.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, continuous, hissing, steady, intense"
+  },
+  "qvim_eval:Snoring/Snoring lightly.wav": {
+    "literal_acoustic": "snoring lightly, low-frequency, guttural, resonant, sustained, breathy",
+    "combined": "Lightly snoring with low-frequency, guttural, resonant, sustained, and breathy qualities.",
+    "_fields": {
+      "sound_category": "snoring",
+      "additional_literal_descriptors": "lightly",
+      "acoustic_keywords": [
+        "low-frequency",
+        "guttural",
+        "resonant",
+        "sustained",
+        "breathy"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Lightly snoring.\", \"combined_text_hint\": \"Lightly snoring with low-frequency, guttural, resonant, sustained, and breathy qualities.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, guttural, resonant, sustained, breathy"
+  },
+  "qvim_eval:Snoring/Snoring.wav": {
+    "literal_acoustic": "snoring, low-frequency, guttural, continuous, resonant, rhythmic",
+    "combined": "Snoring with low-frequency, guttural, continuous, resonant, and rhythmic qualities.",
+    "_fields": {
+      "sound_category": "snoring",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "low-frequency",
+        "guttural",
+        "continuous",
+        "resonant",
+        "rhythmic"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Snoring.\", \"combined_text_hint\": \"Snoring with low-frequency, guttural, continuous, resonant, and rhythmic qualities.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, guttural, continuous, resonant, rhythmic"
+  },
+  "qvim_eval:Snoring/Snoring_french_bulldog.wav": {
+    "literal_acoustic": "snoring french bulldog, low-frequency, rhythmic, continuous, guttural, resonant",
+    "combined": "A French bulldog snoring with low-frequency, rhythmic, continuous, guttural, resonant sounds.",
+    "_fields": {
+      "sound_category": "snoring",
+      "additional_literal_descriptors": "french bulldog",
+      "acoustic_keywords": [
+        "low-frequency",
+        "rhythmic",
+        "continuous",
+        "guttural",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A French bulldog snoring.\", \"combined_text_hint\": \"A French bulldog snoring with low-frequency, rhythmic, continuous, guttural, resonant sounds.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, rhythmic, continuous, guttural, resonant"
+  },
+  "qvim_eval:Snoring/snoring woman.wav": {
+    "literal_acoustic": "snoring woman, loud, low-pitched, guttural, rhythmic, forceful",
+    "combined": "A woman snoring loudly with a low-pitched, guttural, rhythmic, and forceful sound.",
+    "_fields": {
+      "sound_category": "snoring",
+      "additional_literal_descriptors": "woman",
+      "acoustic_keywords": [
+        "loud",
+        "low-pitched",
+        "guttural",
+        "rhythmic",
+        "forceful"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A woman snoring.\", \"combined_text_hint\": \"A woman snoring loudly with a low-pitched, guttural, rhythmic, and forceful sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, low-pitched, guttural, rhythmic, forceful"
+  },
+  "qvim_eval:Spring/WHSH_SFX Flash Spring Fling 1_PSE_BR-C_O4GVm.wav": {
+    "literal_acoustic": "spring flash fling, sharp, high-pitched, brief, metallic, transient",
+    "combined": "A spring makes a sharp, high-pitched, brief, metallic, transient sound.",
+    "_fields": {
+      "sound_category": "spring",
+      "additional_literal_descriptors": "flash fling",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "transient"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A spring makes a flash fling sound.\", \"combined_text_hint\": \"A spring makes a sharp, high-pitched, brief, metallic, transient sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief, metallic, transient"
+  },
+  "qvim_eval:Spring/WOODMisc_Ruler Spring Boing_PSE_GEN_Xoi8Z.wav": {
+    "literal_acoustic": "spring ruler boing, metallic, sharp, high-pitched, brief, resonant",
+    "combined": "A ruler boing with metallic, sharp, high-pitched, brief, and resonant tones.",
+    "_fields": {
+      "sound_category": "spring",
+      "additional_literal_descriptors": "ruler boing",
+      "acoustic_keywords": [
+        "metallic",
+        "sharp",
+        "high-pitched",
+        "brief",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A ruler makes a boing sound.\", \"combined_text_hint\": \"A ruler boing with metallic, sharp, high-pitched, brief, and resonant tones.\" }",
+    "_fallback": false,
+    "acoustic": "metallic, sharp, high-pitched, brief, resonant"
+  },
+  "qvim_eval:Spring/WOODMisc_Ruler Spring Boing_PSE_GEN_tLci8.wav": {
+    "literal_acoustic": "spring ruler boing, loud, sharp, metallic, percussive, brief",
+    "combined": "A ruler boing with a loud, sharp, metallic, percussive, and brief sound.",
+    "_fields": {
+      "sound_category": "spring",
+      "additional_literal_descriptors": "ruler boing",
+      "acoustic_keywords": [
+        "loud",
+        "sharp",
+        "metallic",
+        "percussive",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A ruler makes a boing sound.\", \"combined_text_hint\": \"A ruler boing with a loud, sharp, metallic, percussive, and brief sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, sharp, metallic, percussive, brief"
+  },
+  "qvim_eval:SwordShing/WEAPSwrd_Sword Broad Hits Hard 1_PSE_BR-C_I5QP9(2).wav": {
+    "literal_acoustic": "sword shing broad hits hard, high-pitched, metallic, sharp, brief, resonant",
+    "combined": "A sword makes broad hits hard with high-pitched, metallic, sharp, brief, and resonant sounds.",
+    "_fields": {
+      "sound_category": "sword shing",
+      "additional_literal_descriptors": "broad hits hard",
+      "acoustic_keywords": [
+        "high-pitched",
+        "metallic",
+        "sharp",
+        "brief",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A sword makes broad hits hard.\", \"combined_text_hint\": \"A sword makes broad hits hard with high-pitched, metallic, sharp, brief, and resonant sounds.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, metallic, sharp, brief, resonant"
+  },
+  "qvim_eval:SwordShing/WEAPSwrd_Sword Broad Hits Hard 1_PSE_BR-C_I5QP9(3).wav": {
+    "literal_acoustic": "sword shing broad hits hard, high-pitched, metallic, resonant, sharp, brief",
+    "combined": "Broad hits of a sword with high-pitched, metallic, resonant, sharp, and brief sounds.",
+    "_fields": {
+      "sound_category": "sword shing",
+      "additional_literal_descriptors": "broad hits hard",
+      "acoustic_keywords": [
+        "high-pitched",
+        "metallic",
+        "resonant",
+        "sharp",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Broad hits of a sword with a metallic sound.\", \"combined_text_hint\": \"Broad hits of a sword with high-pitched, metallic, resonant, sharp, and brief sounds.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, metallic, resonant, sharp, brief"
+  },
+  "qvim_eval:SwordShing/WEAPSwrd_Sword Hits 01_PSE_SCSE_1ME35.wav": {
+    "literal_acoustic": "sword shing hits, high-pitched, metallic, sharp, brief, resonant",
+    "combined": "A sword hits with a high-pitched, metallic, sharp, brief, and resonant sound.",
+    "_fields": {
+      "sound_category": "sword shing",
+      "additional_literal_descriptors": "hits",
+      "acoustic_keywords": [
+        "high-pitched",
+        "metallic",
+        "sharp",
+        "brief",
+        "resonant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A sword hits.\", \"combined_text_hint\": \"A sword hits with a high-pitched, metallic, sharp, brief, and resonant sound.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, metallic, sharp, brief, resonant"
+  },
+  "qvim_eval:SwordShing/WEAPSwrd_Sword Scrape_PSE_BW-BD3_yUSTs.wav": {
+    "literal_acoustic": "sword shing scrape, high-pitched, sharp, brief, metallic, transient",
+    "combined": "A high-pitched, sharp, brief, metallic, transient sword scrape.",
+    "_fields": {
+      "sound_category": "sword shing",
+      "additional_literal_descriptors": "scrape",
+      "acoustic_keywords": [
+        "high-pitched",
+        "sharp",
+        "brief",
+        "metallic",
+        "transient"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A sword scraping.\", \"combined_text_hint\": \"A high-pitched, sharp, brief, metallic, transient sword scrape.\" }",
+    "_fallback": false,
+    "acoustic": "high-pitched, sharp, brief, metallic, transient"
+  },
+  "qvim_eval:Thunder/THUN_Thunder Rumble Rolls No Rain_PSE_BR-C_0eBgn(4).wav": {
+    "literal_acoustic": "thunder rumble rolls no rain, thunder, low-frequency rumble, reverberation, intensity, duration",
+    "combined": "A thunder rumble with low-frequency intensity, reverberation, and duration.",
+    "_fields": {
+      "sound_category": "thunder",
+      "additional_literal_descriptors": "rumble rolls no rain",
+      "acoustic_keywords": [
+        "thunder",
+        "low-frequency rumble",
+        "reverberation",
+        "intensity",
+        "duration"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A thunder rumble without rain.\", \"combined_text_hint\": \"A thunder rumble with low-frequency intensity, reverberation, and duration.\" }",
+    "_fallback": false,
+    "acoustic": "thunder, low-frequency rumble, reverberation, intensity, duration"
+  },
+  "qvim_eval:Thunder/THUN_Thunder Rumbling_PSE_OE_8mMkJ.wav": {
+    "literal_acoustic": "thunder rumbling, thunder, low-frequency rumble, reverberation",
+    "combined": "Thunder with a low-frequency rumble and reverberation",
+    "_fields": {
+      "sound_category": "thunder",
+      "additional_literal_descriptors": "rumbling",
+      "acoustic_keywords": [
+        "thunder",
+        "low-frequency rumble",
+        "reverberation"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"Thunder with a rumbling sound.\", \"combined_text_hint\": \"Thunder with a low-frequency rumble and reverberation\" }",
+    "_fallback": false,
+    "acoustic": "thunder, low-frequency rumble, reverberation"
+  },
+  "qvim_eval:Thunder/THUN_Thunder Strikes_PSE_OE_mKBDv(2).wav": {
+    "literal_acoustic": "thunder strikes, loud, low-frequency, reverberant",
+    "combined": "A thunder strike with a loud, low-frequency, reverberant sound.",
+    "_fields": {
+      "sound_category": "thunder",
+      "additional_literal_descriptors": "strikes",
+      "acoustic_keywords": [
+        "loud",
+        "low-frequency",
+        "reverberant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A thunder strike.\", \"combined_text_hint\": \"A thunder strike with a loud, low-frequency, reverberant sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, low-frequency, reverberant"
+  },
+  "qvim_eval:Thunder/THUN_Thunder Strikes_PSE_OE_mKBDv.wav": {
+    "literal_acoustic": "thunder strikes, loud, low-frequency, reverberant",
+    "combined": "A thunder strike with a loud, low-frequency, reverberant sound.",
+    "_fields": {
+      "sound_category": "thunder",
+      "additional_literal_descriptors": "strikes",
+      "acoustic_keywords": [
+        "loud",
+        "low-frequency",
+        "reverberant"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A thunder strike.\", \"combined_text_hint\": \"A thunder strike with a loud, low-frequency, reverberant sound.\" }",
+    "_fallback": false,
+    "acoustic": "loud, low-frequency, reverberant"
+  },
+  "qvim_eval:Whip/Whip06.wav": {
+    "literal_acoustic": "whip, sharp, high-pitched, brief",
+    "combined": "A whip with a sharp, high-pitched, and brief sound.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A whip.\", \"combined_text_hint\": \"A whip with a sharp, high-pitched, and brief sound.\" }",
+    "_fallback": false,
+    "acoustic": "sharp, high-pitched, brief"
+  },
+  "qvim_eval:Whip/Whip31.wav": {
+    "literal_acoustic": "whip, low-frequency, continuous, steady, mechanical, hum",
+    "combined": "A whip with low-frequency, continuous, steady, mechanical hum.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "low-frequency",
+        "continuous",
+        "steady",
+        "mechanical",
+        "hum"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A whip.\", \"combined_text_hint\": \"A whip with low-frequency, continuous, steady, mechanical hum.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, continuous, steady, mechanical, hum"
+  },
+  "qvim_eval:Whip/Whip32.wav": {
+    "literal_acoustic": "whip, low-frequency, continuous, steady, smooth, unmodulated",
+    "combined": "A whip with low-frequency, continuous, steady, smooth, unmodulated sound.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "low-frequency",
+        "continuous",
+        "steady",
+        "smooth",
+        "unmodulated"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A whip.\", \"combined_text_hint\": \"A whip with low-frequency, continuous, steady, smooth, unmodulated sound.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, continuous, steady, smooth, unmodulated"
+  },
+  "qvim_eval:Whip/Whip33.wav": {
+    "literal_acoustic": "whip, low-pitched, resonant, sustained",
+    "combined": "A whip with a low-pitched, resonant, sustained sound.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "low-pitched",
+        "resonant",
+        "sustained"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A whip.\", \"combined_text_hint\": \"A whip with a low-pitched, resonant, sustained sound.\" }",
+    "_fallback": false,
+    "acoustic": "low-pitched, resonant, sustained"
+  },
+  "qvim_eval:Whip/Whip41.wav": {
+    "literal_acoustic": "whip, low-pitched, resonant, sustained",
+    "combined": "A whip with a low-pitched, resonant, sustained sound.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "low-pitched",
+        "resonant",
+        "sustained"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A whip.\", \"combined_text_hint\": \"A whip with a low-pitched, resonant, sustained sound.\" }",
+    "_fallback": false,
+    "acoustic": "low-pitched, resonant, sustained"
+  },
+  "qvim_eval:Whip/Whip61.wav": {
+    "literal_acoustic": "whip, low-frequency, continuous, steady, mechanical, hum",
+    "combined": "A whip with low-frequency, continuous, steady, mechanical hum.",
+    "_fields": {
+      "sound_category": "whip",
+      "additional_literal_descriptors": "",
+      "acoustic_keywords": [
+        "low-frequency",
+        "continuous",
+        "steady",
+        "mechanical",
+        "hum"
+      ]
+    },
+    "_llm_reply": "{ \"literal_description\": \"A whip.\", \"combined_text_hint\": \"A whip with low-frequency, continuous, steady, mechanical hum.\" }",
+    "_fallback": false,
+    "acoustic": "low-frequency, continuous, steady, mechanical, hum"
+  }
+}

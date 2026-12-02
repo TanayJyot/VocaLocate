@@ -1,0 +1,227 @@
+{
+  "phase": "evaluation",
+  "selected_alpha": 0.71,
+  "selected_text_weight": 0.29000000000000004,
+  "evaluation_split": "test",
+  "hint_condition": "acoustic",
+  "dataset": "qvim",
+  "device": "cuda",
+  "score_generation_device": "cuda",
+  "score_cache_hit": false,
+  "training_overlap_audit": {
+    "status": "not_checked",
+    "reason": "No --training-inventory supplied; training-data overlap is unknown."
+  },
+  "recording_exclusion": {
+    "enabled": true,
+    "policy": "remove candidates whose Freesound recording group/ID or explicit reference ID matches the CSV; remove queries whose target_id names one of those candidates",
+    "overlap_csv_sha256": "4f84eb10927bf60ce5668c608fb8d7fae7f5f747a5cb784c7ed141b21bea5bce",
+    "signature": "6a254f32ddd68906e880aa3dd4d0988a79b30616cf1fd18786851014a7620eba",
+    "canonical_recording_ids": [],
+    "overlap_rows": 1,
+    "recording_id_values": [],
+    "explicit_reference_ids": [
+      "5381a2ec0b79082ff7c5164cb04ddcf6584365452a03eb8d74e113aea0767fe8"
+    ],
+    "excluded_candidate_count": 2,
+    "excluded_candidate_ids": [
+      "5381a2ec0b79082ff7c5164cb04ddcf6584365452a03eb8d74e113aea0767fe8"
+    ],
+    "excluded_query_count": 30,
+    "excluded_query_ids": [
+      "qvim_dev:45f8ed149aa2946cd0f810058d48e45a2393419a54fb0768d804ebb2fe3c26f8",
+      "qvim_dev:45f8ed149aa2946cd0f810058d48e45a2393419a54fb0768d804ebb2fe3c26f8",
+      "qvim_dev:45f8ed149aa2946cd0f810058d48e45a2393419a54fb0768d804ebb2fe3c26f8",
+      "qvim_dev:45f8ed149aa2946cd0f810058d48e45a2393419a54fb0768d804ebb2fe3c26f8",
+      "qvim_dev:45f8ed149aa2946cd0f810058d48e45a2393419a54fb0768d804ebb2fe3c26f8",
+      "qvim_dev:9019a048e85ac8ffc87b216f689cde7fd3c3c8846afe505a2b419d5668914425",
+      "qvim_dev:9019a048e85ac8ffc87b216f689cde7fd3c3c8846afe505a2b419d5668914425",
+      "qvim_dev:9019a048e85ac8ffc87b216f689cde7fd3c3c8846afe505a2b419d5668914425",
+      "qvim_dev:9019a048e85ac8ffc87b216f689cde7fd3c3c8846afe505a2b419d5668914425",
+      "qvim_dev:9019a048e85ac8ffc87b216f689cde7fd3c3c8846afe505a2b419d5668914425",
+      "qvim_dev:99441377b2ca32f3f965868232ce9684c1501069463bff809a4faee0d18da735",
+      "qvim_dev:99441377b2ca32f3f965868232ce9684c1501069463bff809a4faee0d18da735",
+      "qvim_dev:99441377b2ca32f3f965868232ce9684c1501069463bff809a4faee0d18da735",
+      "qvim_dev:99441377b2ca32f3f965868232ce9684c1501069463bff809a4faee0d18da735",
+      "qvim_dev:99441377b2ca32f3f965868232ce9684c1501069463bff809a4faee0d18da735",
+      "qvim_eval:52ec3766e4610216824217497ad8f3e3ba717ce0cefe74d2973d3a1ef90faa7a",
+      "qvim_eval:52ec3766e4610216824217497ad8f3e3ba717ce0cefe74d2973d3a1ef90faa7a",
+      "qvim_eval:52ec3766e4610216824217497ad8f3e3ba717ce0cefe74d2973d3a1ef90faa7a",
+      "qvim_eval:52ec3766e4610216824217497ad8f3e3ba717ce0cefe74d2973d3a1ef90faa7a",
+      "qvim_eval:52ec3766e4610216824217497ad8f3e3ba717ce0cefe74d2973d3a1ef90faa7a",
+      "qvim_eval:6b569b3197a64f8fe13b03c48d1294d1207ebccda5b7d932debc16d88999dea4",
+      "qvim_eval:6b569b3197a64f8fe13b03c48d1294d1207ebccda5b7d932debc16d88999dea4",
+      "qvim_eval:6b569b3197a64f8fe13b03c48d1294d1207ebccda5b7d932debc16d88999dea4",
+      "qvim_eval:6b569b3197a64f8fe13b03c48d1294d1207ebccda5b7d932debc16d88999dea4",
+      "qvim_eval:6b569b3197a64f8fe13b03c48d1294d1207ebccda5b7d932debc16d88999dea4",
+      "qvim_eval:8e3940b89d8416677f834ef06d585f5814aeead101fd20efdf57d595d7745c23",
+      "qvim_eval:8e3940b89d8416677f834ef06d585f5814aeead101fd20efdf57d595d7745c23",
+      "qvim_eval:8e3940b89d8416677f834ef06d585f5814aeead101fd20efdf57d595d7745c23",
+      "qvim_eval:8e3940b89d8416677f834ef06d585f5814aeead101fd20efdf57d595d7745c23",
+      "qvim_eval:8e3940b89d8416677f834ef06d585f5814aeead101fd20efdf57d595d7745c23"
+    ],
+    "unmatched_recording_ids": []
+  },
+  "n_queries_scored": 1036,
+  "n_candidates": 97,
+  "selected": {
+    "mrr": 0.38725050524557497,
+    "recall@1": 0.22876447876447875,
+    "recall@5": 0.5878378378378378,
+    "recall@10": 0.7432432432432432,
+    "category_precision@20": 0.18180501930501933,
+    "category_precision@20_n": 1036,
+    "top1_category_accuracy": 0.5656370656370656,
+    "top1_category_accuracy_n": 1036,
+    "within_category_mrr": 0.6087033462033462,
+    "within_category_mrr_n": 1036,
+    "mrr_loss": 0.612749494754425
+  },
+  "baselines": {
+    "text_only": {
+      "mrr": 0.18392641521049213,
+      "recall@1": 0.07818532818532818,
+      "recall@5": 0.2828185328185328,
+      "recall@10": 0.40444015444015446,
+      "category_precision@20": 0.12142857142857144,
+      "category_precision@20_n": 1036,
+      "top1_category_accuracy": 0.27413127413127414,
+      "top1_category_accuracy_n": 1036,
+      "within_category_mrr": 0.537902187902188,
+      "within_category_mrr_n": 1036,
+      "mrr_loss": 0.8160735847895079
+    },
+    "equal_weight": {
+      "mrr": 0.3788518576479053,
+      "recall@1": 0.21525096525096524,
+      "recall@5": 0.5974903474903475,
+      "recall@10": 0.75,
+      "category_precision@20": 0.182480694980695,
+      "category_precision@20_n": 1036,
+      "top1_category_accuracy": 0.5347490347490348,
+      "top1_category_accuracy_n": 1036,
+      "within_category_mrr": 0.6062890696819268,
+      "within_category_mrr_n": 1036,
+      "mrr_loss": 0.6211481423520947
+    },
+    "voice_only": {
+      "mrr": 0.3431570042978323,
+      "recall@1": 0.1998069498069498,
+      "recall@5": 0.5086872586872587,
+      "recall@10": 0.6554054054054054,
+      "category_precision@20": 0.16785714285714284,
+      "category_precision@20_n": 1036,
+      "top1_category_accuracy": 0.4855212355212355,
+      "top1_category_accuracy_n": 1036,
+      "within_category_mrr": 0.6006561408347123,
+      "within_category_mrr_n": 1036,
+      "mrr_loss": 0.6568429957021678
+    }
+  },
+  "paired_group_bootstrap_95ci": {
+    "selected_minus_voice_only": {
+      "mrr": {
+        "mean_difference": 0.04409350094774266,
+        "ci95_low": 0.019996194450365417,
+        "ci95_high": 0.07346985116562373,
+        "recording_groups": 97
+      },
+      "category_precision@20": {
+        "mean_difference": 0.013947876447876447,
+        "ci95_low": 0.00796538913181271,
+        "ci95_high": 0.020326528926973484,
+        "recording_groups": 97
+      },
+      "within_category_mrr": {
+        "mean_difference": 0.00804720536863394,
+        "ci95_low": -0.014669825457064545,
+        "ci95_high": 0.030168786376607096,
+        "recording_groups": 97
+      }
+    },
+    "selected_minus_text_only": {
+      "mrr": {
+        "mean_difference": 0.20332409003508287,
+        "ci95_low": 0.1356711171492994,
+        "ci95_high": 0.2705072230416176,
+        "recording_groups": 97
+      },
+      "category_precision@20": {
+        "mean_difference": 0.06037644787644788,
+        "ci95_low": 0.04344930390797375,
+        "ci95_high": 0.07820232107251285,
+        "recording_groups": 97
+      },
+      "within_category_mrr": {
+        "mean_difference": 0.0708011583011583,
+        "ci95_low": -0.0023166009508220524,
+        "ci95_high": 0.14786033800096773,
+        "recording_groups": 97
+      }
+    },
+    "selected_minus_equal_weight": {
+      "mrr": {
+        "mean_difference": 0.008398647597669714,
+        "ci95_low": -0.021502025217877266,
+        "ci95_high": 0.03763703783215958,
+        "recording_groups": 97
+      },
+      "category_precision@20": {
+        "mean_difference": -0.0006756756756756753,
+        "ci95_low": -0.005136878290422755,
+        "ci95_high": 0.003927789978719539,
+        "recording_groups": 97
+      },
+      "within_category_mrr": {
+        "mean_difference": 0.0024142765214193794,
+        "ci95_low": -0.018530871023488413,
+        "ci95_high": 0.024263896599428687,
+        "recording_groups": 97
+      }
+    }
+  },
+  "uncertainty": {
+    "method": "paired recording-group bootstrap",
+    "seed": 491,
+    "resamples": 1000
+  },
+  "category_diagnostic_coverage": {
+    "target_category_known": 1036,
+    "missing_candidate_category_labels": 0
+  },
+  "cache": "<WORK>\\cache\\scores\\972d28cd6ee70fac86a7486649a3d58be92c82dabd9295c6b9f18895f608bad3.npz",
+  "excluded_query_ids": [],
+  "compatibility": {
+    "implementation": "fusion-calibration-v2",
+    "checkpoint_sha256": "cd3b90820b3dc21c3cdd58fc3b328f763cb83281842a63b83abc10e5a517d7a9",
+    "clap_model": "<CLAP laion/clap-htsat-unfused@8fa0f1c>",
+    "preprocessing": {
+      "audio": {
+        "sample_rate": 32000,
+        "max_duration_sec": 20.0,
+        "min_duration_sec": 0.1,
+        "silence_peak_dbfs": -60.0,
+        "trim_db": -50.0,
+        "target_rms_dbfs": -20.0,
+        "max_peak_dbfs": -1.0,
+        "clip_threshold": 0.999,
+        "clipped_ratio_flag": 0.01
+      },
+      "features": {
+        "n_fft": 1024,
+        "win_length": 800,
+        "hop_length": 320,
+        "n_mels": 128,
+        "fmin": 0.0,
+        "fmax": 15000.0,
+        "preemphasis": 0.97
+      }
+    },
+    "clap_local_assets_sha256": "505a9d5c1914cb8e61d27b0dc47590d355ade367bc58aa52720ef53a476bb686",
+    "hint_condition": "acoustic",
+    "recording_exclusion_signature": "6a254f32ddd68906e880aa3dd4d0988a79b30616cf1fd18786851014a7620eba",
+    "data_hash": "91bcd3b957abe37f24cbebd32c6d9e055f6223d49b45c321ede8add6c69faa9e",
+    "training_inventory_sha256": null,
+    "compatibility_hash": "a9037938698cbd6b73a80fec97309321cb34614afc0033337300df7688553683"
+  }
+}

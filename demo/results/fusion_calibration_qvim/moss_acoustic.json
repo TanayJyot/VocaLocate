@@ -1,0 +1,3391 @@
+{
+  "model": "OpenMOSS-Team/MOSS-Audio-4B-Instruct",
+  "model_revision": "3d06de33e750be89cf13630274d90fcee81d128f",
+  "prompt_sha256": "d9995d2b555d42e3427410fd065ea9c0c3aee2380635d5f38b433f6171ff18d2",
+  "n": 217,
+  "n_failed": 0,
+  "sounds": {
+    "qvim_dev:Birds/Bird Noise-10.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, clear, melodic",
+      "tags": [
+        "high-pitched",
+        "clear",
+        "melodic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, clear, melodic",
+      "duration_sec": 2.578,
+      "sample_rate": 16000,
+      "file_sha256": "0b618b06632428cb05ad1ab40598f6229ac2ab9b18b84a830dd5d7fd5158b981",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Birds/BirdNoise-4.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, continuous, sharp, metallic",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "continuous",
+        "sharp",
+        "metallic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, continuous, sharp, metallic",
+      "duration_sec": 2.475,
+      "sample_rate": 16000,
+      "file_sha256": "a8fb5baa6978cfe3878e21623e02c2e57b9ac4024a2c6319eecb170d29fa73c3",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Birds/BirdNoise-6.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, continuous, clear, natural",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "continuous",
+        "clear",
+        "natural"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, continuous, clear, natural",
+      "duration_sec": 2.753,
+      "sample_rate": 16000,
+      "file_sha256": "5ba03ab78bd1ab69f5b84ac362936bc6df8984327ecce80e0060bd08bd343848",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Birds/agapornis chirping 2.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sharp, rapid, staccato, metallic",
+      "tags": [
+        "high-pitched",
+        "sharp",
+        "rapid",
+        "staccato",
+        "metallic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sharp, rapid, staccato, metallic",
+      "duration_sec": 4.939,
+      "sample_rate": 16000,
+      "file_sha256": "e48da416e1d4eb25092ee5f92a7178b31fcf97fec98054956b787f9b1f051183",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Birds/amb-bird-chirping-001.flac.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sharp, rapid, squeaky, staccato",
+      "tags": [
+        "high-pitched",
+        "sharp",
+        "rapid",
+        "squeaky",
+        "staccato"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sharp, rapid, squeaky, staccato",
+      "duration_sec": 4.984,
+      "sample_rate": 16000,
+      "file_sha256": "8962fa284e4918543eff2ef27abb82ba3a67ceb5108014934b17d52818a6bce2",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:BreakingGlass/Bones Breaking.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, rapid, brittle, percussive",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "rapid",
+        "brittle",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, rapid, brittle, percussive",
+      "duration_sec": 1.964,
+      "sample_rate": 16000,
+      "file_sha256": "60cc067f863d315f49f31f2c189abaf24f28589ba1f6930cc39d12bdc17e4ddb",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:BreakingGlass/Break Mirror003.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, high-pitched, brief, metallic",
+      "tags": [
+        "loud",
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, high-pitched, brief, metallic",
+      "duration_sec": 3.791,
+      "sample_rate": 16000,
+      "file_sha256": "1413d88a58e960baef899daf25291a1981cf5537b8c0acde9c277a60d0b37879",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:BreakingGlass/Breaking Glass Jar on Cement.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, impact",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "impact"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, impact",
+      "duration_sec": 1.469,
+      "sample_rate": 16000,
+      "file_sha256": "8ec7413ccef558f0571ed85d7dc9083091459d86cd9e18ada24e8884933a5fea",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:BreakingGlass/Breaking ice.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, rapid, brittle, transient",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "rapid",
+        "brittle",
+        "transient"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, rapid, brittle, transient",
+      "duration_sec": 2.277,
+      "sample_rate": 16000,
+      "file_sha256": "4bcf9660fd6e9c664b5972ffd062636d61cda7fd8d56eaf24698c38bd7ddacf9",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:BreakingGlass/break05.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, transient",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "transient"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, transient",
+      "duration_sec": 1.946,
+      "sample_rate": 16000,
+      "file_sha256": "b57ab3304ef83f63ef5a517a72a66e34bfae3132afd63b1fd3569ab6fcccf836",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:CarHorn/05 Horn.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sharp, brief, metallic, percussive",
+      "tags": [
+        "high-pitched",
+        "sharp",
+        "brief",
+        "metallic",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sharp, brief, metallic, percussive",
+      "duration_sec": 3.496,
+      "sample_rate": 16000,
+      "file_sha256": "978e0615b543617049c80ceef56624fdae76358422880e73383959692c8ccfd6",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:CarHorn/Car Horn Honk.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sharp, metallic, brief, percussive",
+      "tags": [
+        "high-pitched",
+        "sharp",
+        "metallic",
+        "brief",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sharp, metallic, brief, percussive",
+      "duration_sec": 3.2,
+      "sample_rate": 16000,
+      "file_sha256": "61c06c4e524400bce7c42b3922bc1bfdd87064e8d3e6d811c2afae41a5750022",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:CarHorn/Car horn alarm.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, high-pitched, continuous",
+      "tags": [
+        "loud",
+        "high-pitched",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, high-pitched, continuous",
+      "duration_sec": 4.851,
+      "sample_rate": 16000,
+      "file_sha256": "b715617a4d59fe16693c70c0f535b297c717dab1437d417986fc8ad61937c8b2",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:CarHorn/boedie_alfa_romeo_MiTo_honking_car_horn.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "tags": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "duration_sec": 4.991,
+      "sample_rate": 16000,
+      "file_sha256": "ffebaa9907fcc250d781500db102628f42378b0a9cee520d545dc00e81c9d310",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:CarHorn/car horn honking.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, high-pitched, sharp, brief, metallic",
+      "tags": [
+        "loud",
+        "high-pitched",
+        "sharp",
+        "brief",
+        "metallic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, high-pitched, sharp, brief, metallic",
+      "duration_sec": 0.949,
+      "sample_rate": 16000,
+      "file_sha256": "13744a4fd11d04348ffef7561483a4d41b0a8c6dc6ebae21107f3551946318a9",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Crumple/FOLYProp_Coffee Bag Crumple Handle_PSE_GEN4_Ol6Pp.wav": {
+      "raw_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "tags": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "duration_sec": 4.994,
+      "sample_rate": 16000,
+      "file_sha256": "e7b3f5f9607537e76c8901c3d63a3f6dccab9a76b1b471b5c09adf3490e586a2",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Crumple/GOREMisc_Ribs Unwrap Removing from Hunk of Beef_PSE_OCX_IZfk3.wav": {
+      "raw_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "tags": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "duration_sec": 4.874,
+      "sample_rate": 16000,
+      "file_sha256": "b395fe0078d14daceab7401f0dc040f964380915fcd6d1332e84cf1bc3e8a8ae",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Crumple/OBJWrite_Paper Single Sheet Crumple Long_PSE_GEN_DXR4m.wav": {
+      "raw_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "tags": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "duration_sec": 4.75,
+      "sample_rate": 16000,
+      "file_sha256": "d2097dd37a592e4b96a62bade8fd895d407b82c5e7d078c281d4e4e5c401c76f",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Crumple/PAPRHndl_Crumple Crunch Handle_PSE_GEN_xeXZk.wav": {
+      "raw_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "tags": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "4551a4412a85db7bf5931b638a8e4524bda353c1ea33eb1d90aa050595f7153a",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Crumple/PAPRHndl_Paper Crumple_PSE_BW-BD3_tkdrS.wav": {
+      "raw_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "tags": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "duration_sec": 3.638,
+      "sample_rate": 16000,
+      "file_sha256": "fc047d6135b1dde3fa5da1edc17903df2abbb94fdc5915823a5c1a5ee15108ca",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:DogBarks/ANMLDog_Animal Dog Chihuahua Bark Triple02_PSE_SL-FL_B7W1Q.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, sharp, staccato, loud",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "sharp",
+        "staccato",
+        "loud"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, sharp, staccato, loud",
+      "duration_sec": 0.886,
+      "sample_rate": 16000,
+      "file_sha256": "28144eb4f3582487ca01c33ce414837e9c06fb15ccb60101713e2bc06675f6dd",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:DogBarks/ANMLDog_Chihuahua Bark Dog Barks Mildly Aggressive_PSE_OC_r3z2F.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, sharp, staccato, loud",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "sharp",
+        "staccato",
+        "loud"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, sharp, staccato, loud",
+      "duration_sec": 4.747,
+      "sample_rate": 16000,
+      "file_sha256": "229f34b9eb9b90cf04868627e10298054ca5cf9abb330329cc4efde00c67df52",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:DogBarks/ANMLDog_Dog Barking Terrier Medium Small Sized Interior_PSE_GEN_7utoG(2).wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "duration_sec": 3.649,
+      "sample_rate": 16000,
+      "file_sha256": "1e67cacbe1d7ec7bb65a446a9fd924bbe502519aa089a0b69121a10e7bc0984f",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:DogBarks/ANMLDog_Dog Barking Terrier Medium Small Sized Interior_PSE_GEN_7utoG.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sharp, rapid, staccato, reverberant",
+      "tags": [
+        "high-pitched",
+        "sharp",
+        "rapid",
+        "staccato",
+        "reverberant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sharp, rapid, staccato, reverberant",
+      "duration_sec": 4.394,
+      "sample_rate": 16000,
+      "file_sha256": "e8fa55e3a7e1f5d9aca609286b6a9cb837808c512b04f3a3fd1f80d545ab682d",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:DogBarks/ANMLDog_Dog Border Collie Barking Strong Warning_PSE_GEN_lS1zu.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, staccato, sharp, repetitive",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "staccato",
+        "sharp",
+        "repetitive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, staccato, sharp, repetitive",
+      "duration_sec": 4.891,
+      "sample_rate": 16000,
+      "file_sha256": "37fb7c84db47f65da0f2ade62e5ff61285756a53ba0b779459392cdb98401cd0",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Doorbell/Doorbell(3).wav": {
+      "raw_model_output": "Acoustic Keywords: metallic, resonant, high-pitched, brief, clear",
+      "tags": [
+        "metallic",
+        "resonant",
+        "high-pitched",
+        "brief",
+        "clear"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: metallic, resonant, high-pitched, brief, clear",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "3bb64f42f50b319202cbb6f7395cc365d4e8e99486fadb9954efa426a9115421",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Doorbell/Doorbell(4).wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, metallic, high-pitched, brief, resonant",
+      "tags": [
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, metallic, high-pitched, brief, resonant",
+      "duration_sec": 3.402,
+      "sample_rate": 16000,
+      "file_sha256": "0a031ab8d4dedb0d4be6a47808574889f8859b8cdd60108dffc5844f883f0203",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Doorbell/Doorbell.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, abrupt, reverberant",
+      "tags": [
+        "loud",
+        "abrupt",
+        "reverberant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, abrupt, reverberant",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "24faff2349116fb427f322cef96facec622d3a733801385e3ed670938be5210c",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Doorbell/doorbell 80's-1.wav": {
+      "raw_model_output": "Acoustic Keywords: metallic, high-pitched, resonant, brief, clear",
+      "tags": [
+        "metallic",
+        "high-pitched",
+        "resonant",
+        "brief",
+        "clear"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: metallic, high-pitched, resonant, brief, clear",
+      "duration_sec": 3.404,
+      "sample_rate": 16000,
+      "file_sha256": "b197e1a396bb970253260e12cafcf13854bcfaa1bacf13915236c1d5234ae52c",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Doorbell/doorbell note 08.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sustained, pure tone",
+      "tags": [
+        "high-pitched",
+        "sustained",
+        "pure tone"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sustained, pure tone",
+      "duration_sec": 3.939,
+      "sample_rate": 16000,
+      "file_sha256": "4994e2ab79925c8da8373f0ec20d96c5314e18a479b2dc182cff2ab4fbea937e",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Footsteps/FX SaSc Heavy Impact Stone Glass Tiles Jump Walk Footstep.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, percussive",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, percussive",
+      "duration_sec": 4.994,
+      "sample_rate": 16000,
+      "file_sha256": "b0f2cedf3901f27df2aac9e770003c78669ba02daf24997919a3599f884eaae7",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Footsteps/Footsteps Gold coins - Walk & run.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, rapid, brittle, transient",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "rapid",
+        "brittle",
+        "transient"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, rapid, brittle, transient",
+      "duration_sec": 4.686,
+      "sample_rate": 16000,
+      "file_sha256": "43bfef08dd376ae4a212ce6cab409ea422488779c7129a1ff4e717d4a0ea4c72",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Footsteps/Footsteps High Heels - Pavement, walk & run.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, percussive, metallic",
+      "tags": [
+        "sharp",
+        "percussive",
+        "metallic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, percussive, metallic",
+      "duration_sec": 4.372,
+      "sample_rate": 16000,
+      "file_sha256": "1579a5d56dcf429716512e379c6f3bced4d89de7fe2c4c7a3daf1cd1f25c5d7d",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Footsteps/Footsteps in garage.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, metallic, high-pitched, brief, resonant",
+      "tags": [
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, metallic, high-pitched, brief, resonant",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "861f238b655025c97c2528dd70bd582abf082d5d7f025f385d72e81a26c5e755",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Footsteps/Realistic Footsteps.wav": {
+      "raw_model_output": "Acoustic Keywords: thud, rustle, soft, muffled, close",
+      "tags": [
+        "thud",
+        "rustle",
+        "soft",
+        "muffled",
+        "close"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: thud, rustle, soft, muffled, close",
+      "duration_sec": 4.716,
+      "sample_rate": 16000,
+      "file_sha256": "4b52f8cb8e16f1f3187c5711c02ce3a6eab2b8bf0e84704f175957316b994ae2",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Grunts/ANMLFarm_Pig Big Aggressive Grunt Breath Snort_PSE_GEN_89NPm.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, low-pitched, guttural, abrupt, resonant",
+      "tags": [
+        "loud",
+        "low-pitched",
+        "guttural",
+        "abrupt",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, low-pitched, guttural, abrupt, resonant",
+      "duration_sec": 3.237,
+      "sample_rate": 16000,
+      "file_sha256": "20b5685c67da4827036ce99efe7de98f3eec25be799572175143c03c3fe3fbcc",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Grunts/ANMLFarm_Pig Grunts_PSE_OE_LMebg(2).wav": {
+      "raw_model_output": "Acoustic Keywords: low-pitched, guttural, rhythmic, resonant, continuous",
+      "tags": [
+        "low-pitched",
+        "guttural",
+        "rhythmic",
+        "resonant",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-pitched, guttural, rhythmic, resonant, continuous",
+      "duration_sec": 4.949,
+      "sample_rate": 16000,
+      "file_sha256": "9b8eb356e22df885860777e3dfcecc5fb8cc117a2d391d978bab8ebb74208bc4",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Grunts/ANMLFarm_Pig Grunts_PSE_OE_LMebg.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, guttural, continuous, resonant, rhythmic",
+      "tags": [
+        "low-frequency",
+        "guttural",
+        "continuous",
+        "resonant",
+        "rhythmic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, guttural, continuous, resonant, rhythmic",
+      "duration_sec": 3.75,
+      "sample_rate": 16000,
+      "file_sha256": "90dbf0f049d69726f6d9063059107627ad741657da8c1066cc427824267e9a7f",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Grunts/ANMLFarm_Pigs Group Grunt Snort Move Sniffle_PSE_GEN_IohJC.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, rhythmic, guttural, wet, continuous",
+      "tags": [
+        "low-frequency",
+        "rhythmic",
+        "guttural",
+        "wet",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, rhythmic, guttural, wet, continuous",
+      "duration_sec": 5.435,
+      "sample_rate": 16000,
+      "file_sha256": "59b12535dab62c0961548d4251f61cbc62fddb44601dec5c6eb3e8515b44f46f",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Grunts/ANMLHors_Horse Grunts Deep Snorting Exhales_PSE_GEN_RfxFH.wav": {
+      "raw_model_output": "Acoustic Keywords: low-pitched, guttural, rhythmic, resonant, continuous",
+      "tags": [
+        "low-pitched",
+        "guttural",
+        "rhythmic",
+        "resonant",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-pitched, guttural, rhythmic, resonant, continuous",
+      "duration_sec": 4.97,
+      "sample_rate": 16000,
+      "file_sha256": "81703ade315d0539263bbb98793adf047a44036e3f86cbd927dd9e95d3f957b7",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Grunts/ANMLHors_Horse Snort Deep Throaty Grunts Many_PSE_GEN_WsMpI.wav": {
+      "raw_model_output": "Acoustic Keywords: low-pitched, guttural, rhythmic, forceful, continuous",
+      "tags": [
+        "low-pitched",
+        "guttural",
+        "rhythmic",
+        "forceful",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-pitched, guttural, rhythmic, forceful, continuous",
+      "duration_sec": 4.823,
+      "sample_rate": 16000,
+      "file_sha256": "cd3c466003082b6d9ad00ab6fdfcd7307405b01ba63565aa4e2b4d4d5b6174fc",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Grunts/CREABeast_Evil Creature Grunt Exertion_PSE_OC_hVbw0.wav": {
+      "raw_model_output": "Acoustic Keywords: guttural, strained, forceful, abrupt, non-verbal",
+      "tags": [
+        "guttural",
+        "strained",
+        "forceful",
+        "abrupt",
+        "non-verbal"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: guttural, strained, forceful, abrupt, non-verbal",
+      "duration_sec": 4.914,
+      "sample_rate": 16000,
+      "file_sha256": "0be2b1c065a7a324036f44abf5eb52c9459083c52e106880bb7ddb6b3e20b377",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:MachineGun/Clean Machine Gun Burst.wav": {
+      "raw_model_output": "Acoustic Keywords: rapid, metallic, percussive, sharp, high-frequency",
+      "tags": [
+        "rapid",
+        "metallic",
+        "percussive",
+        "sharp",
+        "high-frequency"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: rapid, metallic, percussive, sharp, high-frequency",
+      "duration_sec": 1.585,
+      "sample_rate": 16000,
+      "file_sha256": "2e5a980336feece6e3cbb51f56e3de02c2e8af3c6d6dbfdb2ab99421c1f310cd",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:MachineGun/FNP90 burst.wav": {
+      "raw_model_output": "Acoustic Keywords: rapid, metallic, percussive, sharp, high-frequency",
+      "tags": [
+        "rapid",
+        "metallic",
+        "percussive",
+        "sharp",
+        "high-frequency"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: rapid, metallic, percussive, sharp, high-frequency",
+      "duration_sec": 1.363,
+      "sample_rate": 16000,
+      "file_sha256": "57a50971a4a8845ac25372eea89ea23e8945fe1cbd3153efbbf27b4440ee7f6f",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:MachineGun/HeavyMachineGun.wav": {
+      "raw_model_output": "Acoustic Keywords: rapid, metallic, percussive, high-frequency, continuous",
+      "tags": [
+        "rapid",
+        "metallic",
+        "percussive",
+        "high-frequency",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: rapid, metallic, percussive, high-frequency, continuous",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "ea6ac6b8085eef01dabe980dedf55623d5fc7e60fdcc324d71e65425b13e2b57",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:MachineGun/LightMachineGun1.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "tags": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "duration_sec": 2.433,
+      "sample_rate": 16000,
+      "file_sha256": "31154b9b3f6522c9efc8d50995106f7328c437a58d44620b31fb18eb900306c1",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:MachineGun/LightMachineGun2.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, reverberant",
+      "tags": [
+        "loud",
+        "sharp",
+        "reverberant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, reverberant",
+      "duration_sec": 3.401,
+      "sample_rate": 16000,
+      "file_sha256": "b1f4899aa487f4d2c8333f7a72dfcc56668886a683194076a2f5b6b0cc945396",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:MachineGun/LightMachineGun3.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, metallic, rapid, reverberant",
+      "tags": [
+        "loud",
+        "sharp",
+        "metallic",
+        "rapid",
+        "reverberant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, metallic, rapid, reverberant",
+      "duration_sec": 4.485,
+      "sample_rate": 16000,
+      "file_sha256": "4abe4c886d40bbc671f3399658872107ee4dc80f41e3ffe8803c154d6ea237f6",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Pig/ANMLFarm_Pig CU Deep Grunts Scream Snarl_PSE_GEN_u3NqG.wav": {
+      "raw_model_output": "Acoustic Keywords: rapid, sharp, metallic, high-pitched, percussive",
+      "tags": [
+        "rapid",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: rapid, sharp, metallic, high-pitched, percussive",
+      "duration_sec": 4.884,
+      "sample_rate": 16000,
+      "file_sha256": "f0012b881b0d50bc1dbe00033976b72b0e7c7240ef0fcae136265b6073071973",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Pig/ANMLFarm_Pig Grunts_PSE_OE_1xE5v(2).wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, loud, abrupt, sharp, piercing",
+      "tags": [
+        "high-pitched",
+        "loud",
+        "abrupt",
+        "sharp",
+        "piercing"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, loud, abrupt, sharp, piercing",
+      "duration_sec": 3.027,
+      "sample_rate": 16000,
+      "file_sha256": "ca178520ff5a3cdb4d6730eac838f70265d1510fb2199ea60629171b4bfe91cf",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Pig/ANMLFarm_Pig Grunts_PSE_OE_1xE5v(3).wav": {
+      "raw_model_output": "Acoustic Keywords: loud, guttural, low-pitched, raspy, continuous",
+      "tags": [
+        "loud",
+        "guttural",
+        "low-pitched",
+        "raspy",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, guttural, low-pitched, raspy, continuous",
+      "duration_sec": 4.599,
+      "sample_rate": 16000,
+      "file_sha256": "8505f720a76a65b90d96ea6d999560dbde7e2cdc4614e563df06ba787e5c605b",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Pig/ANMLFarm_Pig Grunts_PSE_OE_1xE5v.wav": {
+      "raw_model_output": "Acoustic Keywords: low-pitched, guttural, rhythmic, forceful, continuous",
+      "tags": [
+        "low-pitched",
+        "guttural",
+        "rhythmic",
+        "forceful",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-pitched, guttural, rhythmic, forceful, continuous",
+      "duration_sec": 4.746,
+      "sample_rate": 16000,
+      "file_sha256": "c8da655e80e791ee75ff9816cfad92724e73515a49344dded5a68e47c20cc84c",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Pig/ANMLFarm_Pig Some Shrill_PSE_OS_MrsVF(2).wav": {
+      "raw_model_output": "Acoustic Keywords: rapid, wet, guttural, rhythmic, forceful",
+      "tags": [
+        "rapid",
+        "wet",
+        "guttural",
+        "rhythmic",
+        "forceful"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: rapid, wet, guttural, rhythmic, forceful",
+      "duration_sec": 4.997,
+      "sample_rate": 16000,
+      "file_sha256": "0c262f27acaec726f8585e1188eb766fa8b21b5c09d4f873ed1dd3778c4eece6",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Pig/ANMLFarm_Pig Some Shrill_PSE_OS_MrsVF.wav": {
+      "raw_model_output": "Acoustic Keywords: low-pitched, guttural, rhythmic, forceful, continuous",
+      "tags": [
+        "low-pitched",
+        "guttural",
+        "rhythmic",
+        "forceful",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-pitched, guttural, rhythmic, forceful, continuous",
+      "duration_sec": 6.493,
+      "sample_rate": 16000,
+      "file_sha256": "febcf42f99847469f027c93b8f969b5cac68aa2d962f1e351c46355be2a5a338",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Rain/20150925 Kijjaz - Bangkok Rain 06.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency rumble, high-frequency hiss, continuous texture, steady rhythm, moderate intensity",
+      "tags": [
+        "low-frequency rumble",
+        "high-frequency hiss",
+        "continuous texture",
+        "steady rhythm",
+        "moderate intensity"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency rumble, high-frequency hiss, continuous texture, steady rhythm, moderate intensity",
+      "duration_sec": 20.0,
+      "sample_rate": 16000,
+      "file_sha256": "1753088c4be67b2b87b6ce35c25818b575749523d402ebd08da7e89b6826660f",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Rain/Ambience-summer rain 02-090718.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, metallic, rhythmic, continuous",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "metallic",
+        "rhythmic",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, metallic, rhythmic, continuous",
+      "duration_sec": 4.997,
+      "sample_rate": 16000,
+      "file_sha256": "225abe4156aebe031fe9878f1fc1df601155873b2b4c6a4476f487b8639e9614",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Rain/Ambience-summer rain 03-090718.wav": {
+      "raw_model_output": "Acoustic Keywords: heavy, continuous, low-frequency, rhythmic, dense",
+      "tags": [
+        "heavy",
+        "continuous",
+        "low-frequency",
+        "rhythmic",
+        "dense"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: heavy, continuous, low-frequency, rhythmic, dense",
+      "duration_sec": 4.996,
+      "sample_rate": 16000,
+      "file_sha256": "312c130ed1bc6a9d0a6a951356711b16c9ce9f9c3122ec033611a03481b4ef2b",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Rain/R22-23-Rain Falls Hard on Cement.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, continuous, high-frequency, mechanical, rhythmic",
+      "tags": [
+        "loud",
+        "continuous",
+        "high-frequency",
+        "mechanical",
+        "rhythmic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, continuous, high-frequency, mechanical, rhythmic",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "cf8744b03e35de28c59d6a36d164be700d43cc2881f5d275bfa0c73c21d0b20e",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Rain/R23-32-Rain Downpour.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, continuous, high-pitched, metallic, rhythmic",
+      "tags": [
+        "loud",
+        "continuous",
+        "high-pitched",
+        "metallic",
+        "rhythmic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, continuous, high-pitched, metallic, rhythmic",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "11a69c61a27f3e52c5d1c0ab1d146e912e8a99dd2209a9e33a4c75a710ac7752",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Rain/R23-34-Raining on Ground.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, continuous, high-frequency, rhythmic, metallic",
+      "tags": [
+        "loud",
+        "continuous",
+        "high-frequency",
+        "rhythmic",
+        "metallic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, continuous, high-frequency, rhythmic, metallic",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "b2a65fc8be360e0f04dbcd8ce80625fb624907405a641845d0c121afe8a4e747",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Rip/CLOTHRip_Cloth Rip Huge 01_PSE_CLACK_w2qeM.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, high-pitched, continuous, metallic, abrasive",
+      "tags": [
+        "loud",
+        "high-pitched",
+        "continuous",
+        "metallic",
+        "abrasive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, high-pitched, continuous, metallic, abrasive",
+      "duration_sec": 3.918,
+      "sample_rate": 16000,
+      "file_sha256": "05eb72e0e6aef8811097e270b1909b5fb313396b7f00c47a1944c6fc65e86980",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Rip/CLOTHRip_Cloth Rip Huge 03_PSE_CLACK_te84J.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "tags": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "duration_sec": 1.786,
+      "sample_rate": 16000,
+      "file_sha256": "11255dabba239050bb38ab7056e36fc518ce76ae3d27af1b911db773935090f5",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Rip/CLOTHRip_Cloth Rip Linen_PSE_OE_HhgFs(2).wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, high-pitched",
+      "tags": [
+        "loud",
+        "sharp",
+        "high-pitched"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, high-pitched",
+      "duration_sec": 3.603,
+      "sample_rate": 16000,
+      "file_sha256": "854e9748d880720762c329e5b6cacb8d3d4b57e6cc8a7ad1ec60eb2497c65522",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Rip/CLOTHRip_Cloth Rip Linen_PSE_OE_HhgFs(3).wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, metallic, rapid, percussive, high-frequency",
+      "tags": [
+        "sharp",
+        "metallic",
+        "rapid",
+        "percussive",
+        "high-frequency"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, metallic, rapid, percussive, high-frequency",
+      "duration_sec": 3.14,
+      "sample_rate": 16000,
+      "file_sha256": "ff3ad146a1f5bd44e12f5e8b690dd3ae22c9f8f5b4783c153405beebcd43d87d",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Rip/CLOTHRip_Cloth Rip Linen_PSE_OE_HhgFs.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, percussive",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, percussive",
+      "duration_sec": 4.28,
+      "sample_rate": 16000,
+      "file_sha256": "3abbd0b49783c6b820b09f881d828f71cab8397fc3e26fa82c567383f94ac5f2",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Rip/CLOTHRip_Tear Fabric Rip Quickly CU_PSE_GEN2_OZE4f.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, abrupt, sharp",
+      "tags": [
+        "loud",
+        "abrupt",
+        "sharp"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, abrupt, sharp",
+      "duration_sec": 0.696,
+      "sample_rate": 16000,
+      "file_sha256": "7bdc7ea4a442135304e779958a359d25692a424c657c521defe7f53a4c85577c",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Scratch/Needle Scratches Tin - yt 2015.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, continuous, rumbling, deep, resonant",
+      "tags": [
+        "low-frequency",
+        "continuous",
+        "rumbling",
+        "deep",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, continuous, rumbling, deep, resonant",
+      "duration_sec": 4.998,
+      "sample_rate": 16000,
+      "file_sha256": "951352ec5a715700fbbaf9d7400a616e22ed8d2d8615f56c3267be879fd9b63a",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Scratch/Scratch Jitter Pop.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief, percussive, transient",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "percussive",
+        "transient"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief, percussive, transient",
+      "duration_sec": 4.657,
+      "sample_rate": 16000,
+      "file_sha256": "001841b0691ae889046fc3395318ac9f4658390e9661e74458500feeea0d9d5f",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Scratch/ScratchHead.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, continuous, sharp, metallic",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "continuous",
+        "sharp",
+        "metallic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, continuous, sharp, metallic",
+      "duration_sec": 2.179,
+      "sample_rate": 16000,
+      "file_sha256": "5f44fb609ef1455b39fb2b97151b58ae8e953f4382cd01489e65c30c12a3b534",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Scratch/Scratching.wav": {
+      "raw_model_output": "Acoustic Keywords: rhythmic, metallic, scraping, continuous, high-frequency",
+      "tags": [
+        "rhythmic",
+        "metallic",
+        "scraping",
+        "continuous",
+        "high-frequency"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: rhythmic, metallic, scraping, continuous, high-frequency",
+      "duration_sec": 14.388,
+      "sample_rate": 16000,
+      "file_sha256": "f237176535e5dee1f78c5052517b520eb130e8d49201f0d473bbe881eb48ccfc",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Scratch/metal scraping.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "tags": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "duration_sec": 1.746,
+      "sample_rate": 16000,
+      "file_sha256": "03a3e77bf0699d2e7c968b4aa42cf15e34b0edd0d089763ff0f35cc7951daf57",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Smash/Bottles Smashing.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "tags": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "duration_sec": 4.943,
+      "sample_rate": 16000,
+      "file_sha256": "fbd9ba7de0b32fc3981a31939331700aadb928d7beeedc77d6211ca040470e77",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Smash/Bricks.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, percussive",
+      "tags": [
+        "loud",
+        "sharp",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, percussive",
+      "duration_sec": 0.587,
+      "sample_rate": 16000,
+      "file_sha256": "6f6745166af60171d427bd680c5e11438bdf6be0e6c0c6a9e2492c81e61956cf",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Smash/Glass Bottle Breaking.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sharp, brief, metallic, transient",
+      "tags": [
+        "high-pitched",
+        "sharp",
+        "brief",
+        "metallic",
+        "transient"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sharp, brief, metallic, transient",
+      "duration_sec": 4.367,
+      "sample_rate": 16000,
+      "file_sha256": "f45711c73ed68266ea75a7a9a182f87ccf0204716cdc5e0ff2df0430d0fbccce",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Smash/Glass Breaking.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, metallic, rapid, percussive",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "metallic",
+        "rapid",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, metallic, rapid, percussive",
+      "duration_sec": 20.0,
+      "sample_rate": 16000,
+      "file_sha256": "4799b6772d47821e3927f2069889677245592910a21c99252091dcda72d787c6",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Smash/Glass bottle shatter 5.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "duration_sec": 0.774,
+      "sample_rate": 16000,
+      "file_sha256": "57904754bf6fa0c99de931bb144c5113f0318fa1cd942870853436b7c2222fd4",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Smash/box_smash.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, percussive",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, percussive",
+      "duration_sec": 0.447,
+      "sample_rate": 16000,
+      "file_sha256": "6a9424cb7ae6db03fb144ae6209be76ced3a5fc23bde25e109229e3908bd279b",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:SnakeHissing/Angry snake hissing. OWI.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, continuous, hissing, steady, intense",
+      "tags": [
+        "high-pitched",
+        "continuous",
+        "hissing",
+        "steady",
+        "intense"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, continuous, hissing, steady, intense",
+      "duration_sec": 4.955,
+      "sample_rate": 16000,
+      "file_sha256": "bbd53d01702cc1abb60451a8dd6004efd96b50a69aa017295a3a31f5240e8c0c",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:SnakeHissing/Angry_snake_hissing.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, continuous, hissing, steady, intense",
+      "tags": [
+        "high-pitched",
+        "continuous",
+        "hissing",
+        "steady",
+        "intense"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, continuous, hissing, steady, intense",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "17f36ae0e3b0b99abff6b6e9eeade226327d95cd1cd46028a0265496cf4d567c",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:SnakeHissing/Angry_snake_hissing3.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, continuous, hissing, steady, intense",
+      "tags": [
+        "high-pitched",
+        "continuous",
+        "hissing",
+        "steady",
+        "intense"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, continuous, hissing, steady, intense",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "8fc17dbce6a4beae487c9ed6f5bd23691a17a855553e22d21cf3698bb84b7dc8",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:SnakeHissing/Angry_snake_hissing4.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, continuous, metallic, sharp",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "continuous",
+        "metallic",
+        "sharp"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, continuous, metallic, sharp",
+      "duration_sec": 0.998,
+      "sample_rate": 16000,
+      "file_sha256": "b05929e413039dab734923e6a967035cf11ae6bc3cbbc0ea7c31825b0d46606f",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:SnakeHissing/SnakeTongueHiss.wav": {
+      "raw_model_output": "Acoustic Keywords: rapid, rhythmic, high-pitched, percussive, mechanical",
+      "tags": [
+        "rapid",
+        "rhythmic",
+        "high-pitched",
+        "percussive",
+        "mechanical"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: rapid, rhythmic, high-pitched, percussive, mechanical",
+      "duration_sec": 4.903,
+      "sample_rate": 16000,
+      "file_sha256": "f3b821a0e24cee98d8c273ece1847a0088308166dfc943d614dd916fae9fa816",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:SnakeHissing/angry snake hiss pass long_CsG_.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, continuous, metallic, sharp, resonant",
+      "tags": [
+        "high-pitched",
+        "continuous",
+        "metallic",
+        "sharp",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, continuous, metallic, sharp, resonant",
+      "duration_sec": 4.194,
+      "sample_rate": 16000,
+      "file_sha256": "b1c9a3a82cc0aa8d8510bb5a651b731e9db90203d310409567431697d5388e83",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:SnakeHissing/snarling Snake.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, abrupt, metallic, sharp, resonant",
+      "tags": [
+        "loud",
+        "abrupt",
+        "metallic",
+        "sharp",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, abrupt, metallic, sharp, resonant",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "070c5c107cfa9674da71315784bf8998303ac5e61cfa165681875e1052b4b41b",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Snoring/Cat snoring.wav": {
+      "raw_model_output": "Acoustic Keywords: low-pitched, guttural, sustained",
+      "tags": [
+        "low-pitched",
+        "guttural",
+        "sustained"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-pitched, guttural, sustained",
+      "duration_sec": 2.933,
+      "sample_rate": 16000,
+      "file_sha256": "d70b18695016bab4c84c9d2de0104ad7eb3adaf16c776f1e695eeb778c9b5263",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Snoring/Male Snore 1.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, sustained, resonant, smooth, continuous",
+      "tags": [
+        "low-frequency",
+        "sustained",
+        "resonant",
+        "smooth",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, sustained, resonant, smooth, continuous",
+      "duration_sec": 4.463,
+      "sample_rate": 16000,
+      "file_sha256": "b625c64bba086a71fd689ebf11faa28465acf00f4b9bb2d41f6df13d95c9288e",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Snoring/Male Snore 2.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, continuous, steady, deep, resonant",
+      "tags": [
+        "low-frequency",
+        "continuous",
+        "steady",
+        "deep",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, continuous, steady, deep, resonant",
+      "duration_sec": 4.642,
+      "sample_rate": 16000,
+      "file_sha256": "f993fdfefaf52903fdc8188b1a217abedce1d1777187be751393a7eccc06a956",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Snoring/Male Snore 3.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, sustained, resonant, continuous, deep",
+      "tags": [
+        "low-frequency",
+        "sustained",
+        "resonant",
+        "continuous",
+        "deep"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, sustained, resonant, continuous, deep",
+      "duration_sec": 3.744,
+      "sample_rate": 16000,
+      "file_sha256": "a1f9d59dfed0757d3bfc0c8161267d510cdeaccaef4221a485e22fea6cf14f98",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Snoring/Night snoring during sleep.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, low-pitched, continuous, guttural, resonant",
+      "tags": [
+        "loud",
+        "low-pitched",
+        "continuous",
+        "guttural",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, low-pitched, continuous, guttural, resonant",
+      "duration_sec": 4.325,
+      "sample_rate": 16000,
+      "file_sha256": "84e9ce35121f91bc756cc3e3bf6dcde4bfaa044280df59c95d72c1a4705d7d10",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Snoring/snoring child 3 years old field recording.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, continuous, steady, deep, resonant",
+      "tags": [
+        "low-frequency",
+        "continuous",
+        "steady",
+        "deep",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, continuous, steady, deep, resonant",
+      "duration_sec": 4.982,
+      "sample_rate": 16000,
+      "file_sha256": "980ce8119cfe435e86b8d5c5a701451f20f7192fcf3a0aef6546442ab0e31786",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Spring/SPRTMisc_Pinball Pull Spring 3_PSE_BR-C_kYsSP.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, percussive",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, percussive",
+      "duration_sec": 0.686,
+      "sample_rate": 16000,
+      "file_sha256": "f2c8f4fa4cc62c20aed025c309a2961623c066aa19a4e3682bc42048bfefad92",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Spring/TOONBoing_Boing Box String Pull and Wobble 08_PSE_ODY4_6fOzy(2).wav": {
+      "raw_model_output": "Acoustic Keywords: low-pitched, guttural, continuous, raspy, forceful",
+      "tags": [
+        "low-pitched",
+        "guttural",
+        "continuous",
+        "raspy",
+        "forceful"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-pitched, guttural, continuous, raspy, forceful",
+      "duration_sec": 2.763,
+      "sample_rate": 16000,
+      "file_sha256": "3e8df7d5c5030a8db2e84991c4246768672c55bb8e7e474a1ccb13868f04c277",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Spring/TOONBoing_Boing Box String Pull and Wobble 08_PSE_ODY4_6fOzy.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sustained, reedy, continuous, nasal",
+      "tags": [
+        "high-pitched",
+        "sustained",
+        "reedy",
+        "continuous",
+        "nasal"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sustained, reedy, continuous, nasal",
+      "duration_sec": 1.887,
+      "sample_rate": 16000,
+      "file_sha256": "00cd200d654100ae379542ad139fabfe9c72cd18c2b9ac023e81dbc9f9ca6af1",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Spring/TOONBoing_Boing Comic Spring Bounce_PSE_OE_Vhw5x.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, sustained, synthetic, smooth, continuous",
+      "tags": [
+        "low-frequency",
+        "sustained",
+        "synthetic",
+        "smooth",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, sustained, synthetic, smooth, continuous",
+      "duration_sec": 1.982,
+      "sample_rate": 16000,
+      "file_sha256": "5bffa7f767e80570539785c0bbd7aa6bfffdcea224123e907651b8f74e6d2517",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Spring/TOONBoing_Boings Wavering Spring Tones 05_PSE_ODY4_gYZub(2).wav": {
+      "raw_model_output": "Acoustic Keywords: metallic, resonant, sustained, high-pitched, clear",
+      "tags": [
+        "metallic",
+        "resonant",
+        "sustained",
+        "high-pitched",
+        "clear"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: metallic, resonant, sustained, high-pitched, clear",
+      "duration_sec": 4.313,
+      "sample_rate": 16000,
+      "file_sha256": "da58489611f9e462126f698a69db97073b03e6438a4f5cc3e6c0563fba4ed6f3",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Spring/TOONBoing_Boings Wavering Spring Tones 05_PSE_ODY4_gYZub(3).wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sustained, resonant, metallic, abrupt",
+      "tags": [
+        "high-pitched",
+        "sustained",
+        "resonant",
+        "metallic",
+        "abrupt"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sustained, resonant, metallic, abrupt",
+      "duration_sec": 3.332,
+      "sample_rate": 16000,
+      "file_sha256": "eb98f0ea6de8e0930ae27fbd283616fe159bb806ebfcb6a6a32ab028d6cd0c92",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Spring/TOONBoing_Boings Wavering Spring Tones 05_PSE_ODY4_gYZub.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, abrupt, metallic, sharp, resonant",
+      "tags": [
+        "loud",
+        "abrupt",
+        "metallic",
+        "sharp",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, abrupt, metallic, sharp, resonant",
+      "duration_sec": 3.225,
+      "sample_rate": 16000,
+      "file_sha256": "dda3522d2436bb34c66732404a4c643a0fc65afe28687c85c3f34f65b1aa05a0",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:SwordShing/FOLYProp_Toy Swords Mock Combat_PSE_OF_D7Otf.wav": {
+      "raw_model_output": "Acoustic Keywords: metallic, sharp, high-pitched, rapid, percussive",
+      "tags": [
+        "metallic",
+        "sharp",
+        "high-pitched",
+        "rapid",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: metallic, sharp, high-pitched, rapid, percussive",
+      "duration_sec": 4.747,
+      "sample_rate": 16000,
+      "file_sha256": "bdb4e4db6ebdb14011dd2aeac95f9f5e93b093acd8dc94e0deaa69ed27dbf39b",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:SwordShing/WEAPSwrd_Sword Archer Schwings Fast Lite Scrapes 1_PSE_BR-C_Hk5xJ(2).wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, metallic, sharp, brief, resonant",
+      "tags": [
+        "high-pitched",
+        "metallic",
+        "sharp",
+        "brief",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, metallic, sharp, brief, resonant",
+      "duration_sec": 2.163,
+      "sample_rate": 16000,
+      "file_sha256": "b81f58e6423f885caa000a05408b1e119cb5a9357f094da6bc97993119dbe5e3",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:SwordShing/WEAPSwrd_Sword Archer Schwings Fast Lite Scrapes 1_PSE_BR-C_Hk5xJ(3).wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, metallic, sharp, brief, resonant",
+      "tags": [
+        "high-pitched",
+        "metallic",
+        "sharp",
+        "brief",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, metallic, sharp, brief, resonant",
+      "duration_sec": 1.431,
+      "sample_rate": 16000,
+      "file_sha256": "93f6696e291bc8ab8ab6d7bc7f6521270cbb2cf508fceaa3c1ab7016911ccc65",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:SwordShing/WEAPSwrd_Sword Archer Schwings Fast Lite Scrapes 1_PSE_BR-C_Hk5xJ.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, metallic, sharp, brief, resonant",
+      "tags": [
+        "high-pitched",
+        "metallic",
+        "sharp",
+        "brief",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, metallic, sharp, brief, resonant",
+      "duration_sec": 2.336,
+      "sample_rate": 16000,
+      "file_sha256": "f23fc50766118d03c1a80644f1aa45fa6c2ad41bab28eff52543adc36337014d",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:SwordShing/WEAPSwrd_Sword Archer Scrapes Double Med_PSE_BR-C_3zoYB.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, metallic, sharp, brief, resonant",
+      "tags": [
+        "high-pitched",
+        "metallic",
+        "sharp",
+        "brief",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, metallic, sharp, brief, resonant",
+      "duration_sec": 3.366,
+      "sample_rate": 16000,
+      "file_sha256": "becc5e58e5a0f88e77eed2e17289f68b83cc8d0d2fff86dbd68551fa6d0b0131",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:SwordShing/WEAPSwrd_Sword Broad Hits Hard 1_PSE_BR-C_I5QP9.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, metallic, resonant, sustained, clear",
+      "tags": [
+        "high-pitched",
+        "metallic",
+        "resonant",
+        "sustained",
+        "clear"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, metallic, resonant, sustained, clear",
+      "duration_sec": 4.5,
+      "sample_rate": 16000,
+      "file_sha256": "be0aa976a98f32381a97811afb81a1b2bbd18721c22bf9b6ce3cf9aa511839e2",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Thunder/THUN_Dry Thunder Strong Clap Rumble_PSE_GEN3_MO9xZ.wav": {
+      "raw_model_output": "Acoustic Keywords: thunder, low-frequency rumble, reverberation",
+      "tags": [
+        "thunder",
+        "low-frequency rumble",
+        "reverberation"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: thunder, low-frequency rumble, reverberation",
+      "duration_sec": 4.53,
+      "sample_rate": 16000,
+      "file_sha256": "f784591e0e3581508365c1307e16f3fdaf5df957d97552f4a931be3d481ad2e6",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Thunder/THUN_Thunder Cracks Intense 02_PSE_SMV1_6WZQ0.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, rumbling, sustained",
+      "tags": [
+        "low-frequency",
+        "rumbling",
+        "sustained"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, rumbling, sustained",
+      "duration_sec": 4.906,
+      "sample_rate": 16000,
+      "file_sha256": "b2cd44b70bdd581173602688e455074660a8ba414cb6b00a7289d115fd938a27",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Thunder/THUN_Thunder Rumble Rolls No Rain_PSE_BR-C_0eBgn(2).wav": {
+      "raw_model_output": "Acoustic Keywords: thunder, low-frequency rumble, reverberation",
+      "tags": [
+        "thunder",
+        "low-frequency rumble",
+        "reverberation"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: thunder, low-frequency rumble, reverberation",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "9b22bf59dbe08847016d421daea4d08b279f2283584c67e944c0dc4911c9495a",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Thunder/THUN_Thunder Rumble Rolls No Rain_PSE_BR-C_0eBgn(3).wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, rumbling, sustained, resonant, reverberant",
+      "tags": [
+        "low-frequency",
+        "rumbling",
+        "sustained",
+        "resonant",
+        "reverberant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, rumbling, sustained, resonant, reverberant",
+      "duration_sec": 16.727,
+      "sample_rate": 16000,
+      "file_sha256": "0889cd63ad0e167747d3bdd541ff6536e4e0ee0b102f18bfea587a4b622a7d83",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Thunder/THUN_Thunder Rumble Rolls No Rain_PSE_BR-C_0eBgn(5).wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, rumbling, continuous, deep, resonant",
+      "tags": [
+        "low-frequency",
+        "rumbling",
+        "continuous",
+        "deep",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, rumbling, continuous, deep, resonant",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "4a43e96553b388ae8f9b136ca7d971ddb50c8d83a4227b7d1c0856de5874144d",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Thunder/THUN_Thunder Rumble Rolls No Rain_PSE_BR-C_0eBgn.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, sustained, resonant, rumbling, continuous",
+      "tags": [
+        "low-frequency",
+        "sustained",
+        "resonant",
+        "rumbling",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, sustained, resonant, rumbling, continuous",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "81bab92d472f36709fc26ec367358ae300183ed9fbf9d1f1dc39e374a85c0b5e",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Whip/Small Whip 2.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "duration_sec": 0.36,
+      "sample_rate": 16000,
+      "file_sha256": "f9c8fe56e10a86a05f257cdb30e68901c201374209c5936c7c69f14062cb6374",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Whip/Small Whip 3.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "duration_sec": 0.34,
+      "sample_rate": 16000,
+      "file_sha256": "e49d6fe67e7f1f66a45f29611a4f189c7697ea669ca99d6a457813d4fe596eb8",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Whip/Small Whip 8.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, transient",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "transient"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, transient",
+      "duration_sec": 0.425,
+      "sample_rate": 16000,
+      "file_sha256": "3c093ed1ef3b27969b8224c2bfb447ad5f5caca1bcd5f27afafe333fee4bd107",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Whip/Whip 16.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "duration_sec": 0.21,
+      "sample_rate": 16000,
+      "file_sha256": "b72dfe226bfdaf596c939200bf3fffa8a872d232406fdd52af9afd8c1718ccc5",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Whip/Whip 17.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "duration_sec": 0.653,
+      "sample_rate": 16000,
+      "file_sha256": "5027831ef5a471b6c147158b83c64ab58a5b06bb7c78d0089b9a4b876ce30ed8",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Whip/Whip 2.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "duration_sec": 0.494,
+      "sample_rate": 16000,
+      "file_sha256": "cb8db157a7e4385c351d493c4bebb4c9d0fc740c83a2fae10038cd5ec393d09f",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Whip/Whip01.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, abrupt",
+      "tags": [
+        "loud",
+        "sharp",
+        "abrupt"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, abrupt",
+      "duration_sec": 1.07,
+      "sample_rate": 16000,
+      "file_sha256": "6210fbcb4cbe6d5da8a0976c8580cba8f421b826af270e5c7152d6ff925dd4c1",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Whip/Whip05.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, percussive",
+      "tags": [
+        "loud",
+        "sharp",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, percussive",
+      "duration_sec": 0.333,
+      "sample_rate": 16000,
+      "file_sha256": "3b581258bc08269929e9e35424b2408faf0fdea6d9d31772941cedd80a2cf7bf",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Whip/Whip06.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "duration_sec": 0.261,
+      "sample_rate": 16000,
+      "file_sha256": "e36b1b8d5ae4a4dc2bda9750b2421075e820c1e81219ba950347e890589f6426",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_dev:Whip/Whip22.wav": {
+      "raw_model_output": "Acoustic Keywords: low-pitched, sustained, resonant, smooth, continuous",
+      "tags": [
+        "low-pitched",
+        "sustained",
+        "resonant",
+        "smooth",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-pitched, sustained, resonant, smooth, continuous",
+      "duration_sec": 0.166,
+      "sample_rate": 16000,
+      "file_sha256": "92e7f80c8bbd8cbef29787d24bd0fb40f594b49cde5442a6b76d747e0acf2fee",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Birds/Bird Noise - 3.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, clear, melodic, continuous, natural",
+      "tags": [
+        "high-pitched",
+        "clear",
+        "melodic",
+        "continuous",
+        "natural"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, clear, melodic, continuous, natural",
+      "duration_sec": 1.831,
+      "sample_rate": 16000,
+      "file_sha256": "ae7e7650d7996c8231d80c75d995872d1143f77b6c3f858fb10aeb3e168951c3",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Birds/Bird Noise - 8.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, clear, melodic",
+      "tags": [
+        "high-pitched",
+        "clear",
+        "melodic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, clear, melodic",
+      "duration_sec": 2.511,
+      "sample_rate": 16000,
+      "file_sha256": "1c89f4c766de2790a38b7c9f25f543647bd6f4b66789fb6528a800c3b8d315bb",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Birds/Single Bird Chirp 2.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sharp, brief, metallic, resonant",
+      "tags": [
+        "high-pitched",
+        "sharp",
+        "brief",
+        "metallic",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sharp, brief, metallic, resonant",
+      "duration_sec": 0.973,
+      "sample_rate": 16000,
+      "file_sha256": "c7273b7b78ae6896267c883c5b9632f2f4cd71bf76a090f6898ead98fc08f6e0",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Birds/Single Bird Chirping(2).wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, sharp, rhythmic, continuous",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "sharp",
+        "rhythmic",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, sharp, rhythmic, continuous",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "1a7c2d650575d527d028eedc5d8defdec61524b610dd86c25bd05bf6c6fa66f4",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Birds/budgie_chirp1.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sharp, staccato, repetitive, clear",
+      "tags": [
+        "high-pitched",
+        "sharp",
+        "staccato",
+        "repetitive",
+        "clear"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sharp, staccato, repetitive, clear",
+      "duration_sec": 4.997,
+      "sample_rate": 16000,
+      "file_sha256": "7cf61a83b106f154df5187d685e950fa8eed6dd559db26a1f1caa7c0f8d0ed7f",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:BreakingGlass/Smashing Breaking Porcelain Clay Ceramic Pieces 4.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, percussive",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, percussive",
+      "duration_sec": 2.112,
+      "sample_rate": 16000,
+      "file_sha256": "9eedf212df28fcec125d46e4fe8b657a14c70deb66f2466d2062aa089229a2dc",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:BreakingGlass/breaking_concrete.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "tags": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "duration_sec": 4.856,
+      "sample_rate": 16000,
+      "file_sha256": "4edfd67a0ef20c90ca48e529f70a57dbda2863bea5b1091169b45acd45f2ff46",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:BreakingGlass/laptop drop1.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, metallic, brief, high-pitched",
+      "tags": [
+        "loud",
+        "sharp",
+        "metallic",
+        "brief",
+        "high-pitched"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, metallic, brief, high-pitched",
+      "duration_sec": 3.545,
+      "sample_rate": 16000,
+      "file_sha256": "04bcdb809dd63ef7dd62c3b7b72ce32ad9f7678dbea64f8970acbdeba24ba451",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:BreakingGlass/plate_breaking.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, high-pitched, abrupt, transient",
+      "tags": [
+        "loud",
+        "sharp",
+        "high-pitched",
+        "abrupt",
+        "transient"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, high-pitched, abrupt, transient",
+      "duration_sec": 3.527,
+      "sample_rate": 16000,
+      "file_sha256": "4ed98eb4ba4b6930c68a44415e090f909ea6bebe567a6f52abdd6100f02cfa8d",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:BreakingGlass/wood breaking.aiff.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, metallic, brief, high-pitched, percussive",
+      "tags": [
+        "sharp",
+        "metallic",
+        "brief",
+        "high-pitched",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, metallic, brief, high-pitched, percussive",
+      "duration_sec": 2.588,
+      "sample_rate": 16000,
+      "file_sha256": "96ca586cae46cc53d0e99489573b1f8e9c13afa19c4f7e42611e25ec88e7e229",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:CarHorn/Car Horn.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, high-pitched, brief, metallic",
+      "tags": [
+        "loud",
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, high-pitched, brief, metallic",
+      "duration_sec": 4.506,
+      "sample_rate": 16000,
+      "file_sha256": "7503b383ed1ced02b64b3a9a87a2a60bd800683b0171c0da39cdbe784fffa421",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:CarHorn/Car Horn_Irritated driver stuck in traffic.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, high-pitched, sharp, brief, metallic",
+      "tags": [
+        "loud",
+        "high-pitched",
+        "sharp",
+        "brief",
+        "metallic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, high-pitched, sharp, brief, metallic",
+      "duration_sec": 4.903,
+      "sample_rate": 16000,
+      "file_sha256": "a964a1c966f7dee06f4cdccddba8a0b9e805cef91d6295ea6eeebce8139ddc73",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:CarHorn/VEHHorn_Car Horn_PSE_BW-BD3HL_jbZ7x.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sustained, high-pitched, continuous, resonant",
+      "tags": [
+        "loud",
+        "sustained",
+        "high-pitched",
+        "continuous",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sustained, high-pitched, continuous, resonant",
+      "duration_sec": 4.987,
+      "sample_rate": 16000,
+      "file_sha256": "62d5af12c5ff33f0e07d7c1d4d514964ee29afe389fb1837813c251b5974d0da",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:CarHorn/car horn.aif.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "tags": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "duration_sec": 1.133,
+      "sample_rate": 16000,
+      "file_sha256": "3904f3120ad113bc92fcbbc539b793e3e49eb82a4eda56f227862944c78441b8",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Crumple/PAPRHndl_Paper Crumple_PSE_BW-BD3HL_FTnO9.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, transient",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "transient"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, transient",
+      "duration_sec": 0.99,
+      "sample_rate": 16000,
+      "file_sha256": "319ddff2b260f5feaec5e51d2e9301c147278bd41aff1bd52d88761b7b5f2525",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Crumple/PAPRHndl_Wrapper Crumple_PSE_BW-BD3HL_vnw5s.wav": {
+      "raw_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "tags": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "duration_sec": 2.976,
+      "sample_rate": 16000,
+      "file_sha256": "e35f831b649bb2133a927ca5245e0a779cf1e3e3adda8e9c9508ab22b118769b",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Crumple/PLASFric_Plastic Crumple 01_PSE_OE_cWJOY.wav": {
+      "raw_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "tags": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "0db2506ab8de4d8e051d2ca631282c61b6ba4ce58650709bb1b7c4478f2d4670",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Crumple/PLASFric_Ziploc Bag Crumple_PSE_BW-BD3_haACr.wav": {
+      "raw_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "tags": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "duration_sec": 4.986,
+      "sample_rate": 16000,
+      "file_sha256": "f21dedb4165a4ba4f8be8e827c7edfcb8756fca9926576614081eb8c90c304e5",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Crumple/PLASMvmt_Plastic Bag Crumple Movements Handle_PSE_GEN4_wohvg.wav": {
+      "raw_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "tags": [
+        "crinkling",
+        "rustling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: crinkling, rustling, high-frequency, continuous, close-mic",
+      "duration_sec": 4.109,
+      "sample_rate": 16000,
+      "file_sha256": "4d89de4bec1802567aa5eaeadc45381395626ea1ecb0db38a10e52db1d853ae8",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:DogBarks/ANMLDog_Dog Border Collie Barking Strong Warning_PSE_GEN_lS1zu(2).wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, staccato, sharp, loud",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "staccato",
+        "sharp",
+        "loud"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, staccato, sharp, loud",
+      "duration_sec": 4.34,
+      "sample_rate": 16000,
+      "file_sha256": "006e53116a534a40b3826c6b1f8fbced946619c777c0774815305c194d9e2dcb",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:DogBarks/ANMLDog_Dog Large Bark 02_PSE_SCSE_zBEfl.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, sharp, staccato, loud",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "sharp",
+        "staccato",
+        "loud"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, sharp, staccato, loud",
+      "duration_sec": 3.416,
+      "sample_rate": 16000,
+      "file_sha256": "8505b3a56829e3da1b9d2620099e091171b4bed16bae3fd0be08c76ec3d452b0",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:DogBarks/ANMLDog_English Shepherd Deep Barking Lively 001 c_PSE_K9_czpPB.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, staccato, sharp, repetitive",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "staccato",
+        "sharp",
+        "repetitive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, staccato, sharp, repetitive",
+      "duration_sec": 4.014,
+      "sample_rate": 16000,
+      "file_sha256": "6b9c3ad798c849cfa4fc219db82eeb3f42431662ad2b0fb729b24de02b0eb4b4",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:DogBarks/ANMLDog_Several Dogs Barking CU and Distant_PSE_GEN3_2mHdW.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, reverberant",
+      "tags": [
+        "loud",
+        "sharp",
+        "reverberant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, reverberant",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "6da546b07c0799f69aea81d1b4288291cc1ef79a3bec41483dcd64e088ed07e0",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:DogBarks/ANMLDog_Two Dogs Barking Terrier and Mix Interior_PSE_GEN_7OCTw.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, reverberant",
+      "tags": [
+        "loud",
+        "sharp",
+        "reverberant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, reverberant",
+      "duration_sec": 4.723,
+      "sample_rate": 16000,
+      "file_sha256": "75904bcc4b48e5c67bd8a6bd3dd4400410a4a9ac6d54f3201492f1623f9be21c",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Doorbell/DoorBellVarious2.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, metallic, resonant, brief, clear",
+      "tags": [
+        "high-pitched",
+        "metallic",
+        "resonant",
+        "brief",
+        "clear"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, metallic, resonant, brief, clear",
+      "duration_sec": 1.795,
+      "sample_rate": 16000,
+      "file_sha256": "3040be9db81a1bc9fde107cf65536c2ce560cfc72b0ecc65b46190a4bab14391",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Doorbell/Doorbell(6).wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sustained, pure tone",
+      "tags": [
+        "high-pitched",
+        "sustained",
+        "pure tone"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sustained, pure tone",
+      "duration_sec": 4.693,
+      "sample_rate": 16000,
+      "file_sha256": "7ad6498b28cac6a8abcd8b3ae6cdd5943452877dcf990961cc89407c45a83122",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Doorbell/SFX_DOORBELL_EXT.wav": {
+      "raw_model_output": "Acoustic Keywords: metallic, high-pitched, sharp, brief, resonant",
+      "tags": [
+        "metallic",
+        "high-pitched",
+        "sharp",
+        "brief",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: metallic, high-pitched, sharp, brief, resonant",
+      "duration_sec": 4.89,
+      "sample_rate": 16000,
+      "file_sha256": "f5b4bb9b1b90457635a4d532d1966ffc9b734751a8fb5b8cef8bbf434d502152",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Doorbell/Victorian Twist Doorbell 02.wav": {
+      "raw_model_output": "Acoustic Keywords: metallic, sharp, high-pitched, brief, resonant",
+      "tags": [
+        "metallic",
+        "sharp",
+        "high-pitched",
+        "brief",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: metallic, sharp, high-pitched, brief, resonant",
+      "duration_sec": 4.515,
+      "sample_rate": 16000,
+      "file_sha256": "50b3dbba0df805bacab52cf43b4a18ed967e11d99e4c5eaca86adcca75b4ef67",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Doorbell/Vintage Doorbell Buzz.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "tags": [
+        "loud",
+        "sharp",
+        "metallic",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, metallic, high-pitched, brief",
+      "duration_sec": 4.792,
+      "sample_rate": 16000,
+      "file_sha256": "f56a2b2fb499ad21e48f1e4ceec240823202428007ee9857e9220fd2217d6438",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Doorbell/doorbell(5).wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, metallic, brief, resonant, clear",
+      "tags": [
+        "high-pitched",
+        "metallic",
+        "brief",
+        "resonant",
+        "clear"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, metallic, brief, resonant, clear",
+      "duration_sec": 2.493,
+      "sample_rate": 16000,
+      "file_sha256": "a874ae915edb9f3c29f81de5ca1849d5c042732a64b5cd33f26e039fe48e0118",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Doorbell/doorbell3.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency hum, steady rhythm, continuous texture",
+      "tags": [
+        "low-frequency hum",
+        "steady rhythm",
+        "continuous texture"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency hum, steady rhythm, continuous texture",
+      "duration_sec": 4.845,
+      "sample_rate": 16000,
+      "file_sha256": "1994642575480868fb5d58a935d6a7d19501aa11a438b3117ab319c2a58d7680",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Footsteps/Snow walk.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, high-pitched, abrupt, percussive",
+      "tags": [
+        "loud",
+        "sharp",
+        "high-pitched",
+        "abrupt",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, high-pitched, abrupt, percussive",
+      "duration_sec": 4.992,
+      "sample_rate": 16000,
+      "file_sha256": "02bccb9ef0a5f00e3bb516b3dbd0334a58b793045bf7639e93d9226d5d9d7801",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Footsteps/Walking2_gravel.wav": {
+      "raw_model_output": "Acoustic Keywords: rustling, crinkling, high-frequency, continuous, close-mic",
+      "tags": [
+        "rustling",
+        "crinkling",
+        "high-frequency",
+        "continuous",
+        "close-mic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: rustling, crinkling, high-frequency, continuous, close-mic",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "462dc8687d29f569e003df2ce1a09408fb335ad92483d3a989e20d6ae87ca2dd",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Footsteps/sand_footsteps.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, rapid, brittle, transient",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "rapid",
+        "brittle",
+        "transient"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, rapid, brittle, transient",
+      "duration_sec": 4.921,
+      "sample_rate": 16000,
+      "file_sha256": "1d5831d0cfae444df4ae1f0fbe1b72cc9347948d065a1c1eb0febbfdc1d1debd",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Footsteps/soil_11c_sneakers_run.wav": {
+      "raw_model_output": "Acoustic Keywords: rapid, rhythmic, percussive, sharp, continuous",
+      "tags": [
+        "rapid",
+        "rhythmic",
+        "percussive",
+        "sharp",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: rapid, rhythmic, percussive, sharp, continuous",
+      "duration_sec": 4.996,
+      "sample_rate": 16000,
+      "file_sha256": "86afc15ff42b9ec999fdcb3b6276d0bb59b57f384b3c319800f55fdc14553952",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Footsteps/walking on concrete.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, metallic, rapid, percussive, high-pitched",
+      "tags": [
+        "sharp",
+        "metallic",
+        "rapid",
+        "percussive",
+        "high-pitched"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, metallic, rapid, percussive, high-pitched",
+      "duration_sec": 1.294,
+      "sample_rate": 16000,
+      "file_sha256": "bda72c01047d55a08043aa477448f72525f687bbf5fe5e40bff83f82425ed990",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Grunts/CREABeast_Evil Creature Grunt Growls_PSE_OC_wRJAB.wav": {
+      "raw_model_output": "Acoustic Keywords: low-pitched, guttural, forceful, abrupt, resonant",
+      "tags": [
+        "low-pitched",
+        "guttural",
+        "forceful",
+        "abrupt",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-pitched, guttural, forceful, abrupt, resonant",
+      "duration_sec": 2.332,
+      "sample_rate": 16000,
+      "file_sha256": "a211cdd7623a9c40f27a24f3ab12c11b53cb1b7b60a5dec82929d779eb461889",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Grunts/CREABeast_Monster Struggle Grunt 037_PSE_SB-SS2_TQSwb.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, abrupt, low-pitched",
+      "tags": [
+        "loud",
+        "abrupt",
+        "low-pitched"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, abrupt, low-pitched",
+      "duration_sec": 1.045,
+      "sample_rate": 16000,
+      "file_sha256": "098bc0f92bb8600c1333e4921e76166e57e6fda7d024aef53ba57ac2d2fb24a0",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Grunts/CREABeast_Monster Struggle Grunt 125_PSE_SB-SS2_IFMYD.wav": {
+      "raw_model_output": "Acoustic Keywords: low-pitched, guttural, sustained",
+      "tags": [
+        "low-pitched",
+        "guttural",
+        "sustained"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-pitched, guttural, sustained",
+      "duration_sec": 0.888,
+      "sample_rate": 16000,
+      "file_sha256": "8044e13e4f63637f0830c28097afbd5855a360e29b197306aaef969d7f37db6f",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Grunts/CREABeast_Monster Struggle Grunt 126_PSE_SB-SS2_uTrtF.wav": {
+      "raw_model_output": "Acoustic Keywords: low-pitched, sustained, resonant, smooth, continuous",
+      "tags": [
+        "low-pitched",
+        "sustained",
+        "resonant",
+        "smooth",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-pitched, sustained, resonant, smooth, continuous",
+      "duration_sec": 0.988,
+      "sample_rate": 16000,
+      "file_sha256": "78224b983cae9375676ccdaba3ca3d6cca9d399028d797d9711ab6f83d44d8a2",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:MachineGun/Machine Gun 001 - triple shot.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, abrupt",
+      "tags": [
+        "loud",
+        "sharp",
+        "abrupt"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, abrupt",
+      "duration_sec": 1.1,
+      "sample_rate": 16000,
+      "file_sha256": "10a5b493d602d486abf1404732d566158d48b56c3e16ee1906e030d6b24d9ef6",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:MachineGun/Machine Gun(2).wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, reverberant",
+      "tags": [
+        "loud",
+        "sharp",
+        "reverberant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, reverberant",
+      "duration_sec": 4.583,
+      "sample_rate": 16000,
+      "file_sha256": "4ecc6f81a38cf5673c22d9013fe0928f115b5df35fca70f64fbafac68c101f41",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:MachineGun/Machine Gun.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, metallic, rapid, percussive",
+      "tags": [
+        "loud",
+        "sharp",
+        "metallic",
+        "rapid",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, metallic, rapid, percussive",
+      "duration_sec": 3.96,
+      "sample_rate": 16000,
+      "file_sha256": "ca9aa095c0cf970b79534b120d9c52e2250c1125427b6221c34b6b8061939557",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:MachineGun/Machine gun firing (blanks. In studio shoot).wav": {
+      "raw_model_output": "Acoustic Keywords: loud, abrupt, sharp",
+      "tags": [
+        "loud",
+        "abrupt",
+        "sharp"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, abrupt, sharp",
+      "duration_sec": 3.586,
+      "sample_rate": 16000,
+      "file_sha256": "6769c15ffc4b3473144c662576ea5e42917c998c2069ca90e4f8cf1aa2edf8ac",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Pig/ANMLFarm_Pig Squeals_PSE_OS_zhaMD.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, staccato, sharp, piercing",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "staccato",
+        "sharp",
+        "piercing"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, staccato, sharp, piercing",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "0cf4d473eecc52eec36d8d86f92c67395bc039c721a6b780ed04cde891ac0bea",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Pig/ANMLFarm_Pig Various Versions_PSE_OS_7mkaH.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, squeaky, sharp, continuous",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "squeaky",
+        "sharp",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, squeaky, sharp, continuous",
+      "duration_sec": 4.999,
+      "sample_rate": 16000,
+      "file_sha256": "55f4de2c2042df1caeda7081d8fa46c84906ad03b80493cef1ab0109868c84ae",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Pig/ANMLFarm_Pigs Group Grunt Snort Move Sniffle_PSE_GEN_IohJC.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, rhythmic, guttural, wet, continuous",
+      "tags": [
+        "low-frequency",
+        "rhythmic",
+        "guttural",
+        "wet",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, rhythmic, guttural, wet, continuous",
+      "duration_sec": 4.968,
+      "sample_rate": 16000,
+      "file_sha256": "8e32e3a9f726dd116bb36a1932e3221b51fdb121aa64dabf40413827737ef18a",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Rain/R22-25-General Rain.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, continuous, high-pitched, metallic, rhythmic",
+      "tags": [
+        "loud",
+        "continuous",
+        "high-pitched",
+        "metallic",
+        "rhythmic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, continuous, high-pitched, metallic, rhythmic",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "dabe552cde546a950b04d87ee64941bd281ce1ee37f3775fefc8e8d68134e631",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Rain/R30-25a-Steady Heavy Rain.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, continuous, rushing, high-frequency, reverberant",
+      "tags": [
+        "loud",
+        "continuous",
+        "rushing",
+        "high-frequency",
+        "reverberant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, continuous, rushing, high-frequency, reverberant",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "e3f13ccf48f4e76a059f7cee42785430a2856f248d5b1754b3e2c2f7c8cd374c",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Rain/Rain_03.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, continuous, high-frequency, intense, sustained",
+      "tags": [
+        "loud",
+        "continuous",
+        "high-frequency",
+        "intense",
+        "sustained"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, continuous, high-frequency, intense, sustained",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "08b5e0e65336314101362864892cec93702d90e5a43fd85c621129b800e1d415",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Rain/Rain_04.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, continuous, high-frequency, steady, intense",
+      "tags": [
+        "loud",
+        "continuous",
+        "high-frequency",
+        "steady",
+        "intense"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, continuous, high-frequency, steady, intense",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "e0b942c96bc87093cc40f255cab128e1e1dd4873f7705971bc5f2566e45bd5f9",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Rain/Raining in Bangkok 2 June 2018.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, continuous, high-frequency, intense, sustained",
+      "tags": [
+        "loud",
+        "continuous",
+        "high-frequency",
+        "intense",
+        "sustained"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, continuous, high-frequency, intense, sustained",
+      "duration_sec": 4.761,
+      "sample_rate": 16000,
+      "file_sha256": "043160ff5d7d231f024614aa45820209e7f1c01fb62263df56bfd2f91cdc4b3a",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Rain/Raining on the Glass Window 20180905-4.wav": {
+      "raw_model_output": "Acoustic Keywords: rapid, metallic, clattering, sharp, high-pitched",
+      "tags": [
+        "rapid",
+        "metallic",
+        "clattering",
+        "sharp",
+        "high-pitched"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: rapid, metallic, clattering, sharp, high-pitched",
+      "duration_sec": 4.947,
+      "sample_rate": 16000,
+      "file_sha256": "6a329c7e32f047b16d811621d8be91c8dd3e74124f5401f9108b791327cd58ac",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Rip/FOLYProp_Cord Package Remove_PSE_BW-BD3HL_n7RXJ.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, percussive",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, percussive",
+      "duration_sec": 1.648,
+      "sample_rate": 16000,
+      "file_sha256": "5a099c14a49a1e9cebec8c28185634ce8cea70fb111ead47795c09d3af6ae580",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Rip/OBJPack_Cardboard Rip_PSE_BW-BD3HL_7D2S9.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, high-pitched, abrupt, metallic",
+      "tags": [
+        "loud",
+        "sharp",
+        "high-pitched",
+        "abrupt",
+        "metallic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, high-pitched, abrupt, metallic",
+      "duration_sec": 3.151,
+      "sample_rate": 16000,
+      "file_sha256": "6baf10bd698002490b20b6a98b3fe0d0e084f0675ce217cb9317eb280ba003c4",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Rip/PAPRRip_Paper Rip Long 02_PSE_CLACK_wENWz.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, transient",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "transient"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, transient",
+      "duration_sec": 1.985,
+      "sample_rate": 16000,
+      "file_sha256": "b747a7344016c36a3144cc20adc77c033c51d067109f8324d89facc767126b11",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Rip/PAPRRip_Paper Tear Light Slow 3_PSE_BR-C_fd20o.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, high-pitched, abrupt, metallic",
+      "tags": [
+        "loud",
+        "sharp",
+        "high-pitched",
+        "abrupt",
+        "metallic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, high-pitched, abrupt, metallic",
+      "duration_sec": 4.497,
+      "sample_rate": 16000,
+      "file_sha256": "ba7ae517f7b6405ec245e177ba77a0b69695f48d3f22b2ebb139d424789fa439",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Scratch/Scratching pants.wav": {
+      "raw_model_output": "Acoustic Keywords: rapid, rhythmic, high-frequency, percussive, consistent",
+      "tags": [
+        "rapid",
+        "rhythmic",
+        "high-frequency",
+        "percussive",
+        "consistent"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: rapid, rhythmic, high-frequency, percussive, consistent",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "27a9cf22017b58031a022a3ef32e510bdeebc152475d5a5f8ef9f6bb5a981ba9",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Scratch/Scratching(2).wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, staccato, sharp, continuous",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "staccato",
+        "sharp",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, staccato, sharp, continuous",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "4922e5b659665d56607ba1828c8c9c0764d8a9f0dfeb152df4564da3b5c590ec",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Scratch/Scratching(3).wav": {
+      "raw_model_output": "Acoustic Keywords: loud, rhythmic, metallic, sharp, continuous",
+      "tags": [
+        "loud",
+        "rhythmic",
+        "metallic",
+        "sharp",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, rhythmic, metallic, sharp, continuous",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "8bdd128aa74a6f8486ed484c00676c16cd2ee9b3586a8e7d21ebc7ba115c7db3",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Scratch/Skin scratch - Itchy sound.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, metallic, continuous, sharp",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "metallic",
+        "continuous",
+        "sharp"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, metallic, continuous, sharp",
+      "duration_sec": 4.704,
+      "sample_rate": 16000,
+      "file_sha256": "26535b3720dbb190c995515ec254d37a7e6b63c43ff9dbe7bd8e138670d4815d",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Scratch/scratching metal with fingernails 02.wav": {
+      "raw_model_output": "Acoustic Keywords: metallic, clinking, rapid, high-pitched, continuous",
+      "tags": [
+        "metallic",
+        "clinking",
+        "rapid",
+        "high-pitched",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: metallic, clinking, rapid, high-pitched, continuous",
+      "duration_sec": 1.967,
+      "sample_rate": 16000,
+      "file_sha256": "f95afe9db7a445f2190590398a51fe3de2e0e7320556370435f512abd0e902f7",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Smash/Glass Smash 5.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, high-pitched, abrupt, metallic",
+      "tags": [
+        "loud",
+        "sharp",
+        "high-pitched",
+        "abrupt",
+        "metallic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, high-pitched, abrupt, metallic",
+      "duration_sec": 2.059,
+      "sample_rate": 16000,
+      "file_sha256": "4a4f621ff02a33271c242a755ad1eb46449279cda2721304d1e8584079110822",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Smash/S30-15 Crash inside building.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, abrupt, metallic",
+      "tags": [
+        "loud",
+        "abrupt",
+        "metallic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, abrupt, metallic",
+      "duration_sec": 4.126,
+      "sample_rate": 16000,
+      "file_sha256": "c0e9d3ed8a54934ce5a67951fafa47dffaa28cebe5d830c19d606142dc251fa6",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Smash/S38-23 Huge skid and good crash bits.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sustained, piercing, intense, reverberant",
+      "tags": [
+        "high-pitched",
+        "sustained",
+        "piercing",
+        "intense",
+        "reverberant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sustained, piercing, intense, reverberant",
+      "duration_sec": 4.832,
+      "sample_rate": 16000,
+      "file_sha256": "ee8010ae7790366c97cc6ce47d1cc4d417ba1ac3e7946561fe246030a70957e2",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Smash/SFX_Destruction_Ice_x04.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, percussive",
+      "tags": [
+        "loud",
+        "sharp",
+        "percussive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, percussive",
+      "duration_sec": 4.937,
+      "sample_rate": 16000,
+      "file_sha256": "18c3a38f1c6a5b13e4734c1c66df6194a2c652d6662d67d49a528865a6d6cf31",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Smash/Smash plastic.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "duration_sec": 2.194,
+      "sample_rate": 16000,
+      "file_sha256": "0b159879e8427f8839e77337e2d9f808e8cb3b3e105a0afefeae35a55ed47ccb",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Smash/SmashCeramic.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, metallic, rapid, percussive, high-pitched",
+      "tags": [
+        "sharp",
+        "metallic",
+        "rapid",
+        "percussive",
+        "high-pitched"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, metallic, rapid, percussive, high-pitched",
+      "duration_sec": 4.743,
+      "sample_rate": 16000,
+      "file_sha256": "dc7abfabcc86678791c825069090c2770e847e14fd9a293a10f0d96a3e1811de",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Smash/squishing.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, percussive, metallic",
+      "tags": [
+        "sharp",
+        "percussive",
+        "metallic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, percussive, metallic",
+      "duration_sec": 4.971,
+      "sample_rate": 16000,
+      "file_sha256": "767bb0c1ccde563501414e77e28963742248814244dc93967a63c0a826222144",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:SnakeHissing/HIS_hissing_cat_snake.wav": {
+      "raw_model_output": "Acoustic Keywords: hiss, high-frequency, continuous, steady, faint",
+      "tags": [
+        "hiss",
+        "high-frequency",
+        "continuous",
+        "steady",
+        "faint"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: hiss, high-frequency, continuous, steady, faint",
+      "duration_sec": 1.29,
+      "sample_rate": 16000,
+      "file_sha256": "01e8e285df248579be757f709607bc895cf3a3512cdee6c28337e59fcf20c50b",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:SnakeHissing/Hiss_hissing_cat_snake.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, continuous, metallic, sharp, resonant",
+      "tags": [
+        "high-pitched",
+        "continuous",
+        "metallic",
+        "sharp",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, continuous, metallic, sharp, resonant",
+      "duration_sec": 3.698,
+      "sample_rate": 16000,
+      "file_sha256": "deff6b219a48b45dc21856215bab0cfcc225bc3bd10afceaed5774551a63aede",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:SnakeHissing/Hiss_hissing_cat_snake2.wav": {
+      "raw_model_output": "Acoustic Keywords: hiss, high-frequency, continuous, steady, faint",
+      "tags": [
+        "hiss",
+        "high-frequency",
+        "continuous",
+        "steady",
+        "faint"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: hiss, high-frequency, continuous, steady, faint",
+      "duration_sec": 1.287,
+      "sample_rate": 16000,
+      "file_sha256": "b6fa5a897f67394e4c154811e842d0b9a90e1212782d08fcadf5bce72a9c73f5",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:SnakeHissing/Hissing.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sustained, metallic, sharp, resonant",
+      "tags": [
+        "high-pitched",
+        "sustained",
+        "metallic",
+        "sharp",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sustained, metallic, sharp, resonant",
+      "duration_sec": 4.988,
+      "sample_rate": 16000,
+      "file_sha256": "95f1af9310d32c8e3cd32a356bb4b9ad9c57e22d5275e1bc7f4168647c817d9d",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:SnakeHissing/Hisss.wav": {
+      "raw_model_output": "Acoustic Keywords: hiss, low-frequency, continuous",
+      "tags": [
+        "hiss",
+        "low-frequency",
+        "continuous"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: hiss, low-frequency, continuous",
+      "duration_sec": 4.956,
+      "sample_rate": 16000,
+      "file_sha256": "363f1362ee6420f376f9ff8d688f114dbbecf0a949de873a416435404329ca47",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:SnakeHissing/Siseo Hiss.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, rapid, continuous, metallic, abrasive",
+      "tags": [
+        "high-pitched",
+        "rapid",
+        "continuous",
+        "metallic",
+        "abrasive"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, rapid, continuous, metallic, abrasive",
+      "duration_sec": 4.959,
+      "sample_rate": 16000,
+      "file_sha256": "4f9aa2eedd89bd74893fb740dc86045cdfc3c812f68b9253f685d1afd7981654",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:SnakeHissing/SnakeHiss.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, continuous, hissing, steady, intense",
+      "tags": [
+        "high-pitched",
+        "continuous",
+        "hissing",
+        "steady",
+        "intense"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, continuous, hissing, steady, intense",
+      "duration_sec": 2.475,
+      "sample_rate": 16000,
+      "file_sha256": "4d5150870fed86e13b78b32f89bf370bc2d8c289448869904f8b9572346c7247",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:SnakeHissing/snakeecho2.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, continuous, hissing, steady, intense",
+      "tags": [
+        "high-pitched",
+        "continuous",
+        "hissing",
+        "steady",
+        "intense"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, continuous, hissing, steady, intense",
+      "duration_sec": 4.948,
+      "sample_rate": 16000,
+      "file_sha256": "22bebd4100cb61c639cfb89f243bb4d521b89e9fba83ab41153663d97fe860da",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Snoring/Snoring lightly.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, guttural, resonant, sustained, breathy",
+      "tags": [
+        "low-frequency",
+        "guttural",
+        "resonant",
+        "sustained",
+        "breathy"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, guttural, resonant, sustained, breathy",
+      "duration_sec": 4.716,
+      "sample_rate": 16000,
+      "file_sha256": "232809a9c812637d87d122f14ad0856c3995b602f5c5643d485fc687a57680da",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Snoring/Snoring.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, guttural, continuous, resonant, rhythmic",
+      "tags": [
+        "low-frequency",
+        "guttural",
+        "continuous",
+        "resonant",
+        "rhythmic"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, guttural, continuous, resonant, rhythmic",
+      "duration_sec": 3.659,
+      "sample_rate": 16000,
+      "file_sha256": "e3db2ca63624321a6b6aa3b535ba6da8fa34909ee93a3188566db2e2fef14d06",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Snoring/Snoring_french_bulldog.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, rhythmic, continuous, guttural, resonant",
+      "tags": [
+        "low-frequency",
+        "rhythmic",
+        "continuous",
+        "guttural",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, rhythmic, continuous, guttural, resonant",
+      "duration_sec": 4.999,
+      "sample_rate": 16000,
+      "file_sha256": "6c1d8510bb898c727ba027d71357bd517127aedae553212cde333954290219c3",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Snoring/snoring woman.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, low-pitched, guttural, rhythmic, forceful",
+      "tags": [
+        "loud",
+        "low-pitched",
+        "guttural",
+        "rhythmic",
+        "forceful"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, low-pitched, guttural, rhythmic, forceful",
+      "duration_sec": 4.806,
+      "sample_rate": 16000,
+      "file_sha256": "f009f984f72b3c105f5607aa5823a532e9ab0dcecd65439eacfeac0ddc16600d",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Spring/WHSH_SFX Flash Spring Fling 1_PSE_BR-C_O4GVm.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, transient",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief",
+        "metallic",
+        "transient"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief, metallic, transient",
+      "duration_sec": 1.475,
+      "sample_rate": 16000,
+      "file_sha256": "db6a364bdced21b101493c47d6195b7586a6bb4ef4a85ea66080e19d8c06b203",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Spring/WOODMisc_Ruler Spring Boing_PSE_GEN_Xoi8Z.wav": {
+      "raw_model_output": "Acoustic Keywords: metallic, sharp, high-pitched, brief, resonant",
+      "tags": [
+        "metallic",
+        "sharp",
+        "high-pitched",
+        "brief",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: metallic, sharp, high-pitched, brief, resonant",
+      "duration_sec": 4.385,
+      "sample_rate": 16000,
+      "file_sha256": "e1def73c8f12f6e53fcc2054352c67ee4c39e9cc2ac494daefc75d0f2e1c9af0",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Spring/WOODMisc_Ruler Spring Boing_PSE_GEN_tLci8.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, sharp, metallic, percussive, brief",
+      "tags": [
+        "loud",
+        "sharp",
+        "metallic",
+        "percussive",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, sharp, metallic, percussive, brief",
+      "duration_sec": 4.834,
+      "sample_rate": 16000,
+      "file_sha256": "fc1cd1c3c25a7428aef8aa85d7af32ef5ecbbfd6e2f15678e8717c89dbf60ef0",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:SwordShing/WEAPSwrd_Sword Broad Hits Hard 1_PSE_BR-C_I5QP9(2).wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, metallic, sharp, brief, resonant",
+      "tags": [
+        "high-pitched",
+        "metallic",
+        "sharp",
+        "brief",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, metallic, sharp, brief, resonant",
+      "duration_sec": 2.012,
+      "sample_rate": 16000,
+      "file_sha256": "4a619240667f4c18971ff7dd22336679d99bdc667b048e1c9b01f0ba21fb1cfc",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:SwordShing/WEAPSwrd_Sword Broad Hits Hard 1_PSE_BR-C_I5QP9(3).wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, metallic, resonant, sharp, brief",
+      "tags": [
+        "high-pitched",
+        "metallic",
+        "resonant",
+        "sharp",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, metallic, resonant, sharp, brief",
+      "duration_sec": 2.675,
+      "sample_rate": 16000,
+      "file_sha256": "123f1aa4d81603e1988e526f1ebdb1dfaf4f60baefb05f0036acbab50c399301",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:SwordShing/WEAPSwrd_Sword Hits 01_PSE_SCSE_1ME35.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, metallic, sharp, brief, resonant",
+      "tags": [
+        "high-pitched",
+        "metallic",
+        "sharp",
+        "brief",
+        "resonant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, metallic, sharp, brief, resonant",
+      "duration_sec": 3.891,
+      "sample_rate": 16000,
+      "file_sha256": "a0b195d3300e348d5b13e75d169213c39524c1d2a1a9d495218aa06c026f7c10",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:SwordShing/WEAPSwrd_Sword Scrape_PSE_BW-BD3_yUSTs.wav": {
+      "raw_model_output": "Acoustic Keywords: high-pitched, sharp, brief, metallic, transient",
+      "tags": [
+        "high-pitched",
+        "sharp",
+        "brief",
+        "metallic",
+        "transient"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: high-pitched, sharp, brief, metallic, transient",
+      "duration_sec": 0.849,
+      "sample_rate": 16000,
+      "file_sha256": "efa33a4e3b466a5e84d40829726abaa3ac479815e1fdaef8f66bf17267f68b25",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Thunder/THUN_Thunder Rumble Rolls No Rain_PSE_BR-C_0eBgn(4).wav": {
+      "raw_model_output": "Acoustic Keywords: thunder, low-frequency rumble, reverberation, intensity, duration",
+      "tags": [
+        "thunder",
+        "low-frequency rumble",
+        "reverberation",
+        "intensity",
+        "duration"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: thunder, low-frequency rumble, reverberation, intensity, duration",
+      "duration_sec": 4.999,
+      "sample_rate": 16000,
+      "file_sha256": "7f5ff3b727eb57ad2ac392b1ad9ce3040428229bce7014a61efe8df5bbae1d76",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Thunder/THUN_Thunder Rumbling_PSE_OE_8mMkJ.wav": {
+      "raw_model_output": "Acoustic Keywords: thunder, low-frequency rumble, reverberation",
+      "tags": [
+        "thunder",
+        "low-frequency rumble",
+        "reverberation"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: thunder, low-frequency rumble, reverberation",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "8da180f3c6a9872291972f9e7979c2846bccc9b04a4f09db4516ba5a6c34cad8",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Thunder/THUN_Thunder Strikes_PSE_OE_mKBDv(2).wav": {
+      "raw_model_output": "Acoustic Keywords: loud, low-frequency, reverberant",
+      "tags": [
+        "loud",
+        "low-frequency",
+        "reverberant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, low-frequency, reverberant",
+      "duration_sec": 4.994,
+      "sample_rate": 16000,
+      "file_sha256": "23dc8e383c8c99bab4e19731d63107beb745e6d586c44f8009bd8f74aa28074a",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Thunder/THUN_Thunder Strikes_PSE_OE_mKBDv.wav": {
+      "raw_model_output": "Acoustic Keywords: loud, low-frequency, reverberant",
+      "tags": [
+        "loud",
+        "low-frequency",
+        "reverberant"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: loud, low-frequency, reverberant",
+      "duration_sec": 5.0,
+      "sample_rate": 16000,
+      "file_sha256": "126905abf10a5e60a3611d1d2bf45f27a81e6e00d183a374451104523ba7e72e",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Whip/Whip06.wav": {
+      "raw_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "tags": [
+        "sharp",
+        "high-pitched",
+        "brief"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: sharp, high-pitched, brief",
+      "duration_sec": 0.261,
+      "sample_rate": 16000,
+      "file_sha256": "e36b1b8d5ae4a4dc2bda9750b2421075e820c1e81219ba950347e890589f6426",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Whip/Whip31.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, continuous, steady, mechanical, hum",
+      "tags": [
+        "low-frequency",
+        "continuous",
+        "steady",
+        "mechanical",
+        "hum"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, continuous, steady, mechanical, hum",
+      "duration_sec": 0.377,
+      "sample_rate": 16000,
+      "file_sha256": "2f2aa3aa701f1bc83bf82c6675d9e82573697f5c900de6f87830e8acbc34f651",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Whip/Whip32.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, continuous, steady, smooth, unmodulated",
+      "tags": [
+        "low-frequency",
+        "continuous",
+        "steady",
+        "smooth",
+        "unmodulated"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, continuous, steady, smooth, unmodulated",
+      "duration_sec": 0.311,
+      "sample_rate": 16000,
+      "file_sha256": "39c6af8cb5484a86759cc33f04dae3a2d879b4e207449ae0b6fa0ac03bf6aa37",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Whip/Whip33.wav": {
+      "raw_model_output": "Acoustic Keywords: low-pitched, resonant, sustained",
+      "tags": [
+        "low-pitched",
+        "resonant",
+        "sustained"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-pitched, resonant, sustained",
+      "duration_sec": 0.212,
+      "sample_rate": 16000,
+      "file_sha256": "b2657a245b340e1f76b11164ebf068aacdfa84218cfbc4f9e9692741c2b39308",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Whip/Whip41.wav": {
+      "raw_model_output": "Acoustic Keywords: low-pitched, resonant, sustained",
+      "tags": [
+        "low-pitched",
+        "resonant",
+        "sustained"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-pitched, resonant, sustained",
+      "duration_sec": 0.236,
+      "sample_rate": 16000,
+      "file_sha256": "f4ce673c3d7bd8a3d911501a9f5b765baa98e5a324acd5ad9f1cce227302a892",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    },
+    "qvim_eval:Whip/Whip61.wav": {
+      "raw_model_output": "Acoustic Keywords: low-frequency, continuous, steady, mechanical, hum",
+      "tags": [
+        "low-frequency",
+        "continuous",
+        "steady",
+        "mechanical",
+        "hum"
+      ],
+      "status": "success",
+      "final_model_output": "Acoustic Keywords: low-frequency, continuous, steady, mechanical, hum",
+      "duration_sec": 0.154,
+      "sample_rate": 16000,
+      "file_sha256": "8e4ec9478c944c932de77ff202d94577596530b1ef5d18f4e5e8f68b3de7bfa1",
+      "moss_code": "66326e6e0db34f036c86a76ba005efa4830c69dd"
+    }
+  }
+}
