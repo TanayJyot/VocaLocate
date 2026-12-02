@@ -33,7 +33,7 @@
 
   <!-- region / VPC / subnet -->
   <div class="region" style="left:186px; top:12px; width:580px; height:512px;">
-    <div class="hdr"><i style="border:1.5px solid #888;"></i>AWS ca-central-1 · prod <span style="font-size:11.5px;color:#777">(dev uses the same Terraform module)</span></div>
+    <div class="hdr"><i style="border:1.5px solid #888;"></i>Canada Central (ca-central-1) · prod <span style="font-size:11.5px;color:#777">(dev: same Terraform)</span></div>
   </div>
   <div class="vpc" style="left:206px; top:304px; width:330px; height:200px;">
     <div class="hdr"><i style="border:1.5px solid #888; background:#f4f4f4"></i>VPC <span style="font-size:11.5px;color:#777">· outbound only, no NAT</span></div>
@@ -43,26 +43,26 @@
   </div>
 
   <!-- services, row 1: event-driven orchestration -->
-  <div class="svc" style="left:200px; top:60px;"><div class="ic" id="raw" style="background:#3f8624">S3</div>raw bucket<small>datasets as downloaded</small></div>
-  <div class="svc" style="left:344px; top:60px;"><div class="ic" id="evb" style="background:#e7157b">EB</div>EventBridge<small>upload rule +<br>weekly schedule</small></div>
-  <div class="svc" style="left:488px; top:60px;"><div class="ic" id="sfn" style="background:#e7157b">SFN</div>Step Functions<small>Ingest → LoadWarehouse<br>→ Report → Catalog</small></div>
+  <div class="svc" style="left:200px; top:60px;"><div class="ic" id="raw" style="background:#3f8624">S3</div>Amazon S3: raw<small>landing zone, no schema</small></div>
+  <div class="svc" style="left:344px; top:60px;"><div class="ic" id="evb" style="background:#e7157b">EB</div>EventBridge<small>batch triggers:<br>upload + weekly</small></div>
+  <div class="svc" style="left:488px; top:60px;"><div class="ic" id="sfn" style="background:#e7157b">SFN</div>Step Functions<small>orchestrator: Ingest →<br>LoadWarehouse → Report → Catalog</small></div>
   <div class="svc" style="left:634px; top:60px;"><div class="ic" id="glue" style="background:#8c4fff">Glue</div>Data Catalog<small>+ Athena workgroup</small></div>
   <!-- row 2 -->
-  <div class="svc" style="left:200px; top:200px;"><div class="ic" id="ecr" style="background:#ed7100">ECR</div>pipeline image</div>
+  <div class="svc" style="left:200px; top:200px;"><div class="ic" id="ecr" style="background:#ed7100">ECR</div>container image</div>
   <div class="svc" style="left:634px; top:200px;"><div class="ic" id="cw" style="background:#e7157b">CW</div>CloudWatch<small>logs, failure alarm<br>→ SNS email</small></div>
   <!-- VPC -->
   <div class="svc" style="left:330px; top:380px;"><div class="ic" id="task" style="background:#ed7100">ECS</div>Fargate task<small>4 vCPU, 16 GB<br>runs the pipeline flows</small></div>
   <div class="ep" id="ep" style="left:523px; top:392px;"></div>
-  <div class="eplbl" style="left:500px; top:364px; width:70px;">S3 gateway<br>endpoint</div>
+  <div class="eplbl" style="left:500px; top:364px; width:70px;">VPC<br>Endpoint</div>
   <!-- buckets -->
-  <div class="svc" style="left:634px; top:330px;"><div class="ic" id="lake" style="background:#3f8624">S3</div>lake bucket<small>bronze / silver / gold,<br>DuckDB warehouse</small></div>
-  <div class="svc" style="left:634px; top:438px;"><div class="ic" id="models" style="background:#3f8624">S3</div>models bucket<small>checkpoints, results</small></div>
+  <div class="svc" style="left:634px; top:330px;"><div class="ic" id="lake" style="background:#3f8624">S3</div>Amazon S3: lake<small>Bronze / Silver / Gold<br>(medallion), DuckDB</small></div>
+  <div class="svc" style="left:634px; top:438px;"><div class="ic" id="models" style="background:#3f8624">S3</div>Amazon S3: models<small>versions v1, v2, …</small></div>
   <div class="dot" id="rep" style="left:766px; top:37px;"></div>
 
   <!-- outside, right -->
   <div class="ext" id="backup" style="left:800px; top:12px; width:170px; height:62px; border-color:#c77; background:#fdf2f2;">AWS us-east-2 backup<small>replicas of all 3 buckets,<br>own Terraform state</small></div>
-  <div class="ext" id="modal" style="left:800px; top:260px; width:170px; height:62px; border-color:#6f8fb3; background:#eef4fb;">Modal GPU training<small>pull lake → train → publish,<br>OIDC role, no keys</small></div>
-  <div class="ext" id="app" style="left:800px; top:430px; width:170px; height:62px;">Desktop app<small>gets the release that passed<br>the promotion gate</small></div>
+  <div class="ext" id="modal" style="left:800px; top:260px; width:170px; height:62px; border-color:#6f8fb3; background:#eef4fb;">Modal GPU training<small>pull Gold → train → evaluate,<br>publish a new version</small></div>
+  <div class="ext" id="app" style="left:800px; top:430px; width:170px; height:62px;">Desktop app (inference)<small>blue/green: switch to the new<br>version, keep old for rollback</small></div>
 </div>
 <script src="common.js"></script>
 <script>
@@ -78,7 +78,7 @@
   link('ep', 'lake', {from: 'r', to: 'l', tf: 0.6, label: 'read raw, write lake', dy: -8, dx: 4});
   link('lake', 'modal', {from: 'r', to: 'l', ff: 0.3, tf: 0.3, via: [[760, null], [760, 278]], label: 'features', labelAt: 0, dx: 4, dy: -2});
   link('modal', 'models', {from: 'l', to: 'r', ff: 0.85, tf: 0.35, via: [[782, null], [782, 454]], label: 'publish', labelAt: 1, dx: -24});
-  link('models', 'app', {from: 'r', to: 'l', ff: 0.8, tf: 0.8, label: 'promote', dy: 18});
+  link('models', 'app', {from: 'r', to: 'l', ff: 0.5, tf: 0.8, label: 'promote', dy: -2, dx: 8});
   link('rep', 'backup', {from: 'r', to: 'l', dash: true, tf: 0.4});
 </script>
 </body></html>
