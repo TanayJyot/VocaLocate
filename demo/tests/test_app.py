@@ -184,6 +184,12 @@ def test_app_api_end_to_end(tmp_path, monkeypatch):
             time.sleep(0.1)
         assert lib["state"] == "ready", lib["message"]
         assert lib["folders"][0]["files"] == lib["files"] > 0 and len(lib["models_ready"]) == 4
+        # "ready" is reported before the index-time CLAP precompute (warm_text) finishes, and a hint
+        # during it is answered voice-only; wait for it so the hint below is scored.
+        for _ in range(300):
+            if all(i.clap is not None for i in state.libraries["demo"].indexes.values()):
+                break
+            time.sleep(0.1)
 
         status, res = _call(base, "/api/search", {"library": "demo", "model": "metadata", "example": 0, "k": 5})
         assert status == 200 and len(res["results"]) == 5 and res["reused"] == []

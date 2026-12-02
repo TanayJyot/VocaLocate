@@ -285,6 +285,7 @@ def test_text_scores_tolerate_clips_the_new_scan_dropped(monkeypatch):
     scores = search.text_scores(None, "sfx", idx, "boom", clap)
     assert np.allclose(scores, [0.2, 0.2, 0.9])  # b (deleted) ranks last, and the scores stay finite
     monkeypatch.setattr(search.warehouse, "query", lambda cfg, sql: [])
+    idx.clap = None  # the CLAP matrix is kept per index; a re-scan builds a fresh index
     assert np.allclose(search.text_scores(None, "sfx", idx, "boom", clap), 0.0)
 
 

@@ -236,10 +236,16 @@ test("a demo imitation searches, fills the hint and lists matches", async () => 
 test("result summaries cover ignored hints, slow searches and no matches", async () => {
   const app = await boot();
   app.ev(`S.query = { kind: "audio", b64: "AA", url: "blob:x", label: "x" }`);
+  app.ev("S.status.text_state = 'off'");
   app.ev(`S.results = ${JSON.stringify({ ...RESULTS(), ms: 12.3, folders: ["a"], text_ignored: "no text model", model_label: undefined })}; renderResults()`);
   assert.match(app.$("#r-sum").textContent, /in SFX, 12 ms, hint ignored: text model unavailable, M1$/);
+  assert.equal(app.$("#r-sum .ms").title, "");
   app.ev("S.status.text_state = 'loading'; renderResults()");
   assert.match(app.$("#r-sum").textContent, /still loading/);
+  // The library's CLAP matrix is still being built (CLAP itself is ready); the tooltip shows the stages.
+  app.ev(`S.status.text_state = 'ready'; S.results.timings = { encode: 5.26, text_score: 0.4, total: 6 }; renderResults()`);
+  assert.match(app.$("#r-sum").textContent, /hint ignored: text model still preparing this library/);
+  assert.equal(app.$("#r-sum .ms").title, "encode 5.3 ms, text score 0.4 ms");
   app.ev(`S.results = ${JSON.stringify({ ...RESULTS(), text: "", folders: undefined, results: [{ id: 1, rank: 1, name: "a", path: "a", score: 1 }] })}; renderResults()`);
   assert.doesNotMatch(app.$("#r-sum").textContent, /hint/);
   app.ev(`S.results.results = []; renderResults()`);

@@ -1031,6 +1031,15 @@ function renderEmpty() {
       el("dt", {}, el("kbd", {}, "Enter")), el("dd", {}, "Play or stop the selected match"),
       el("dt", {}, "Drag"), el("dd", {}, "Pull a row into your editor or a folder")));
 }
+// Where a search's time went, from the response's per-stage `timings` (ms), for the summary's tooltip.
+function stageTitle(t) {
+  if (!t) return "";
+  return Object.entries(t).filter(([k]) => k !== "total").map(([k, v]) => `${k.replace(/_/g, " ")} ${fmt(v, 1)} ms`).join(", ");
+}
+function hintState() {
+  const st = S.status && S.status.text_state;
+  return st === "loading" ? "still loading" : st === "ready" ? "still preparing this library" : "unavailable";
+}
 function renderResults() {
   const r = S.results;
   if (!r) return renderEmpty();
@@ -1039,9 +1048,10 @@ function renderResults() {
   const sum = $("#r-sum");
   sum.replaceChildren(
     el("b", { class: "num" }, String(r.results.length)), ` of ${plural(r.searched, "file")} in ${r.library}`,
-    folders > 1 ? `, ${folders} folders` : "", `, ${r.ms < 1 ? "under 1" : fmt(r.ms, 0)} ms`,
+    folders > 1 ? `, ${folders} folders` : "",
+    el("span", { class: "ms", title: stageTitle(r.timings) }, `, ${r.ms < 1 ? "under 1" : fmt(r.ms, 0)} ms`),
     r.text && r.text_ignored ? el("span", { class: "hint-ignored", title: sentence(r.text_ignored) },
-      `, hint ignored: text model ${S.status && S.status.text_state === "loading" ? "still loading" : "unavailable"}`)
+      `, hint ignored: text model ${hintState()}`)
       : r.text ? el("span", {}, `, hint “${r.text}”`) : "",
     `, ${shortModel(r.model_label || modelLabel(r.model))}`);
   const list = $("#r-list");

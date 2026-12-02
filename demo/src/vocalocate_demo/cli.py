@@ -15,6 +15,7 @@
     recipe-text  the text-hint test on saved recipe models
     app       the VocaLocate web app: index folders, record an imitation, search, preview, drag out
     serve     the desktop app's backend, headless, from the per-user data dir (what `vocalocate` starts)
+    latency   time the app's search path per stage (p50/p95/p99, cold vs warm, by library size)
 """
 
 from __future__ import annotations
@@ -212,6 +213,25 @@ def _parser() -> argparse.ArgumentParser:
     sm.add_argument("runs", type=Path, nargs="+", help="workdirs or results.json files")
     sm.add_argument("--out", type=Path, help="also write the table to this file")
 
+    la = sub.add_parser("latency", help="time the app's search path per stage, cold vs warm, at several library sizes")
+    la.add_argument("--library", type=Path, action="append", required=True, help="SFX folder to index (repeatable)")
+    la.add_argument("--queries", type=Path, required=True, help="folder of imitation recordings (searched recursively)")
+    la.add_argument("--n-queries", type=int, default=20, help="how many recordings to cycle through")
+    la.add_argument("--model", type=Path, required=True, help="checkpoint named after an app model, e.g. shared.pt")
+    la.add_argument("--workdir", type=Path, default=Path("latency_out"),
+                    help="scratch lake for the index (use a fresh one for a true first-hint number)")
+    la.add_argument("--sizes", default="1000,10000,100000", help="synthetic library sizes (comma-separated)")
+    la.add_argument("--repeats", type=int, default=30, help="samples per warm scenario")
+    la.add_argument("--size-repeats", type=int, default=10, help="samples per scenario at each synthetic size")
+    la.add_argument("-k", type=int, default=10)
+    la.add_argument("--device", default="cpu", help="cpu (the desktop default) or cuda")
+    la.add_argument("--text", action="store_true", help="also time CLAP text hints")
+    la.add_argument("--no-http", action="store_true", help="skip the HTTP round-trip and load scenarios")
+    la.add_argument("--concurrency", default="1,4,8", help="concurrent HTTP clients for the load test (comma-separated)")
+    la.add_argument("--load-requests", type=int, default=48, help="warm voice searches per concurrency level")
+    la.add_argument("--out", type=Path, help="write latency.json and latency.md here")
+    _clap_args(la)
+
     s = sub.add_parser("search", help="search a folder of SFX with a vocal imitation")
     s.add_argument("--root", type=Path, action="append", required=True, help="library folder (repeatable)")
     s.add_argument("--name", default="default", help="library name")
@@ -250,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(encoding="utf-8")
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, format="%(asctime)s %(message)s")
     lake = args.lake
-    if args.command in ("run", "app") and lake is None and getattr(args, "workdir", None):
+    if args.command in ("run", "app", "latency") and lake is None and getattr(args, "workdir", None):
         lake = args.workdir / "lake"
     cfg = load_config(_default_config(args), lake_root=lake, workers=args.workers)
 
@@ -399,6 +419,20 @@ def main(argv: list[str] | None = None) -> int:
               f"{m['fine_mrr']:>9.3f} {m['ndcg@10']:>8.3f} {m['class_recall@1']:>10.3f}")
         print(f"{'random ranking':<16} {r['mrr']:>6.3f} {r['recall@1']:>6.3f} {'':>6} {r['recall@10']:>6.3f}")
         print("per class (MRR):", ", ".join(f"{c} {v['mrr']:.3f}" for c, v in out["per_class"].items()))
+    elif args.command == "latency":
+        from .latency import run_latency, to_markdown, write_results
+
+        exts = {".wav", ".flac", ".mp3", ".ogg", ".aif", ".aiff"}
+        found = sorted(p for p in args.queries.rglob("*") if p.suffix.lower() in exts)
+        queries = found[:: max(1, len(found) // max(args.n_queries, 1))][: args.n_queries]  # spread over the folders
+        res = run_latency(cfg, args.library, queries, args.model, sizes=tuple(int(n) for n in args.sizes.split(",") if n),
+                          repeats=args.repeats, size_repeats=args.size_repeats, k=args.k, device=args.device,
+                          concurrency=tuple(int(n) for n in args.concurrency.split(",") if n),
+                          load_requests=args.load_requests,
+                          clap_factory=(lambda: _clap(args)) if args.text else None, http=not args.no_http)
+        if args.out:
+            write_results(res, args.out)
+        print(to_markdown(res))
     elif args.command == "fetch-models":
         import torch
 

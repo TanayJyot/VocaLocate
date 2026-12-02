@@ -52,6 +52,8 @@ class ClapScorer:
     def __init__(self, model_name: str = DEFAULT_CLAP, device: str = "auto", backend: str = "hf", batch_size: int = 32):
         self.model_name, self.backend, self.batch_size = model_name, backend, batch_size
         self.version = f"clap:{model_name}" if backend == "hf" else "clap:fake"
+        # Hint -> text embedding (search.text_embedding): typing a hint the user already tried costs no forward.
+        self.text_cache: dict[str, np.ndarray] = {}
         if backend == "fake":
             return
         if backend != "hf":
@@ -65,6 +67,12 @@ class ClapScorer:
         self.model = ClapModel.from_pretrained(model_name).to(self.device).eval()
         self.features = ClapFeatureExtractor.from_pretrained(model_name)
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+
+    def warm_up(self) -> None:
+        """Run one throwaway text forward. The first one after load pays for lazy initialisation (~0.5 s on
+        a CPU against ~20 ms afterwards); the app calls this at index time so the first hint doesn't."""
+        if self.backend == "hf":
+            self.embed_text(["warm up"])
 
     # -- text ---------------------------------------------------------------
     def embed_text(self, texts: list[str]) -> np.ndarray:

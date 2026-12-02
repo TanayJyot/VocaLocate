@@ -67,7 +67,17 @@ Existing routes keep their shapes (tests depend on them):
 - `POST /api/libraries` {"name", "roots"} → 202, as before; now also persisted to settings.json.
 - `POST /api/search` {"library", "model", "audio"(b64 wav) | "example", "text", "k"} → as before.
   `model` may be omitted → settings.model, falling back to the first available. A `text` hint with no
-  CLAP loaded still returns 200 (voice-only ranking) plus `text_ignored` (reason string).
+  CLAP loaded still returns 200 (voice-only ranking) plus `text_ignored` (reason string); so does a hint
+  on a library whose CLAP audio matrix is not built yet while a CLAP matrix is being built in the
+  background (index-time precompute, `AppState.warm_text`, which runs after the index lock is released),
+  instead of holding the search until it finishes.
+  Response: `library`, `model`, `model_label`, `text`, `alpha`, `searched`, `folders`, `reused`,
+  `results` (each: `rank`, `score`, `id`, `path`, `name`, `project`, `voice_score`, `text_score` with a
+  hint), `ms` (server-side total, 0.1 ms) and `timings`: server-side milliseconds per stage of this
+  search, only for stages that ran (a cache hit skips them): `decode`, `clean`, `log_mel`, `encode`
+  (query embedding), `warehouse`, `clap_audio` (library CLAP matrix, only if not built at index time),
+  `text_embed`, `text_score`, `rank` (scores, fusion, top-k), `annotate`, `total`. The UI shows them as
+  the tooltip of the "… ms" in the results summary; `vocalocate-demo latency` aggregates them.
   503 `{"error": "VocaLocate is still warming up…"}` while the boot thread is importing the engine.
 
 New:

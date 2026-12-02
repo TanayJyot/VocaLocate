@@ -1,0 +1,28 @@
+{
+  "export": "ort.query_encoder (full model.imitation tower, as the app ships it)",
+  "n_queries": 969,
+  "torch": {
+    "n_queries": 969,
+    "n_candidates": 119,
+    "recall@1": 0.14447884416924664,
+    "recall@5": 0.434468524251806,
+    "recall@10": 0.6057791537667698,
+    "mrr": 0.2824992214703646,
+    "fine_mrr": 0.526176552492342,
+    "ndcg@10": 0.3823116799410165
+  },
+  "ort": {
+    "n_queries": 969,
+    "n_candidates": 119,
+    "recall@1": 0.14447884416924664,
+    "recall@5": 0.434468524251806,
+    "recall@10": 0.6057791537667698,
+    "mrr": 0.2824992214703646,
+    "fine_mrr": 0.526176552492342,
+    "ndcg@10": 0.3823116799410165
+  },
+  "cos_mean": 1.0,
+  "cos_min": 0.9999998807907104,
+  "top10_identical": 1.0,
+  "max_abs_diff": 1.5944242477416992e-06
+}

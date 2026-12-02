@@ -1,0 +1,524 @@
+{
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python": "3.12.1",
+    "cpu_count_logical": 20,
+    "cpu_count_physical": null,
+    "torch": "2.11.0+cu128",
+    "torch_default_threads": 14,
+    "torch_interop_threads": 14,
+    "onnxruntime": "1.31.0",
+    "threads_swept": [
+      1,
+      2,
+      4,
+      8,
+      14
+    ],
+    "model": "models/vimsketch/recipe-492/shared.pt",
+    "frames": 1000,
+    "n_test_queries": 969,
+    "n_test_candidates": 119,
+    "warmup": 10,
+    "runs": 100
+  },
+  "cold": {
+    "torch_fp32_no_grad_first_forward_ms": 47.42989999976999,
+    "model_load_ms": 123.85269999958837,
+    "torch_fp32_second_forward_ms": 21.609999999782303,
+    "ort_fp32_session_create_ms": 159.23860000020795,
+    "ort_fp32_first_run_ms": 8.875699999407516,
+    "cuda_fp32_first_forward_ms": 852.5223999995433
+  },
+  "latency_ms_batch1": {
+    "torch_fp32 (no_grad, app path)": {
+      "1": {
+        "pass1": {
+          "p50": 34.25664999986111,
+          "p95": 47.38782999988871,
+          "mean": 35.90130300002784,
+          "min": 30.9532000001127
+        },
+        "pass2": {
+          "p50": 37.10330000058093,
+          "p95": 62.10781500017219,
+          "mean": 40.36646599998676,
+          "min": 31.18129999984376
+        },
+        "passes_disagree_gt20pct": false
+      },
+      "2": {
+        "pass1": {
+          "p50": 26.004449999618373,
+          "p95": 43.23545500055843,
+          "mean": 28.86532100000295,
+          "min": 23.617099999682978
+        },
+        "pass2": {
+          "p50": 26.53085000019928,
+          "p95": 54.75441999992654,
+          "mean": 30.61253699996996,
+          "min": 23.694500000601693
+        },
+        "passes_disagree_gt20pct": false
+      },
+      "4": {
+        "pass1": {
+          "p50": 28.61295000047903,
+          "p95": 38.889745000051335,
+          "mean": 28.76360599997497,
+          "min": 17.780099999981758
+        },
+        "pass2": {
+          "p50": 46.936550000282296,
+          "p95": 74.41691999956674,
+          "mean": 49.4731519999732,
+          "min": 23.322099999859347
+        },
+        "passes_disagree_gt20pct": true
+      },
+      "8": {
+        "pass1": {
+          "p50": 25.34620000005816,
+          "p95": 39.355970000269735,
+          "mean": 26.826208999946175,
+          "min": 18.39060000020254
+        },
+        "pass2": {
+          "p50": 51.97214999998323,
+          "p95": 68.231655000136,
+          "mean": 50.25439000000006,
+          "min": 21.07770000020537
+        },
+        "passes_disagree_gt20pct": true
+      },
+      "14": {
+        "pass1": {
+          "p50": 27.17830000028698,
+          "p95": 32.78251000019736,
+          "mean": 26.836349000004702,
+          "min": 18.01340000019991
+        },
+        "pass2": {
+          "p50": 75.83135000004404,
+          "p95": 277.6344650002556,
+          "mean": 107.14924500001871,
+          "min": 48.02990000007412
+        },
+        "passes_disagree_gt20pct": true
+      }
+    },
+    "torch_fp32 (inference_mode)": {
+      "1": {
+        "pass1": {
+          "p50": 33.343349999540806,
+          "p95": 44.22283000026255,
+          "mean": 34.63498900002378,
+          "min": 30.63529999963066
+        },
+        "pass2": {
+          "p50": 36.47705000003043,
+          "p95": 62.94040499938092,
+          "mean": 40.39977299995371,
+          "min": 31.011900000521564
+        },
+        "passes_disagree_gt20pct": false
+      },
+      "2": {
+        "pass1": {
+          "p50": 25.824200000442943,
+          "p95": 42.39797999975962,
+          "mean": 29.038754000048357,
+          "min": 23.095500000636093
+        },
+        "pass2": {
+          "p50": 26.021249999757856,
+          "p95": 46.21091499993781,
+          "mean": 29.6559580000212,
+          "min": 23.138399999879766
+        },
+        "passes_disagree_gt20pct": false
+      },
+      "4": {
+        "pass1": {
+          "p50": 28.552149999541143,
+          "p95": 38.32721999947353,
+          "mean": 28.317584999977043,
+          "min": 17.03229999930045
+        },
+        "pass2": {
+          "p50": 47.14384999988397,
+          "p95": 73.23666500033139,
+          "mean": 50.12523699999292,
+          "min": 20.58630000010453
+        },
+        "passes_disagree_gt20pct": true
+      },
+      "8": {
+        "pass1": {
+          "p50": 24.247099999683996,
+          "p95": 42.492690000062794,
+          "mean": 26.308574999957273,
+          "min": 18.485499999769672
+        },
+        "pass2": {
+          "p50": 51.15254999964236,
+          "p95": 66.71094999969682,
+          "mean": 48.82596399997965,
+          "min": 20.03770000010263
+        },
+        "passes_disagree_gt20pct": true
+      },
+      "14": {
+        "pass1": {
+          "p50": 27.279550000002928,
+          "p95": 32.29929000062839,
+          "mean": 27.007704000025115,
+          "min": 18.600100000185193
+        },
+        "pass2": {
+          "p50": 78.15944999993008,
+          "p95": 263.6990649998097,
+          "mean": 107.48892000000524,
+          "min": 51.66670000016893
+        },
+        "passes_disagree_gt20pct": true
+      }
+    },
+    "torch_fp32 features-only (no_grad)": {
+      "1": {
+        "pass1": {
+          "p50": 33.19449999980861,
+          "p95": 44.116330000269954,
+          "mean": 34.573314999970535,
+          "min": 30.69489999961661
+        },
+        "pass2": {
+          "p50": 37.1162500000537,
+          "p95": 58.800629999723235,
+          "mean": 40.502375000005486,
+          "min": 31.317399999352347
+        },
+        "passes_disagree_gt20pct": false
+      },
+      "2": {
+        "pass1": {
+          "p50": 25.714599999446364,
+          "p95": 49.28781999979037,
+          "mean": 29.27631299998211,
+          "min": 23.344400000496535
+        },
+        "pass2": {
+          "p50": 25.95930000052249,
+          "p95": 45.73776499973974,
+          "mean": 29.505566999996518,
+          "min": 23.281699999643024
+        },
+        "passes_disagree_gt20pct": false
+      },
+      "4": {
+        "pass1": {
+          "p50": 28.663999999935186,
+          "p95": 36.97922999972434,
+          "mean": 28.656961000015144,
+          "min": 17.92310000018915
+        },
+        "pass2": {
+          "p50": 46.46020000018325,
+          "p95": 69.68080500005271,
+          "mean": 49.2098690000239,
+          "min": 28.941200000190292
+        },
+        "passes_disagree_gt20pct": true
+      },
+      "8": {
+        "pass1": {
+          "p50": 24.322750000010274,
+          "p95": 42.47433499945146,
+          "mean": 26.68151100002433,
+          "min": 18.608899999890127
+        },
+        "pass2": {
+          "p50": 52.2363499999301,
+          "p95": 65.5085199999121,
+          "mean": 49.79282800004512,
+          "min": 19.03850000053353
+        },
+        "passes_disagree_gt20pct": true
+      },
+      "14": {
+        "pass1": {
+          "p50": 27.39194999958272,
+          "p95": 33.201975000383754,
+          "mean": 27.287112999974852,
+          "min": 19.20380000046862
+        },
+        "pass2": {
+          "p50": 76.11029999998209,
+          "p95": 262.8159949995734,
+          "mean": 104.60851500003628,
+          "min": 52.32539999997243
+        },
+        "passes_disagree_gt20pct": true
+      }
+    },
+    "torch_int8_dynamic_linear (no_grad)": {
+      "1": {
+        "pass1": {
+          "p50": 35.527400000319176,
+          "p95": 42.38159500000619,
+          "mean": 36.877798999967126,
+          "min": 32.3195000000851
+        },
+        "pass2": {
+          "p50": 40.08045000000493,
+          "p95": 67.0989650001502,
+          "mean": 43.73455800002375,
+          "min": 32.34640000027866
+        },
+        "passes_disagree_gt20pct": false
+      },
+      "2": {
+        "pass1": {
+          "p50": 28.71885000013208,
+          "p95": 46.997955000006186,
+          "mean": 31.659874999941167,
+          "min": 25.567199999386503
+        },
+        "pass2": {
+          "p50": 28.648299999986193,
+          "p95": 56.41846000030454,
+          "mean": 33.36680200003684,
+          "min": 25.867399999697227
+        },
+        "passes_disagree_gt20pct": false
+      },
+      "4": {
+        "pass1": {
+          "p50": 31.726749999506865,
+          "p95": 41.67562000002363,
+          "mean": 31.434332000008,
+          "min": 19.86659999965923
+        },
+        "pass2": {
+          "p50": 52.29925000003277,
+          "p95": 76.58858999971017,
+          "mean": 53.870112999948105,
+          "min": 25.005800000144518
+        },
+        "passes_disagree_gt20pct": true
+      },
+      "8": {
+        "pass1": {
+          "p50": 27.835099999720114,
+          "p95": 44.2730199993548,
+          "mean": 29.804330999986632,
+          "min": 19.077699999797915
+        },
+        "pass2": {
+          "p50": 56.61469999995461,
+          "p95": 71.12512500007142,
+          "mean": 54.363132000016776,
+          "min": 26.07590000025084
+        },
+        "passes_disagree_gt20pct": true
+      },
+      "14": {
+        "pass1": {
+          "p50": 30.46219999987443,
+          "p95": 37.99087999959738,
+          "mean": 30.706485000027897,
+          "min": 21.643900000526628
+        },
+        "pass2": {
+          "p50": 84.29469999964567,
+          "p95": 284.11197499976873,
+          "mean": 118.2697090000056,
+          "min": 53.94190000060917
+        },
+        "passes_disagree_gt20pct": true
+      }
+    },
+    "ort_fp32": {
+      "1": {
+        "pass1": {
+          "p50": 20.895399999972142,
+          "p95": 34.89304499971695,
+          "mean": 23.261790999995355,
+          "min": 19.07969999956549
+        },
+        "pass2": {
+          "p50": 20.424950000233366,
+          "p95": 31.932700000197652,
+          "mean": 21.894632000039564,
+          "min": 18.696900000577443
+        },
+        "passes_disagree_gt20pct": false
+      },
+      "2": {
+        "pass1": {
+          "p50": 11.233699999593227,
+          "p95": 14.980669999840757,
+          "mean": 11.93723500001397,
+          "min": 10.297800000444113
+        },
+        "pass2": {
+          "p50": 15.604950000124518,
+          "p95": 23.920559999896792,
+          "mean": 16.086206000027232,
+          "min": 10.916599999291066
+        },
+        "passes_disagree_gt20pct": true
+      },
+      "4": {
+        "pass1": {
+          "p50": 7.351749999997992,
+          "p95": 11.850525000045309,
+          "mean": 8.264918000068064,
+          "min": 6.069000000024971
+        },
+        "pass2": {
+          "p50": 13.234199999715202,
+          "p95": 16.09201499977644,
+          "mean": 13.309689999896364,
+          "min": 10.398599999462022
+        },
+        "passes_disagree_gt20pct": true
+      },
+      "8": {
+        "pass1": {
+          "p50": 6.747149999682733,
+          "p95": 7.634105000488489,
+          "mean": 6.746126999923945,
+          "min": 5.509300000085204
+        },
+        "pass2": {
+          "p50": 7.350850000420905,
+          "p95": 8.13186500017764,
+          "mean": 7.563961000032577,
+          "min": 5.8925000003000605
+        },
+        "passes_disagree_gt20pct": false
+      },
+      "14": {
+        "pass1": {
+          "p50": 5.561950000355864,
+          "p95": 7.337399999596527,
+          "mean": 5.914219000042067,
+          "min": 4.712699999799952
+        },
+        "pass2": {
+          "p50": 17.59910000009768,
+          "p95": 35.491190000448114,
+          "mean": 18.947507000002588,
+          "min": 6.009300000187068
+        },
+        "passes_disagree_gt20pct": true
+      }
+    }
+  },
+  "gpu": {
+    "device": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+    "passes": [
+      {
+        "p50": 13.982699999360193,
+        "p95": 23.56888499998604,
+        "mean": 15.209906999998566,
+        "min": 10.973899999953574
+      },
+      {
+        "p50": 16.42500000025393,
+        "p95": 24.29379499994866,
+        "mean": 17.241587000016807,
+        "min": 10.900799999944866
+      }
+    ],
+    "note": "input already on device; excludes host-to-device copy of the mel and device-to-host copy of the embedding"
+  },
+  "onnx": {
+    "ort_version": "1.31.0",
+    "export_note": "legacy exporter needs `onnx` only in _add_onnxscript_fn (a no-op for this model); stubbed to return the serialised bytes unchanged",
+    "export_ok": true,
+    "export_cmd": "torch.onnx.export(FeaturesOnly(model.imitation).eval(), (x1,), path, input_names=[\"mel\"], output_names=[\"embedding\"], dynamic_axes={\"mel\": {0: \"batch\"}, \"embedding\": {0: \"batch\"}}, opset_version=17, dynamo=False)",
+    "export_s": 0.7368841999996221,
+    "fp32_bytes": 11930800,
+    "int8_ok": false,
+    "int8_error": "ModuleNotFoundError: No module named 'onnx'",
+    "ort_fp32_batch1_max_abs_diff_vs_torch": 4.731118679046631e-07,
+    "ort_fp32_batch4_max_abs_diff_vs_torch": 1.5050172805786133e-06,
+    "ort_fp32_output_shapes": [
+      [
+        1,
+        960
+      ],
+      [
+        4,
+        960
+      ]
+    ]
+  },
+  "quality": {
+    "torch_fp32 (reference)": {
+      "mrr": 0.2824992214703646,
+      "recall@1": 0.14447884416924664,
+      "recall@5": 0.434468524251806,
+      "cos_mean": 1.0,
+      "cos_min": 0.9999998807907104,
+      "top10_identical_frac": 1.0,
+      "top10_same_set_frac": 1.0,
+      "top1_identical_frac": 1.0
+    },
+    "torch_fp32 features-only": {
+      "mrr": 0.2824992214703646,
+      "recall@1": 0.14447884416924664,
+      "recall@5": 0.434468524251806,
+      "cos_mean": 1.0,
+      "cos_min": 0.9999998807907104,
+      "top10_identical_frac": 1.0,
+      "top10_same_set_frac": 1.0,
+      "top1_identical_frac": 1.0
+    },
+    "torch_int8_dynamic_linear": {
+      "mrr": 0.2824976760067226,
+      "recall@1": 0.14447884416924664,
+      "recall@5": 0.434468524251806,
+      "cos_mean": 0.9997408390045166,
+      "cos_min": 0.9991012811660767,
+      "top10_identical_frac": 0.5634674922600619,
+      "top10_same_set_frac": 0.9143446852425181,
+      "top1_identical_frac": 0.9814241486068112
+    },
+    "ort_fp32": {
+      "mrr": 0.2824992214703646,
+      "recall@1": 0.14447884416924664,
+      "recall@5": 0.434468524251806,
+      "cos_mean": 1.0,
+      "cos_min": 0.9999998807907104,
+      "top10_identical_frac": 1.0,
+      "top10_same_set_frac": 1.0,
+      "top1_identical_frac": 1.0
+    }
+  },
+  "notes": [
+    "features-only vs full tower max abs diff on one query: 0.00e+00",
+    "torch quantize_dynamic: 18 nn.Linear layers quantised: 16 in the embedding path (squeeze-excitation), 2 in the unused classifier head"
+  ],
+  "pass_disagreements": [
+    "torch_fp32 (no_grad, app path) @ 4 threads: pass p50 28.61 vs 46.94 ms",
+    "torch_fp32 (no_grad, app path) @ 8 threads: pass p50 25.35 vs 51.97 ms",
+    "torch_fp32 (no_grad, app path) @ 14 threads: pass p50 27.18 vs 75.83 ms",
+    "torch_fp32 (inference_mode) @ 4 threads: pass p50 28.55 vs 47.14 ms",
+    "torch_fp32 (inference_mode) @ 8 threads: pass p50 24.25 vs 51.15 ms",
+    "torch_fp32 (inference_mode) @ 14 threads: pass p50 27.28 vs 78.16 ms",
+    "torch_fp32 features-only (no_grad) @ 4 threads: pass p50 28.66 vs 46.46 ms",
+    "torch_fp32 features-only (no_grad) @ 8 threads: pass p50 24.32 vs 52.24 ms",
+    "torch_fp32 features-only (no_grad) @ 14 threads: pass p50 27.39 vs 76.11 ms",
+    "torch_int8_dynamic_linear (no_grad) @ 4 threads: pass p50 31.73 vs 52.30 ms",
+    "torch_int8_dynamic_linear (no_grad) @ 8 threads: pass p50 27.84 vs 56.61 ms",
+    "torch_int8_dynamic_linear (no_grad) @ 14 threads: pass p50 30.46 vs 84.29 ms",
+    "ort_fp32 @ 2 threads: pass p50 11.23 vs 15.60 ms",
+    "ort_fp32 @ 4 threads: pass p50 7.35 vs 13.23 ms",
+    "ort_fp32 @ 14 threads: pass p50 5.56 vs 17.60 ms"
+  ]
+}
