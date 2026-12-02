@@ -1,6 +1,6 @@
 # VocaLocate data pipeline
 
-Initial version of the A2 Part Three data-processing pipeline. It ingests the
+The data-processing pipeline, first built for A2 Part Three. It ingests the
 datasets from A2 Part Two and a user's own SFX folders, cleans the audio,
 computes features and train/val/test splits, and loads everything into a
 DuckDB warehouse.
@@ -26,9 +26,10 @@ and the folder layout is in [`lake.py`](vocalocate_pipeline/lake.py).
 
 ## Two flows
 
-* **Dataset flow** (`ingest-dataset`): VimSketch, the QVIM DEV set, ESC-50,
-  ESC-50-Voice, team recordings and `sfx_meta` (any SFX set with a category/tags/recording
-  metadata CSV). Run when a dataset is first downloaded, when its version
+* **Dataset flow** (`ingest-dataset`): the Vocal Imitation Set (`vis`, plus its excluded takes
+  as `vis_extras`), the Fine-grained Vocal Imitation Set (`fgvis`), VimSketch, the QVIM DEV and
+  EVAL sets, CAPTDURE, ESC-50, ESC-50-Voice, team recordings and `sfx_meta` (any SFX set with a
+  category/tags/recording metadata CSV); `SOURCES` in `ingest/__init__.py` lists them. Run when a dataset is first downloaded, when its version
   changes, or when the cleaning/feature settings change.
 * **Library flow** (`index-library`): a user's SFX folders, processed
   incrementally. Unchanged files are skipped by size and modification time,
@@ -154,8 +155,9 @@ Deployment, environments and triggers are described in
 ## Not implemented yet
 
 See the "Next steps" section of the A2 write-up. In short: speech filtering for library
-files, Freesound and freesound-laion-640k ingestion, augmentation, FAISS indexing, and
-a parity test against the torchaudio feature code.
+files, Freesound and freesound-laion-640k ingestion, augmentation as a pipeline stage
+(training-time augmentation exists, in `../demo/src/vocalocate_demo/augment.py`), FAISS
+indexing, and a parity test against the torchaudio feature code.
 
 Hard-negative mining and encoder embeddings now have tables here
 (`hard_negatives`, `embeddings`, plus `sfx_metadata` and the `sfx_meta`

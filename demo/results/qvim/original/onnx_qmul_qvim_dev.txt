@@ -1,0 +1,5 @@
+<datasets>\thatsoundslikeme-vectors\model_v1.onnx (32000 Hz) on the qvim_dev test split, 969 queries, providers ['CPUExecutionProvider']
+MRR 0.272  R@1 0.146  R@5 0.402  fine MRR 0.520  nDCG@10 0.363
+published: random ranking: 0.044
+published: QVIM challenge MobileNetV3 baseline (trained on VimSketch): 0.273
+published: challenge winner: 0.293

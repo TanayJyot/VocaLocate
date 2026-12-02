@@ -128,8 +128,9 @@ def load_dataset(cfg: PipelineConfig, sources: list[str]) -> Dataset:
             unpaired = pd.DataFrame()
     finally:
         con.close()
-    for df, cols in ((pairs, ("imitation_feature_path", "reference_feature_path")), (candidates, ("feature_path",)),
-                     (unpaired, ("feature_path",))):
+    # Audio paths too: the ONNX and text benchmarks read the clean WAVs, not the features.
+    for df, cols in ((pairs, ("imitation_feature_path", "reference_feature_path", "imitation_path", "reference_path")),
+                     (candidates, ("feature_path", "clean_path")), (unpaired, ("feature_path", "clean_path"))):
         for c in cols:
             if c in df:
                 df[c] = [rebase_lake_path(v, cfg.lake_root) for v in df[c]]

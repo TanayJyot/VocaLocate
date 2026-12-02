@@ -115,6 +115,7 @@ IDs) lives in `IngestBuilder` in [`ingest/__init__.py`](pipeline/vocalocate_pipe
 | `vocal_imitation_set.py` (`vis`) | Vocal Imitation Set v1.1 | Main training set: imitation and reference pairs, distractors, text hints |
 | `esc50_voice.py` | ESC-50-Voice (+ the ESC-50 clips it imitates) | Imitation pairs from 8 imitators for 1,240 ESC-50 clips; splits shared with VIS for the same Freesound upload |
 | `vimsketch.py` | VimSketch (+ VocalSketch excluded takes) | Broader training set; what the QVIM baseline trained on |
+| `fine_grained_vis.py` (`fgvis`) | Fine-grained Vocal Imitation Set v1.0 | Same-class negatives: imitations of 108 other recordings of 12 VIS classes (train only) |
 | `qvim_dev.py`, `qvim_eval.py` | QVIM challenge DEV and EVAL | Held-out benchmark (always the test split) |
 | `captdure.py` | CAPTDURE | Captions to test the CLAP text branch (always the test split) |
 | `esc50.py` | ESC-50 | Fast smoke test of the whole pipeline |
@@ -138,7 +139,7 @@ One line per file. Paths are relative to the folder in each heading.
 | `flow_functions/pairs.py` | Links each clean imitation to the clean reference sound it imitates (the `pairs` table) |
 | `ingest/__init__.py` | Shared ingest code (`RawFile`, `IngestBuilder`, `read_table`) and the source registry |
 | `ingest/<dataset>.py` | One reader per dataset (see the table above) |
-| `schemas.py` | Columns, types and allowed values of all 17 lake tables; every write is checked against them |
+| `schemas.py` | Columns, types and allowed values of all 14 lake tables (`TABLES`); every write is checked against them |
 | `lake.py` | Where each table and file goes in bronze/silver/gold, and crash-safe Parquet writes |
 | `warehouse.py` | Rebuilds the DuckDB warehouse from the lake and defines its 16 SQL views |
 | `sync.py` | Copies lake files between a local folder and S3, never overwriting a newer file |
@@ -203,6 +204,8 @@ One line per file. Paths are relative to the folder in each heading.
 | `src/vocalocate_demo/synth.py` | A synthetic sound set with imitations, so the demo runs offline |
 | `src/vocalocate_demo/search.py`, `app.py`, `ui/` | Indexes your folders and serves the local search app; `desktop.py` is the `vocalocate` launcher (data dir, single instance, autostart) |
 | `src/vocalocate_demo/report.py`, `summarize.py` | Write results as markdown and average them over seeds |
+| `src/vocalocate_demo/stats.py` | Error bars: paired bootstrap confidence intervals over per-query ranks (`compare`, `significance-report`) |
+| `results/qvim/` | Committed QVIM DEV/EVAL result tables, per-query ranks and the commands that regenerate them |
 | `modal/recipe_app.py` | Runs every training in its own Modal GPU container, reading from and writing to S3 |
 | `configs/demo.toml`, `configs/vimsketch.toml` | Settings for the synthetic demo and the VimSketch replication |
 | `tests/` | Mining, fusion, metrics, the recipe, the app and the full demo end to end |

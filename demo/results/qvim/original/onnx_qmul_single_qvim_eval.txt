@@ -1,0 +1,1 @@
+qvim_eval one clip per call [1, samples]: 1039 queries, MRR 0.338 R@1 0.183

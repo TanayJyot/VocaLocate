@@ -332,7 +332,8 @@ as above.
 
 **Training data.**
 - [VimSketch](https://doi.org/10.5281/zenodo.2596911), the data the challenge baseline and the
-  winners trained on. It holds 542 sounds and 12,453 imitations, 13–37 per sound.
+  winners trained on. It holds 542 sounds and 12,453 imitations, 13–37 per sound (counted in the
+  release's `references/` and `vocal_imitations/` folders; the A1 and A2 write-ups quote 12,543).
 - [VocalSketch 1.1.2](https://doi.org/10.5281/zenodo.1251982)'s 9,553 excluded takes, as
   `unpaired_imitation` clips. Each one is linked to the sound it imitates.
 - One reference was rejected as too short (a clock tick), so its 17 imitations have no pair.
@@ -355,7 +356,7 @@ as above.
   (`v_cross_source_duplicates`). The one cross-set duplicate is `Whip06.wav`, a reference that
   appears in both DEV and EVAL.
 
-**Runs.** The seven runs above, plus two more:
+**Runs.** Six of the seven runs above (all but `excluded_noaug`), plus two more, so 8 runs:
 - `excluded_same`, the paper's exact rule for C ("same-class negatives when available, random
   otherwise"). It uses the anchor sound's own rejected takes, or random ones for the sounds that
   have none.
@@ -407,6 +408,13 @@ Mean ± std over 3 seeds; Δ is versus `shared`, with the number of seeds on whi
 The challenge was ranked by the listening test, not by MRR. The winners chose their checkpoint on
 DEV.
 
+**Two sets of DEV reference numbers appear in this README.** Rounds 2 and 3 (and the `benchmark`
+command's printout, `QVIM_DEV_PUBLISHED` in `experiment.py`) compare to the development-set scores
+quoted in A2: random 0.044, MobileNetV3 baseline 0.273, winner 0.293. Round 4 and the model choice
+compare to the official results table above: baseline 0.282 / 0.326, winners 0.299 / 0.348
+(DEV / EVAL). Neither pair was scored on our cleaned 969-query DEV, so both are approximate
+reference points; compare a run only to one pair at a time.
+
 **What the replication shows.**
 - **It reproduces both reference points on EVAL.**
   - Our `greif` run scores 0.327 on EVAL under the winners' DEV protocol; the official baseline,
@@ -424,11 +432,18 @@ DEV.
   - On EVAL every mining run is within ±0.006 of `shared`, which is about one to two seed standard
     deviations. B's 0.349 is the best mean, but it beats `shared` on only 2 of 3 seeds and drops
     to 0.341 under DEV selection.
-  - The random control does as well as A, B and C. On DEV no mining run beats `shared` on more
-    than 1 of 3 seeds.
+  - The random control does as well as A, B and C. On DEV no mining run (A, B, C) beats `shared`
+    on more than 1 of 3 seeds; the random control does on 2 of 3, by −0.000 on average.
+  - Paired bootstrap intervals over queries confirm this: no mining run differs from `shared` on
+    EVAL MRR by more than the interval allows. See [`results/qvim/`](results/qvim/README.md).
   - This repeats the Vocal Imitation Set result, now on the winners' own data.
 - **Augmentation still matters more than any negative source.** Removing it from C costs 0.010 on
-  DEV and 0.007 on EVAL.
+  DEV and 0.007 on EVAL. With paired query-level intervals this is marginally significant on DEV
+  MRR (+0.011 [+0.001, +0.021]) and significant on R@5 (val-selected), but not on EVAL MRR
+  (+0.008 [−0.002, +0.018]); resampling whole target sounds, none of it is.
+- **Shared vs two towers is the only gain significant under the query-level bootstrap:** +0.022
+  EVAL MRR [+0.009, +0.035], +0.022 DEV [+0.008, +0.036]. Resampling whole target sounds instead
+  (about 10 imitations per sound) widens both to just include 0.
 - **Choosing the epoch on DEV mostly inflates DEV only.** It raises DEV by 0.002–0.007 in every
   run, but leaves EVAL the same or lower in every run except `greif` (+0.006). So DEV numbers
   chosen this way, including the challenge's, overstate performance on unseen data.
@@ -469,7 +484,9 @@ All on the same pipeline, the same cleaned queries and the same test sets:
 | the winners' released model, `model_v1.onnx`, one clip per call | 0.284 | 0.338 |
 
 - **Accuracy is a tie.** `shared` is ahead by 0.005 on both sets, under the 0.01 threshold. Two
-  of our three seeds beat the released model on EVAL; one (0.340) is level with it.
+  of our three seeds beat the released model on EVAL; one (0.340) is level with it. Paired
+  bootstrap intervals agree: `shared` − released on EVAL MRR +0.006 [−0.009, +0.021], and the app's
+  seed-492 checkpoint +0.013 [−0.003, +0.029] ([`results/qvim/`](results/qvim/results.md)).
 - **The tie-break picks `shared`.** It runs natively in the app's PyTorch pipeline and text-hint
   fusion, we can retrain it on new data (FSD50K, our own recordings) with `vocalocate-demo recipe`,
   and its training is fully known. The released model is a fixed ONNX file we can only run.
@@ -484,7 +501,9 @@ All on the same pipeline, the same cleaned queries and the same test sets:
   (`[1, samples]`), as its app does (`web/src/lib/model/embedding.ts`). In batches of 16 it scores
   lower (DEV 0.272, EVAL 0.329), so `benchmark-onnx` now embeds one clip per call. It received the
   pipeline's cleaned audio (trimmed, loudness-normalised), as our models do; its app feeds raw
-  audio. Outputs: `runs_vim/onnx_qmul_single_qvim_{dev,eval}.txt`.
+  audio. Outputs: `runs_vim/onnx_qmul_single_qvim_{dev,eval}.txt` (copied to
+  [`results/qvim/original/`](results/qvim/original/)); re-scored with per-query ranks and
+  paired confidence intervals in [`results/qvim/`](results/qvim/README.md).
 - **Not tested:** the winners' frozen-CED entry (0.288 DEV, published) and Chung's model (0.359
   EVAL, published, not released).
 - **Text hints:** the fusion weight α was tuned only for the round 2 (Vocal Imitation Set) models.
@@ -649,7 +668,9 @@ Text branch (frozen `laion/clap-htsat-unfused`, 145 test imitations with a hint 
 * Training data so far is the Vocal Imitation Set and VimSketch (with VocalSketch's excluded takes as
   negatives). FSD50K as a larger candidate pool, and a test set of team imitations of real-library
   sounds, are the next data steps.
-* Negatives are mined once from the baseline. Re-mining during fine-tuning
-  and tuning `band` / `top_k` on validation are the obvious next experiments.
+* In rounds 1 and 2 (`train`), negatives are mined once from the baseline (`--sweep` tunes `band` and
+  the near-duplicate cutoff on validation). The recipe's `retrieval` run (rounds 3 and 4) re-mines
+  every 5 epochs with the current model (`remine_every` in `recipe.py`) and does no better than
+  `shared`. Tuning `top_k` and the re-mining interval are untried.
 * Search is a brute-force cosine over cached embeddings. FAISS slots in where
   `search.search` ranks the vectors.

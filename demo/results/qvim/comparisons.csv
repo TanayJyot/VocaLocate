@@ -1,0 +1,161 @@
+benchmark,selection,comparison,metric,a,b,n_queries,a_seeds,b_seeds,a_mean,b_mean,delta,ci_lo,ci_hi,p,significant,target_ci_lo,target_ci_hi,target_p,target_significant
+qvim_dev,bench,shared encoder vs two towers (Greif et al.),mrr,shared,greif,969,3,3,0.293374,0.274946,0.018428,0.005236,0.032070,0.008999,True,-0.005778,0.043158,0.143986,False
+qvim_dev,bench,shared encoder vs two towers (Greif et al.),recall@1,shared,greif,969,3,3,0.160991,0.144135,0.016856,0.000000,0.034400,0.056394,True,-0.009912,0.044732,0.222178,False
+qvim_dev,bench,shared encoder vs two towers (Greif et al.),recall@5,shared,greif,969,3,3,0.445132,0.419677,0.025456,0.003096,0.047472,0.023298,True,-0.012201,0.064551,0.192381,False
+qvim_dev,bench,shared encoder vs two towers (Greif et al.),recall@10,shared,greif,969,3,3,0.607843,0.586171,0.021672,0.001720,0.041624,0.034097,True,-0.009784,0.054129,0.182082,False
+qvim_dev,bench,shared vs the winners' released model (ONNX),mrr,shared,winners_onnx,969,3,1,0.293374,0.284467,0.008907,-0.005605,0.023197,0.222578,False,-0.014069,0.032817,0.459554,False
+qvim_dev,bench,shared vs the winners' released model (ONNX),recall@1,shared,winners_onnx,969,3,1,0.160991,0.151703,0.009288,-0.008609,0.026832,0.322268,False,-0.014315,0.034471,0.459054,False
+qvim_dev,bench,shared vs the winners' released model (ONNX),recall@5,shared,winners_onnx,969,3,1,0.445132,0.429309,0.015824,-0.010320,0.042312,0.242776,False,-0.024400,0.054898,0.431857,False
+qvim_dev,bench,shared vs the winners' released model (ONNX),recall@10,shared,winners_onnx,969,3,1,0.607843,0.600619,0.007224,-0.015136,0.029936,0.534447,False,-0.024965,0.038735,0.659934,False
+qvim_dev,bench,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",mrr,shared@492,winners_onnx,969,1,1,0.287083,0.284467,0.002616,-0.012941,0.018065,0.745025,False,-0.021589,0.027237,0.834317,False
+qvim_dev,bench,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",recall@1,shared@492,winners_onnx,969,1,1,0.154799,0.151703,0.003096,-0.016512,0.022704,0.805819,False,-0.022013,0.029744,0.821018,False
+qvim_dev,bench,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",recall@5,shared@492,winners_onnx,969,1,1,0.437564,0.429309,0.008256,-0.019608,0.037152,0.599940,False,-0.035599,0.051853,0.723228,False
+qvim_dev,bench,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",recall@10,shared@492,winners_onnx,969,1,1,0.600619,0.600619,0.000000,-0.023736,0.023736,1.000000,False,-0.033863,0.033335,1.000000,False
+qvim_dev,bench,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",mrr,excluded_same,winners_onnx,969,3,1,0.286063,0.284467,0.001595,-0.012936,0.015633,0.830017,False,-0.019236,0.022538,0.878512,False
+qvim_dev,bench,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",recall@1,excluded_same,winners_onnx,969,3,1,0.149983,0.151703,-0.001720,-0.019952,0.015824,0.836216,False,-0.023705,0.020854,0.871313,False
+qvim_dev,bench,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",recall@5,excluded_same,winners_onnx,969,3,1,0.437564,0.429309,0.008256,-0.017544,0.034400,0.544646,False,-0.030562,0.045966,0.676432,False
+qvim_dev,bench,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",recall@10,excluded_same,winners_onnx,969,3,1,0.605779,0.600619,0.005160,-0.017544,0.027864,0.670033,False,-0.028391,0.037597,0.758624,False
+qvim_dev,bench,"C, paper-exact (excluded_same) vs shared",mrr,excluded_same,shared,969,3,3,0.286063,0.293374,-0.007311,-0.014722,0.000072,0.052895,False,-0.019114,0.004212,0.212579,False
+qvim_dev,bench,"C, paper-exact (excluded_same) vs shared",recall@1,excluded_same,shared,969,3,3,0.149983,0.160991,-0.011008,-0.021328,-0.001032,0.036496,True,-0.024280,0.001986,0.094991,False
+qvim_dev,bench,"C, paper-exact (excluded_same) vs shared",recall@5,excluded_same,shared,969,3,3,0.437564,0.445132,-0.007568,-0.021328,0.005848,0.272673,False,-0.025774,0.011134,0.419258,False
+qvim_dev,bench,"C, paper-exact (excluded_same) vs shared",recall@10,excluded_same,shared,969,3,3,0.605779,0.607843,-0.002064,-0.013760,0.009632,0.736626,False,-0.015889,0.012121,0.768423,False
+qvim_dev,bench,"C, related-sound variant (excluded) vs shared",mrr,excluded,shared,969,3,3,0.290222,0.293374,-0.003152,-0.009110,0.003045,0.309169,False,-0.011848,0.005514,0.473153,False
+qvim_dev,bench,"C, related-sound variant (excluded) vs shared",recall@1,excluded,shared,969,3,3,0.156863,0.160991,-0.004128,-0.012728,0.004816,0.356664,False,-0.014822,0.006036,0.427457,False
+qvim_dev,bench,"C, related-sound variant (excluded) vs shared",recall@5,excluded,shared,969,3,3,0.439972,0.445132,-0.005160,-0.015832,0.005504,0.349565,False,-0.018880,0.008163,0.456354,False
+qvim_dev,bench,"C, related-sound variant (excluded) vs shared",recall@10,excluded,shared,969,3,3,0.608531,0.607843,0.000688,-0.009976,0.011352,0.885511,False,-0.012179,0.014009,0.910409,False
+qvim_dev,bench,"A, retrieval-driven (re-mined) vs shared",mrr,retrieval,shared,969,3,3,0.291654,0.293374,-0.001720,-0.008222,0.004917,0.600240,False,-0.010946,0.007710,0.717728,False
+qvim_dev,bench,"A, retrieval-driven (re-mined) vs shared",recall@1,retrieval,shared,969,3,3,0.158239,0.160991,-0.002752,-0.012384,0.007224,0.572443,False,-0.015278,0.009000,0.651735,False
+qvim_dev,bench,"A, retrieval-driven (re-mined) vs shared",recall@5,retrieval,shared,969,3,3,0.438252,0.445132,-0.006880,-0.018576,0.004816,0.241876,False,-0.019319,0.006516,0.288671,False
+qvim_dev,bench,"A, retrieval-driven (re-mined) vs shared",recall@10,retrieval,shared,969,3,3,0.605779,0.607843,-0.002064,-0.012384,0.007912,0.695830,False,-0.013947,0.009794,0.733427,False
+qvim_dev,bench,"B, metadata-guided vs shared",mrr,metadata,shared,969,3,3,0.289795,0.293374,-0.003579,-0.010679,0.003314,0.312569,False,-0.013593,0.006611,0.486251,False
+qvim_dev,bench,"B, metadata-guided vs shared",recall@1,metadata,shared,969,3,3,0.159959,0.160991,-0.001032,-0.010664,0.008600,0.815118,False,-0.012996,0.010863,0.861914,False
+qvim_dev,bench,"B, metadata-guided vs shared",recall@5,metadata,shared,969,3,3,0.436189,0.445132,-0.008944,-0.022016,0.004128,0.172183,False,-0.024110,0.006930,0.260974,False
+qvim_dev,bench,"B, metadata-guided vs shared",recall@10,metadata,shared,969,3,3,0.594771,0.607843,-0.013072,-0.024424,-0.002064,0.023498,True,-0.024903,-0.001671,0.029297,True
+qvim_dev,bench,random-negative control vs shared,mrr,random,shared,969,3,3,0.291183,0.293374,-0.002191,-0.009855,0.005256,0.565443,False,-0.013364,0.008498,0.691831,False
+qvim_dev,bench,random-negative control vs shared,recall@1,random,shared,969,3,3,0.157207,0.160991,-0.003784,-0.014448,0.006536,0.490751,False,-0.017966,0.009716,0.586541,False
+qvim_dev,bench,random-negative control vs shared,recall@5,random,shared,969,3,3,0.434813,0.445132,-0.010320,-0.022704,0.001720,0.100990,False,-0.024992,0.004902,0.172983,False
+qvim_dev,bench,random-negative control vs shared,recall@10,random,shared,969,3,3,0.608875,0.607843,0.001032,-0.009632,0.011696,0.834217,False,-0.011135,0.012886,0.865513,False
+qvim_dev,bench,augmentation: C vs C without augmentation,mrr,excluded_same,excluded_same_noaug,969,3,3,0.286063,0.275123,0.010940,0.000154,0.022095,0.050195,True,-0.006647,0.028050,0.215478,False
+qvim_dev,bench,augmentation: C vs C without augmentation,recall@1,excluded_same,excluded_same_noaug,969,3,3,0.149983,0.145855,0.004128,-0.010664,0.018920,0.588141,False,-0.018284,0.025669,0.717528,False
+qvim_dev,bench,augmentation: C vs C without augmentation,recall@5,excluded_same,excluded_same_noaug,969,3,3,0.437564,0.407293,0.030272,0.011696,0.048504,0.001200,True,0.003872,0.057568,0.027197,True
+qvim_dev,bench,augmentation: C vs C without augmentation,recall@10,excluded_same,excluded_same_noaug,969,3,3,0.605779,0.580323,0.025456,0.008944,0.042312,0.003100,True,0.001043,0.049694,0.043196,True
+qvim_dev,val,shared encoder vs two towers (Greif et al.),mrr,shared,greif,969,3,3,0.289262,0.267513,0.021750,0.008159,0.035598,0.002000,True,-0.002363,0.045908,0.078992,False
+qvim_dev,val,shared encoder vs two towers (Greif et al.),recall@1,shared,greif,969,3,3,0.155143,0.133471,0.021672,0.004128,0.039560,0.018598,True,-0.005662,0.049800,0.129987,False
+qvim_dev,val,shared encoder vs two towers (Greif et al.),recall@5,shared,greif,969,3,3,0.441004,0.415893,0.025112,0.001720,0.048160,0.031597,True,-0.014568,0.066117,0.216678,False
+qvim_dev,val,shared encoder vs two towers (Greif et al.),recall@10,shared,greif,969,3,3,0.602339,0.578947,0.023392,0.002064,0.045064,0.032997,True,-0.011726,0.061231,0.213279,False
+qvim_dev,val,shared vs the winners' released model (ONNX),mrr,shared,winners_onnx,969,3,1,0.289262,0.284467,0.004795,-0.009694,0.018861,0.508649,False,-0.017920,0.029346,0.694031,False
+qvim_dev,val,shared vs the winners' released model (ONNX),recall@1,shared,winners_onnx,969,3,1,0.155143,0.151703,0.003440,-0.014792,0.021328,0.729627,False,-0.020640,0.029967,0.798520,False
+qvim_dev,val,shared vs the winners' released model (ONNX),recall@5,shared,winners_onnx,969,3,1,0.441004,0.429309,0.011696,-0.014448,0.037840,0.389061,False,-0.028220,0.050969,0.565543,False
+qvim_dev,val,shared vs the winners' released model (ONNX),recall@10,shared,winners_onnx,969,3,1,0.602339,0.600619,0.001720,-0.021672,0.025456,0.897910,False,-0.033158,0.035562,0.923308,False
+qvim_dev,val,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",mrr,shared@492,winners_onnx,969,1,1,0.282333,0.284467,-0.002134,-0.017550,0.012775,0.781822,False,-0.024952,0.021508,0.859114,False
+qvim_dev,val,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",recall@1,shared@492,winners_onnx,969,1,1,0.143447,0.151703,-0.008256,-0.028896,0.011352,0.447755,False,-0.032521,0.017192,0.525547,False
+qvim_dev,val,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",recall@5,shared@492,winners_onnx,969,1,1,0.435501,0.429309,0.006192,-0.022704,0.034056,0.694931,False,-0.036287,0.048136,0.786521,False
+qvim_dev,val,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",recall@10,shared@492,winners_onnx,969,1,1,0.605779,0.600619,0.005160,-0.020640,0.030960,0.724728,False,-0.032687,0.041625,0.792121,False
+qvim_dev,val,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",mrr,excluded_same,winners_onnx,969,3,1,0.283853,0.284467,-0.000614,-0.014279,0.012507,0.925107,False,-0.021219,0.020782,0.954505,False
+qvim_dev,val,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",recall@1,excluded_same,winners_onnx,969,3,1,0.148263,0.151703,-0.003440,-0.020984,0.013760,0.690531,False,-0.024991,0.019923,0.757324,False
+qvim_dev,val,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",recall@5,excluded_same,winners_onnx,969,3,1,0.438252,0.429309,0.008944,-0.015824,0.033712,0.498350,False,-0.030027,0.046767,0.655834,False
+qvim_dev,val,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",recall@10,excluded_same,winners_onnx,969,3,1,0.605779,0.600619,0.005160,-0.016856,0.027176,0.661834,False,-0.027413,0.037345,0.758124,False
+qvim_dev,val,"C, paper-exact (excluded_same) vs shared",mrr,excluded_same,shared,969,3,3,0.283853,0.289262,-0.005409,-0.011264,0.000334,0.067193,False,-0.013112,0.002388,0.171283,False
+qvim_dev,val,"C, paper-exact (excluded_same) vs shared",recall@1,excluded_same,shared,969,3,3,0.148263,0.155143,-0.006880,-0.014792,0.001032,0.104290,False,-0.016735,0.002683,0.161984,False
+qvim_dev,val,"C, paper-exact (excluded_same) vs shared",recall@5,excluded_same,shared,969,3,3,0.438252,0.441004,-0.002752,-0.014104,0.008600,0.622338,False,-0.016919,0.011396,0.701430,False
+qvim_dev,val,"C, paper-exact (excluded_same) vs shared",recall@10,excluded_same,shared,969,3,3,0.605779,0.602339,0.003440,-0.006192,0.012736,0.498350,False,-0.007262,0.014905,0.553445,False
+qvim_dev,val,"C, related-sound variant (excluded) vs shared",mrr,excluded,shared,969,3,3,0.283970,0.289262,-0.005293,-0.011689,0.001085,0.097890,False,-0.015033,0.003891,0.267373,False
+qvim_dev,val,"C, related-sound variant (excluded) vs shared",recall@1,excluded,shared,969,3,3,0.146199,0.155143,-0.008944,-0.018576,0.000688,0.066993,False,-0.021654,0.003083,0.151685,False
+qvim_dev,val,"C, related-sound variant (excluded) vs shared",recall@5,excluded,shared,969,3,3,0.443756,0.441004,0.002752,-0.008256,0.013760,0.631737,False,-0.010764,0.016077,0.685031,False
+qvim_dev,val,"C, related-sound variant (excluded) vs shared",recall@10,excluded,shared,969,3,3,0.603027,0.602339,0.000688,-0.009288,0.010320,0.887311,False,-0.010604,0.012065,0.894111,False
+qvim_dev,val,"A, retrieval-driven (re-mined) vs shared",mrr,retrieval,shared,969,3,3,0.286790,0.289262,-0.002472,-0.007484,0.002530,0.340866,False,-0.008762,0.003927,0.442856,False
+qvim_dev,val,"A, retrieval-driven (re-mined) vs shared",recall@1,retrieval,shared,969,3,3,0.150671,0.155143,-0.004472,-0.012040,0.003096,0.254675,False,-0.012890,0.003906,0.304470,False
+qvim_dev,val,"A, retrieval-driven (re-mined) vs shared",recall@5,retrieval,shared,969,3,3,0.444100,0.441004,0.003096,-0.006880,0.013416,0.551045,False,-0.008826,0.015595,0.617438,False
+qvim_dev,val,"A, retrieval-driven (re-mined) vs shared",recall@10,retrieval,shared,969,3,3,0.598899,0.602339,-0.003440,-0.012728,0.006192,0.472753,False,-0.016482,0.010007,0.600440,False
+qvim_dev,val,"B, metadata-guided vs shared",mrr,metadata,shared,969,3,3,0.284842,0.289262,-0.004420,-0.010281,0.001397,0.141586,False,-0.011712,0.002981,0.235976,False
+qvim_dev,val,"B, metadata-guided vs shared",recall@1,metadata,shared,969,3,3,0.151703,0.155143,-0.003440,-0.012040,0.005160,0.453155,False,-0.013188,0.006257,0.498050,False
+qvim_dev,val,"B, metadata-guided vs shared",recall@5,metadata,shared,969,3,3,0.438596,0.441004,-0.002408,-0.013416,0.008256,0.680432,False,-0.015558,0.010796,0.731427,False
+qvim_dev,val,"B, metadata-guided vs shared",recall@10,metadata,shared,969,3,3,0.608187,0.602339,0.005848,-0.004128,0.016168,0.255174,False,-0.005971,0.018443,0.354165,False
+qvim_dev,val,random-negative control vs shared,mrr,random,shared,969,3,3,0.288918,0.289262,-0.000345,-0.006234,0.005402,0.909209,False,-0.007981,0.006935,0.929407,False
+qvim_dev,val,random-negative control vs shared,recall@1,random,shared,969,3,3,0.151703,0.155143,-0.003440,-0.012040,0.005160,0.447055,False,-0.013722,0.006454,0.510349,False
+qvim_dev,val,random-negative control vs shared,recall@5,random,shared,969,3,3,0.450636,0.441004,0.009632,-0.001376,0.020640,0.089591,False,-0.003843,0.023272,0.169883,False
+qvim_dev,val,random-negative control vs shared,recall@10,random,shared,969,3,3,0.605435,0.602339,0.003096,-0.006880,0.013072,0.533147,False,-0.008547,0.015013,0.610139,False
+qvim_dev,val,augmentation: C vs C without augmentation,mrr,excluded_same,excluded_same_noaug,969,3,3,0.283853,0.272882,0.010971,0.001083,0.021102,0.031597,True,-0.005872,0.027548,0.199480,False
+qvim_dev,val,augmentation: C vs C without augmentation,recall@1,excluded_same,excluded_same_noaug,969,3,3,0.148263,0.144479,0.003784,-0.009976,0.017888,0.610139,False,-0.017936,0.025344,0.730127,False
+qvim_dev,val,augmentation: C vs C without augmentation,recall@5,excluded_same,excluded_same_noaug,969,3,3,0.438252,0.403165,0.035088,0.018232,0.051600,0.000100,True,0.011656,0.058787,0.003600,True
+qvim_dev,val,augmentation: C vs C without augmentation,recall@10,excluded_same,excluded_same_noaug,969,3,3,0.605779,0.575163,0.030616,0.015136,0.046096,0.000200,True,0.009394,0.052792,0.006499,True
+qvim_eval,bench,shared encoder vs two towers (Greif et al.),mrr,shared,greif,1039,3,3,0.340479,0.327060,0.013419,0.000612,0.026655,0.044196,True,-0.009455,0.036549,0.259174,False
+qvim_eval,bench,shared encoder vs two towers (Greif et al.),recall@1,shared,greif,1039,3,3,0.196022,0.181585,0.014437,-0.002246,0.032082,0.106389,False,-0.010406,0.039690,0.258974,False
+qvim_eval,bench,shared encoder vs two towers (Greif et al.),recall@5,shared,greif,1039,3,3,0.514597,0.503048,0.011550,-0.007700,0.030478,0.229677,False,-0.027545,0.047933,0.547045,False
+qvim_eval,bench,shared encoder vs two towers (Greif et al.),recall@10,shared,greif,1039,3,3,0.649342,0.652551,-0.003208,-0.020212,0.012833,0.726727,False,-0.036319,0.030571,0.851415,False
+qvim_eval,bench,shared vs the winners' released model (ONNX),mrr,shared,winners_onnx,1039,3,1,0.340479,0.337553,0.002926,-0.011686,0.017813,0.697830,False,-0.021975,0.028227,0.821018,False
+qvim_eval,bench,shared vs the winners' released model (ONNX),recall@1,shared,winners_onnx,1039,3,1,0.196022,0.182868,0.013154,-0.007700,0.034007,0.225877,False,-0.017356,0.043260,0.406259,False
+qvim_eval,bench,shared vs the winners' released model (ONNX),recall@5,shared,winners_onnx,1039,3,1,0.514597,0.518768,-0.004171,-0.025987,0.017324,0.693731,False,-0.038012,0.029529,0.806619,False
+qvim_eval,bench,shared vs the winners' released model (ONNX),recall@10,shared,winners_onnx,1039,3,1,0.649342,0.647738,0.001604,-0.017974,0.021495,0.891011,False,-0.031365,0.034896,0.929207,False
+qvim_eval,bench,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",mrr,shared@492,winners_onnx,1039,1,1,0.342308,0.337553,0.004755,-0.011202,0.020677,0.555544,False,-0.021493,0.030816,0.720828,False
+qvim_eval,bench,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",recall@1,shared@492,winners_onnx,1039,1,1,0.197305,0.182868,0.014437,-0.008662,0.037536,0.239876,False,-0.017770,0.045143,0.376762,False
+qvim_eval,bench,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",recall@5,shared@492,winners_onnx,1039,1,1,0.519731,0.518768,0.000962,-0.023099,0.025024,0.967803,False,-0.036497,0.036858,0.971303,False
+qvim_eval,bench,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",recall@10,shared@492,winners_onnx,1039,1,1,0.657363,0.647738,0.009625,-0.012512,0.031761,0.417758,False,-0.026628,0.046422,0.614039,False
+qvim_eval,bench,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",mrr,excluded_same,winners_onnx,1039,3,1,0.340941,0.337553,0.003389,-0.011964,0.018921,0.663934,False,-0.022507,0.028953,0.798020,False
+qvim_eval,bench,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",recall@1,excluded_same,winners_onnx,1039,3,1,0.196663,0.182868,0.013795,-0.008021,0.035932,0.223778,False,-0.020046,0.046029,0.422658,False
+qvim_eval,bench,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",recall@5,excluded_same,winners_onnx,1039,3,1,0.510748,0.518768,-0.008021,-0.029516,0.013474,0.452455,False,-0.040869,0.024565,0.630137,False
+qvim_eval,bench,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",recall@10,excluded_same,winners_onnx,1039,3,1,0.643568,0.647738,-0.004171,-0.024382,0.015720,0.677032,False,-0.035887,0.027362,0.794521,False
+qvim_eval,bench,"C, paper-exact (excluded_same) vs shared",mrr,excluded_same,shared,1039,3,3,0.340941,0.340479,0.000462,-0.005792,0.007027,0.886811,False,-0.008724,0.009523,0.921208,False
+qvim_eval,bench,"C, paper-exact (excluded_same) vs shared",recall@1,excluded_same,shared,1039,3,3,0.196663,0.196022,0.000642,-0.008983,0.010908,0.895610,False,-0.011474,0.012166,0.922508,False
+qvim_eval,bench,"C, paper-exact (excluded_same) vs shared",recall@5,excluded_same,shared,1039,3,3,0.510748,0.514597,-0.003850,-0.015079,0.008021,0.506049,False,-0.019751,0.012795,0.643436,False
+qvim_eval,bench,"C, paper-exact (excluded_same) vs shared",recall@10,excluded_same,shared,1039,3,3,0.643568,0.649342,-0.005775,-0.015720,0.004171,0.264974,False,-0.018238,0.006907,0.371463,False
+qvim_eval,bench,"C, related-sound variant (excluded) vs shared",mrr,excluded,shared,1039,3,3,0.346707,0.340479,0.006228,-0.000211,0.012639,0.057494,False,-0.002984,0.015480,0.182882,False
+qvim_eval,bench,"C, related-sound variant (excluded) vs shared",recall@1,excluded,shared,1039,3,3,0.203401,0.196022,0.007379,-0.002246,0.017324,0.150585,False,-0.004403,0.019011,0.214479,False
+qvim_eval,bench,"C, related-sound variant (excluded) vs shared",recall@5,excluded,shared,1039,3,3,0.519410,0.514597,0.004812,-0.005775,0.015399,0.375662,False,-0.011953,0.022095,0.581742,False
+qvim_eval,bench,"C, related-sound variant (excluded) vs shared",recall@10,excluded,shared,1039,3,3,0.657363,0.649342,0.008021,-0.000962,0.017324,0.090691,False,-0.002004,0.018061,0.124988,False
+qvim_eval,bench,"A, retrieval-driven (re-mined) vs shared",mrr,retrieval,shared,1039,3,3,0.342359,0.340479,0.001880,-0.003837,0.007682,0.533547,False,-0.006376,0.010203,0.654935,False
+qvim_eval,bench,"A, retrieval-driven (re-mined) vs shared",recall@1,retrieval,shared,1039,3,3,0.199551,0.196022,0.003529,-0.005133,0.012191,0.440056,False,-0.006870,0.013695,0.520748,False
+qvim_eval,bench,"A, retrieval-driven (re-mined) vs shared",recall@5,retrieval,shared,1039,3,3,0.509785,0.514597,-0.004812,-0.016041,0.006416,0.390261,False,-0.020244,0.010181,0.527247,False
+qvim_eval,bench,"A, retrieval-driven (re-mined) vs shared",recall@10,retrieval,shared,1039,3,3,0.649342,0.649342,-0.000000,-0.009625,0.009312,0.975802,False,-0.014042,0.013166,0.981802,False
+qvim_eval,bench,"B, metadata-guided vs shared",mrr,metadata,shared,1039,3,3,0.341257,0.340479,0.000778,-0.005934,0.007757,0.829317,False,-0.009562,0.010654,0.879112,False
+qvim_eval,bench,"B, metadata-guided vs shared",recall@1,metadata,shared,1039,3,3,0.199230,0.196022,0.003208,-0.007379,0.014437,0.573643,False,-0.011259,0.017247,0.666233,False
+qvim_eval,bench,"B, metadata-guided vs shared",recall@5,metadata,shared,1039,3,3,0.510427,0.514597,-0.004171,-0.015399,0.007379,0.474853,False,-0.018965,0.010307,0.589941,False
+qvim_eval,bench,"B, metadata-guided vs shared",recall@10,metadata,shared,1039,3,3,0.644851,0.649342,-0.004491,-0.014766,0.006096,0.405659,False,-0.018352,0.009322,0.516248,False
+qvim_eval,bench,random-negative control vs shared,mrr,random,shared,1039,3,3,0.345427,0.340479,0.004948,-0.001643,0.011650,0.148685,False,-0.004258,0.014245,0.293271,False
+qvim_eval,bench,random-negative control vs shared,recall@1,random,shared,1039,3,3,0.201155,0.196022,0.005133,-0.005133,0.015720,0.345765,False,-0.007253,0.017922,0.434157,False
+qvim_eval,bench,random-negative control vs shared,recall@5,random,shared,1039,3,3,0.521014,0.514597,0.006416,-0.006096,0.018608,0.311269,False,-0.010948,0.024225,0.468753,False
+qvim_eval,bench,random-negative control vs shared,recall@10,random,shared,1039,3,3,0.651909,0.649342,0.002567,-0.008021,0.012833,0.647735,False,-0.012524,0.017432,0.743726,False
+qvim_eval,bench,augmentation: C vs C without augmentation,mrr,excluded_same,excluded_same_noaug,1039,3,3,0.340941,0.334298,0.006643,-0.004479,0.018109,0.252575,False,-0.012476,0.024832,0.479852,False
+qvim_eval,bench,augmentation: C vs C without augmentation,recall@1,excluded_same,excluded_same_noaug,1039,3,3,0.196663,0.191209,0.005454,-0.010587,0.022137,0.531247,False,-0.017928,0.027828,0.646735,False
+qvim_eval,bench,augmentation: C vs C without augmentation,recall@5,excluded_same,excluded_same_noaug,1039,3,3,0.510748,0.502406,0.008341,-0.006416,0.023420,0.288071,False,-0.013514,0.029395,0.446355,False
+qvim_eval,bench,augmentation: C vs C without augmentation,recall@10,excluded_same,excluded_same_noaug,1039,3,3,0.643568,0.618223,0.025345,0.009945,0.040744,0.001700,True,0.003542,0.046597,0.020898,True
+qvim_eval,val,shared encoder vs two towers (Greif et al.),mrr,shared,greif,1039,3,3,0.343544,0.321602,0.021941,0.008648,0.035484,0.001400,True,-0.002046,0.046475,0.078492,False
+qvim_eval,val,shared encoder vs two towers (Greif et al.),recall@1,shared,greif,1039,3,3,0.200513,0.179339,0.021174,0.003208,0.039461,0.023098,True,-0.004484,0.048268,0.119088,False
+qvim_eval,val,shared encoder vs two towers (Greif et al.),recall@5,shared,greif,1039,3,3,0.514277,0.491177,0.023099,0.003850,0.042348,0.020398,True,-0.015137,0.060020,0.226377,False
+qvim_eval,val,shared encoder vs two towers (Greif et al.),recall@10,shared,greif,1039,3,3,0.650626,0.649663,0.000962,-0.017645,0.019891,0.912409,False,-0.033089,0.035728,0.952405,False
+qvim_eval,val,shared vs the winners' released model (ONNX),mrr,shared,winners_onnx,1039,3,1,0.343544,0.337553,0.005991,-0.008504,0.020963,0.424358,False,-0.018501,0.030648,0.634437,False
+qvim_eval,val,shared vs the winners' released model (ONNX),recall@1,shared,winners_onnx,1039,3,1,0.200513,0.182868,0.017645,-0.003208,0.038819,0.102190,False,-0.012034,0.046744,0.249175,False
+qvim_eval,val,shared vs the winners' released model (ONNX),recall@5,shared,winners_onnx,1039,3,1,0.514277,0.518768,-0.004491,-0.025666,0.016362,0.657934,False,-0.037305,0.028106,0.783322,False
+qvim_eval,val,shared vs the winners' released model (ONNX),recall@10,shared,winners_onnx,1039,3,1,0.650626,0.647738,0.002887,-0.016362,0.022137,0.787921,False,-0.027984,0.034171,0.862714,False
+qvim_eval,val,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",mrr,shared@492,winners_onnx,1039,1,1,0.350514,0.337553,0.012961,-0.002696,0.029111,0.111989,False,-0.012509,0.038555,0.323568,False
+qvim_eval,val,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",recall@1,shared@492,winners_onnx,1039,1,1,0.205005,0.182868,0.022137,0.000000,0.045236,0.062794,False,-0.007953,0.051380,0.149885,False
+qvim_eval,val,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",recall@5,shared@492,winners_onnx,1039,1,1,0.533205,0.518768,0.014437,-0.009625,0.037536,0.242076,False,-0.023210,0.051177,0.458154,False
+qvim_eval,val,"the app's checkpoint (shared, seed 492) vs the winners' ONNX",recall@10,shared@492,winners_onnx,1039,1,1,0.652551,0.647738,0.004812,-0.016362,0.025987,0.691431,False,-0.029241,0.039434,0.796220,False
+qvim_eval,val,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",mrr,excluded_same,winners_onnx,1039,3,1,0.342433,0.337553,0.004880,-0.010142,0.019976,0.527447,False,-0.019791,0.029770,0.706529,False
+qvim_eval,val,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",recall@1,excluded_same,winners_onnx,1039,3,1,0.197626,0.182868,0.014758,-0.006096,0.035932,0.181882,False,-0.018204,0.045729,0.371863,False
+qvim_eval,val,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",recall@5,excluded_same,winners_onnx,1039,3,1,0.517806,0.518768,-0.000962,-0.022457,0.020533,0.917308,False,-0.033774,0.031121,0.947205,False
+qvim_eval,val,"our rebuild of the winners' method (C, paper-exact) vs their ONNX",recall@10,excluded_same,winners_onnx,1039,3,1,0.647097,0.647738,-0.000642,-0.020533,0.019249,0.938006,False,-0.032698,0.031231,0.963604,False
+qvim_eval,val,"C, paper-exact (excluded_same) vs shared",mrr,excluded_same,shared,1039,3,3,0.342433,0.343544,-0.001111,-0.007376,0.004967,0.716828,False,-0.010566,0.007720,0.808019,False
+qvim_eval,val,"C, paper-exact (excluded_same) vs shared",recall@1,excluded_same,shared,1039,3,3,0.197626,0.200513,-0.002887,-0.012191,0.006096,0.549645,False,-0.014978,0.007986,0.610939,False
+qvim_eval,val,"C, paper-exact (excluded_same) vs shared",recall@5,excluded_same,shared,1039,3,3,0.517806,0.514277,0.003529,-0.006416,0.013474,0.488851,False,-0.010101,0.017152,0.611239,False
+qvim_eval,val,"C, paper-exact (excluded_same) vs shared",recall@10,excluded_same,shared,1039,3,3,0.647097,0.650626,-0.003529,-0.013154,0.006096,0.464454,False,-0.014138,0.007024,0.516348,False
+qvim_eval,val,"C, related-sound variant (excluded) vs shared",mrr,excluded,shared,1039,3,3,0.346645,0.343544,0.003102,-0.003305,0.009552,0.338966,False,-0.005989,0.011794,0.485251,False
+qvim_eval,val,"C, related-sound variant (excluded) vs shared",recall@1,excluded,shared,1039,3,3,0.202117,0.200513,0.001604,-0.008662,0.011870,0.757124,False,-0.010701,0.013008,0.795320,False
+qvim_eval,val,"C, related-sound variant (excluded) vs shared",recall@5,excluded,shared,1039,3,3,0.522939,0.514277,0.008662,-0.000962,0.018287,0.086691,False,-0.004058,0.020911,0.178982,False
+qvim_eval,val,"C, related-sound variant (excluded) vs shared",recall@10,excluded,shared,1039,3,3,0.657363,0.650626,0.006737,-0.002887,0.016049,0.171183,False,-0.004883,0.017886,0.236376,False
+qvim_eval,val,"A, retrieval-driven (re-mined) vs shared",mrr,retrieval,shared,1039,3,3,0.343202,0.343544,-0.000341,-0.006541,0.005842,0.913309,False,-0.008076,0.007331,0.931207,False
+qvim_eval,val,"A, retrieval-driven (re-mined) vs shared",recall@1,retrieval,shared,1039,3,3,0.198268,0.200513,-0.002246,-0.011870,0.007700,0.672933,False,-0.012935,0.008334,0.677432,False
+qvim_eval,val,"A, retrieval-driven (re-mined) vs shared",recall@5,retrieval,shared,1039,3,3,0.521335,0.514277,0.007058,-0.002246,0.016362,0.136486,False,-0.004744,0.018971,0.248775,False
+qvim_eval,val,"A, retrieval-driven (re-mined) vs shared",recall@10,retrieval,shared,1039,3,3,0.661213,0.650626,0.010587,0.001283,0.019891,0.030097,True,-0.001369,0.022123,0.078992,False
+qvim_eval,val,"B, metadata-guided vs shared",mrr,metadata,shared,1039,3,3,0.349049,0.343544,0.005505,-0.000827,0.011749,0.089391,False,-0.004100,0.015215,0.261574,False
+qvim_eval,val,"B, metadata-guided vs shared",recall@1,metadata,shared,1039,3,3,0.202759,0.200513,0.002246,-0.008021,0.012512,0.688831,False,-0.011418,0.015615,0.743026,False
+qvim_eval,val,"B, metadata-guided vs shared",recall@5,metadata,shared,1039,3,3,0.521014,0.514277,0.006737,-0.002246,0.016041,0.142286,False,-0.003861,0.017361,0.214979,False
+qvim_eval,val,"B, metadata-guided vs shared",recall@10,metadata,shared,1039,3,3,0.656080,0.650626,0.005454,-0.003529,0.014758,0.259574,False,-0.005964,0.016820,0.354065,False
+qvim_eval,val,random-negative control vs shared,mrr,random,shared,1039,3,3,0.346610,0.343544,0.003066,-0.002965,0.009061,0.313669,False,-0.005474,0.011461,0.464654,False
+qvim_eval,val,random-negative control vs shared,recall@1,random,shared,1039,3,3,0.199872,0.200513,-0.000642,-0.009945,0.008662,0.904510,False,-0.012250,0.010572,0.911309,False
+qvim_eval,val,random-negative control vs shared,recall@5,random,shared,1039,3,3,0.514597,0.514277,0.000321,-0.009304,0.009945,0.924908,False,-0.011078,0.011618,0.948105,False
+qvim_eval,val,random-negative control vs shared,recall@10,random,shared,1039,3,3,0.655438,0.650626,0.004812,-0.004491,0.014116,0.316968,False,-0.006648,0.016349,0.409059,False
+qvim_eval,val,augmentation: C vs C without augmentation,mrr,excluded_same,excluded_same_noaug,1039,3,3,0.342433,0.334521,0.007912,-0.002263,0.018191,0.131187,False,-0.008653,0.023971,0.336866,False
+qvim_eval,val,augmentation: C vs C without augmentation,recall@1,excluded_same,excluded_same_noaug,1039,3,3,0.197626,0.191209,0.006416,-0.008341,0.021495,0.407259,False,-0.014313,0.027161,0.540846,False
+qvim_eval,val,augmentation: C vs C without augmentation,recall@5,excluded_same,excluded_same_noaug,1039,3,3,0.517806,0.502406,0.015399,0.001925,0.028561,0.023298,True,-0.003770,0.034054,0.108189,False
+qvim_eval,val,augmentation: C vs C without augmentation,recall@10,excluded_same,excluded_same_noaug,1039,3,3,0.647097,0.620789,0.026307,0.012512,0.039782,0.000200,True,0.009287,0.044044,0.003800,True

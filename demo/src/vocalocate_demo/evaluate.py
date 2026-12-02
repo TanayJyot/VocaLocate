@@ -14,6 +14,7 @@ For each query imitation we rank every candidate SFX in the same split.
 from __future__ import annotations
 
 import numpy as np
+import pandas as pd
 
 from .data import Dataset, SFXMeta
 
@@ -42,7 +43,7 @@ def score_metrics(
         return {"n_queries": 0}
     n_q, n_c = sims.shape
     t_score = sims[np.arange(n_q), target]
-    ranks = 1 + (sims > t_score[:, None]).sum(axis=1)
+    ranks = target_ranks(sims, target)
     out: dict[str, float] = {"n_queries": int(n_q), "n_candidates": int(n_c)}
     for k in ks:
         out[f"recall@{k}"] = float(np.mean(ranks <= k))
@@ -82,6 +83,16 @@ def score_metrics(
     return out
 
 
+def target_ranks(sims: np.ndarray, target: np.ndarray) -> np.ndarray:
+    """1-based rank of each query's target in its row of `sims`.
+
+    Only strictly higher scores rank above the target, so a tie counts in the target's favour.
+    Every metric above (and the per-query files of `vocalocate-demo benchmark --ranks-out`) uses this rank.
+    """
+    t_score = sims[np.arange(len(sims)), target]
+    return 1 + (sims > t_score[:, None]).sum(axis=1)
+
+
 def value_codes(values: list, none_is_unique: bool = False) -> np.ndarray:
     """Integer code per value. With none_is_unique, every None gets its own code (it equals nothing else)."""
     table: dict = {}
@@ -96,6 +107,11 @@ def value_codes(values: list, none_is_unique: bool = False) -> np.ndarray:
 
 def evaluate_split(model, ds: Dataset, split: str, cfg) -> dict[str, float]:
     """Embed a split's imitations and candidate SFX with `model` and score them."""
+    return rank_split(model, ds, split, cfg)[0]
+
+
+def rank_split(model, ds: Dataset, split: str, cfg) -> tuple[dict[str, float], pd.DataFrame]:
+    """`evaluate_split` plus the per-query ranks: a frame of query_id, target_id, rank (1 = top)."""
     from .train import embed  # local import: train imports this module
 
     pairs = ds.split_pairs(split)
@@ -103,9 +119,12 @@ def evaluate_split(model, ds: Dataset, split: str, cfg) -> dict[str, float]:
     index = {cid: i for i, cid in enumerate(cands.clip_id)}
     pairs = pairs[pairs.reference_clip_id.isin(index)]
     if pairs.empty:
-        return {"n_queries": 0, "mrr": 0.0}
+        return {"n_queries": 0, "mrr": 0.0}, pd.DataFrame({"query_id": [], "target_id": [], "rank": []})
     meta = ds.meta()
     q = embed(model, ds, list(pairs.imitation_clip_id), "imitation", cfg)
     c = embed(model, ds, list(cands.clip_id), "sfx", cfg)
     target = np.array([index[r] for r in pairs.reference_clip_id])
-    return rank_metrics(q, c, target, [meta[cid] for cid in cands.clip_id])
+    sims = q @ c.T
+    ranks = pd.DataFrame({"query_id": list(pairs.imitation_clip_id), "target_id": list(pairs.reference_clip_id),
+                          "rank": target_ranks(sims, target)})
+    return score_metrics(sims, target, [meta[cid] for cid in cands.clip_id]), ranks

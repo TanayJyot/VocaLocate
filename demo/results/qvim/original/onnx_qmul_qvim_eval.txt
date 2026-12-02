@@ -1,0 +1,2 @@
+<datasets>\thatsoundslikeme-vectors\model_v1.onnx (32000 Hz) on the qvim_eval test split, 1039 queries, providers ['CPUExecutionProvider']
+MRR 0.329  R@1 0.186  R@5 0.502  fine MRR 0.608  nDCG@10 0.406

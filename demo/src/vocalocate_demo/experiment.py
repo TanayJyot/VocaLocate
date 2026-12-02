@@ -220,23 +220,46 @@ QVIM_DEV_PUBLISHED = {
 
 
 def run_benchmark(cfg: PipelineConfig, model_source: str, bench_source: str = "qvim_dev",
-                  names: tuple[str, ...] = ("baseline", "random", "retrieval", "metadata"), device: str = "auto") -> dict:
+                  names: tuple[str, ...] = ("baseline", "random", "retrieval", "metadata"), device: str = "auto",
+                  runs: list[Path] | None = None, checkpoint: str = "val", ranks_out: Path | None = None) -> dict:
     """Score models trained on `model_source` on the held-out test split of another source (external benchmark).
 
     Every imitation in the benchmark ranks all of its reference sounds, as in the QVIM challenge.
     Nothing is trained or tuned on the benchmark.
+
+    By default the models are <lake>/models/<model_source>/<name>.pt and the result is written next to
+    them as benchmark_<bench>.json. With `runs` (recipe-<seed> folders, e.g. copied from Modal) each
+    folder's <name>.pt is scored instead (<name>.benchsel.pt with checkpoint="bench", the epoch the
+    recipe kept by benchmark MRR), models are labelled <name>@<seed>, and nothing is written into the
+    run folders. `ranks_out` writes every query's target rank to one CSV (query_id, target_id, then one
+    rank column per model), the input of `vocalocate-demo compare` and `significance-report`.
     """
+    from .evaluate import rank_split
+
     ds = load_dataset(cfg, [bench_source])
     out = {"model_source": model_source, "benchmark": bench_source, "models": {}}
-    for name in names:
-        path = model_dir(cfg, model_source) / f"{name}.pt"
+    suffix = ".benchsel.pt" if checkpoint == "bench" else ".pt"
+    if runs:
+        found = [(name, Path(d) / f"{name}{suffix}") for d in runs for name in names]
+    else:
+        found = [(name, model_dir(cfg, model_source) / f"{name}.pt") for name in names]
+    ranks = None
+    for name, path in found:
         if not path.exists():
             continue
         model, tcfg, ckpt = T.load(path, device)
-        out["models"][name] = {"model_version": ckpt["model_version"], **evaluate_split(model, ds, "test", tcfg)}
+        label = f"{name}@{tcfg.seed}" if runs else name
+        metrics, r = rank_split(model, ds, "test", tcfg)
+        out["models"][label] = {"model_version": ckpt["model_version"], **metrics}
+        ranks = r.rename(columns={"rank": label}) if ranks is None else ranks.assign(**{label: r["rank"].to_numpy()})
     if bench_source == "qvim_dev":
         out["published_mrr"] = QVIM_DEV_PUBLISHED
-    (model_dir(cfg, model_source) / f"benchmark_{bench_source}.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    if ranks_out is not None and ranks is not None:
+        Path(ranks_out).parent.mkdir(parents=True, exist_ok=True)
+        ranks.to_csv(ranks_out, index=False, lineterminator="\n")
+    if not runs:
+        (model_dir(cfg, model_source) / f"benchmark_{bench_source}.json").write_text(json.dumps(out, indent=2),
+                                                                                    encoding="utf-8")
     return out
 
 
@@ -312,12 +335,15 @@ def _score(model, ds: Dataset, tcfg: T.TrainConfig, version: str, hist: list[dic
 
 
 def run_onnx_benchmark(cfg: PipelineConfig, onnx_path: Path, bench_source: str = "qvim_dev", sr: int = 16_000,
-                       seconds: float = 10.0, label: str = "onnx") -> dict:
+                       seconds: float = 10.0, label: str = "onnx", ranks_out: Path | None = None,
+                       out_dir: Path | None = None) -> dict:
     """Score an exported waveform-in, embedding-out ONNX model (e.g. thatsoundslikeme's model_v1.onnx).
 
     Queries and candidates are the same as `run_benchmark` (each test imitation ranks every
     test reference of the benchmark). Audio is the pipeline's clean 32 kHz WAV, resampled to
     `sr`, mono, first `seconds` (zero-padded), the preprocessing of the thatsoundslikeme scripts.
+    The JSON report goes to `out_dir` (default <lake>/benchmarks); `ranks_out` also writes every query's
+    target rank to a CSV with a single rank column named `label` (see `run_benchmark`).
     """
     from math import gcd
 
@@ -325,7 +351,9 @@ def run_onnx_benchmark(cfg: PipelineConfig, onnx_path: Path, bench_source: str =
     import soundfile as sf
     from scipy.signal import resample_poly
 
-    from .evaluate import score_metrics
+    import pandas as pd
+
+    from .evaluate import score_metrics, target_ranks
 
     ds = load_dataset(cfg, [bench_source])
     pairs, cands = ds.split_pairs("test"), ds.split_candidates("test")
@@ -362,11 +390,16 @@ def run_onnx_benchmark(cfg: PipelineConfig, onnx_path: Path, bench_source: str =
     c = embed(list(cands.clean_path))
     target = np.array([index[r] for r in pairs.reference_clip_id])
     meta = ds.meta()
-    metrics = score_metrics(q @ c.T, target, [meta[cid] for cid in cands.clip_id])
+    sims = q @ c.T
+    metrics = score_metrics(sims, target, [meta[cid] for cid in cands.clip_id])
+    if ranks_out is not None:
+        Path(ranks_out).parent.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame({"query_id": list(pairs.imitation_clip_id), "target_id": list(pairs.reference_clip_id),
+                      label: target_ranks(sims, target)}).to_csv(ranks_out, index=False, lineterminator="\n")
     out = {"model": str(onnx_path), "label": label, "benchmark": bench_source, "sample_rate": sr, "seconds": seconds,
            "providers": sess.get_providers(), "metrics": metrics,
            "published_mrr": QVIM_DEV_PUBLISHED if bench_source == "qvim_dev" else None}
-    out_dir = cfg.lake_root / "benchmarks"
+    out_dir = Path(out_dir) if out_dir is not None else cfg.lake_root / "benchmarks"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / f"{label}_{bench_source}_{sr // 1000}k.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     return out

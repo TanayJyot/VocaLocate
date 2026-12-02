@@ -9,6 +9,8 @@
     benchmark score trained models on the QVIM DEV set (or any other source's test split)
     benchmark-text  score the CLAP text branch on a captioned held-out set (CAPTDURE)
     benchmark-onnx  score an exported ONNX embedding model (e.g. the QVIM 2025 winner's) on a benchmark
+    compare   paired bootstrap confidence interval for the difference between two models (per-query ranks)
+    significance-report  the QVIM result tables with confidence intervals, from per-query rank files
     recipe    the QVIM 2025 winning recipe on a source, one run per negative source (A, B, C, controls)
     recipe-text  the text-hint test on saved recipe models
     app       the VocaLocate web app: index folders, record an imitation, search, preview, drag out
@@ -113,12 +115,44 @@ def _parser() -> argparse.ArgumentParser:
     bm.add_argument("--source", default="sfx_meta", help="the source the models were trained on")
     bm.add_argument("--on", default="qvim_dev", help="benchmark source already in the lake")
     bm.add_argument("--device", default="auto")
+    bm.add_argument("--models", help="comma-separated model names (default: baseline,random,retrieval,metadata; "
+                                     "with --runs, every recipe name)")
+    bm.add_argument("--runs", type=Path, nargs="+",
+                    help="recipe-<seed> folders to score instead of lake/models/<source> (models become name@seed)")
+    bm.add_argument("--checkpoint", choices=("val", "bench"), default="val",
+                    help="with --runs: val = <name>.pt (epoch kept on validation), bench = <name>.benchsel.pt")
+    bm.add_argument("--ranks-out", type=Path, help="write every query's target rank to this CSV (for `compare`)")
 
     bo = sub.add_parser("benchmark-onnx", help="score a waveform-in ONNX embedding model on a benchmark's test split")
     bo.add_argument("--model", type=Path, required=True, help="ONNX file, e.g. thatsoundslikeme's model_v1.onnx")
     bo.add_argument("--on", default="qvim_dev", help="benchmark source already in the lake")
     bo.add_argument("--sample-rate", type=int, default=16_000, help="input rate the model expects")
     bo.add_argument("--label", default="onnx")
+    bo.add_argument("--ranks-out", type=Path, help="write every query's target rank to this CSV (for `compare`)")
+    bo.add_argument("--out-dir", type=Path, help="folder for the JSON report (default: <lake>/benchmarks)")
+
+    cp = sub.add_parser("compare", help="paired bootstrap CI of the metric difference between two models, per query")
+    cp.add_argument("ranks", type=Path, nargs="+", help="per-query rank CSVs from benchmark/benchmark-onnx --ranks-out")
+    cp.add_argument("--a", required=True, help="model A: a column name, or a name whose name@seed columns are averaged")
+    cp.add_argument("--b", required=True, help="model B (the difference is A - B)")
+    cp.add_argument("--metrics", default="mrr,recall@1,recall@5,recall@10")
+    cp.add_argument("--resamples", type=int, default=10_000)
+    cp.add_argument("--seed", type=int, default=0, help="bootstrap random seed")
+    cp.add_argument("--by-target", action="store_true",
+                    help="resample target sounds (all of a sound's imitations together) instead of single queries")
+
+    sr = sub.add_parser("significance-report",
+                        help="mean ± std over seeds and paired-bootstrap CIs for the QVIM comparisons, from rank CSVs")
+    sr.add_argument("ranks_dir", type=Path, help="folder of ranks_<bench>_<val|bench|onnx>.csv files")
+    sr.add_argument("--out", type=Path, required=True, help="folder for the markdown and CSV tables")
+    sr.add_argument("--original", type=Path,
+                    help="original MRRs to check the re-scored ones against: per_seed.md or a recipe-metrics CSV")
+    sr.add_argument("--resamples", type=int, default=10_000)
+    sr.add_argument("--seed", type=int, default=0, help="bootstrap random seed")
+
+    rm = sub.add_parser("recipe-metrics", help="benchmark metrics of recipe runs (<name>.json files) as one CSV")
+    rm.add_argument("runs", type=Path, nargs="+", help="recipe-<seed> folders")
+    rm.add_argument("--out", type=Path, required=True, help="CSV to write")
 
     rp = sub.add_parser("recipe", help="train the QVIM 2025 winning recipe with each negative source, one seed")
     rp.add_argument("--source", default="vis",
@@ -264,7 +298,12 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "benchmark":
         from .experiment import MODEL_NAMES, run_benchmark
 
-        out = run_benchmark(cfg, args.source, args.on, device=args.device)
+        if args.models:
+            names = tuple(n.strip() for n in args.models.split(",") if n.strip())
+        else:
+            names = ALL_RECIPES if args.runs else MODELS
+        out = run_benchmark(cfg, args.source, args.on, names=names, device=args.device, runs=args.runs,
+                            checkpoint=args.checkpoint, ranks_out=args.ranks_out)
         print(f"Models trained on {args.source}, scored on the {args.on} test split (each imitation ranks every reference)")
         print(f"{'model':<55} {'MRR':>6} {'R@1':>6} {'R@5':>6} {'n':>5}")
         for name, m in out["models"].items():
@@ -274,7 +313,8 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "benchmark-onnx":
         from .experiment import run_onnx_benchmark
 
-        out = run_onnx_benchmark(cfg, args.model, args.on, sr=args.sample_rate, label=args.label)
+        out = run_onnx_benchmark(cfg, args.model, args.on, sr=args.sample_rate, label=args.label,
+                                 ranks_out=args.ranks_out, out_dir=args.out_dir)
         m = out["metrics"]
         print(f"{args.model} ({args.sample_rate} Hz) on the {args.on} test split, {m['n_queries']} queries, "
               f"providers {out['providers']}")
@@ -282,6 +322,25 @@ def main(argv: list[str] | None = None) -> int:
               f"fine MRR {m['fine_mrr']:.3f}  nDCG@10 {m['ndcg@10']:.3f}")
         for label, mrr in (out.get("published_mrr") or {}).items():
             print(f"published: {label}: {mrr:.3f}")
+    elif args.command == "compare":
+        from .stats import compare, format_comparison, load_ranks
+
+        rows = compare(load_ranks(args.ranks), args.a, args.b, [m.strip() for m in args.metrics.split(",")],
+                       n_resamples=args.resamples, seed=args.seed, by_target=args.by_target)
+        print(format_comparison(rows, args.a, args.b))
+    elif args.command == "significance-report":
+        from .stats import significance_report
+
+        for path in significance_report(args.ranks_dir, args.out, original=args.original,
+                                        n_resamples=args.resamples, seed=args.seed):
+            print(path)
+    elif args.command == "recipe-metrics":
+        from .stats import recipe_metrics
+
+        df = recipe_metrics(args.runs)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(args.out, index=False, lineterminator="\n")
+        print(f"{len(df)} rows -> {args.out}")
     elif args.command == "recipe":
         from .recipe import RECIPE_NAMES, run_recipe_suite
 
