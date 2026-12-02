@@ -95,6 +95,42 @@ New:
 - `POST /api/reveal` {"library", "id"} → opens the file's folder with the file selected (Explorer
   `/select,`), only for indexed files.
 
+Text search and the LLM query-rewriting workflow (demo/README.md, "Text search and the LLM query-rewriting
+workflow"; the code and the JSON fields call it the "query agent"/`agent`):
+
+- `POST /api/text-search` {"library"?, "text", "k"? (default 30), "refine"? (bool), "plan"? (object)} → 200
+  `{"library", "query", "stage": "instant"|"refined", "results": [...], "searched", "lists", "folders",
+  "agent", "ms", "plan"?, "note"?}`. Searches by typed text alone, no imitation.
+  - `refine` false/absent (**stage 1, "instant"**): BM25 over file and folder names fused by RRF with the
+    raw query's CLAP text-to-audio scores. Never calls the LLM (it only starts planning the query in the
+    background). The UI sends this first, on every debounced keystroke.
+  - `refine: true` (**stage 2, "refined"**): the LLM rewrite's plan (captions, keywords, negative terms)
+    is added as extra ranked lists and everything is fused with RRF. Waits for the LLM at most
+    `VOCALOCATE_LLM_TIMEOUT` seconds (default 8), then falls back to the rules plan. With `plan` (an
+    edited plan, same shape as `plan.plan` below) the LLM is skipped and that plan is used.
+  - only `text` is sent to the LLM (never file names, folders or paths); the remote backends are used only
+    when configured with environment variables (see the README).
+  - `results`: at most `k` clips, and only clips ranked by at least one positive list (a file-name match,
+    or a CLAP score when CLAP is ready); with CLAP off, a query that matches no file name returns `[]`.
+    Words after a negation ("no music") never count as positive file-name terms.
+  - each result: `{"rank", "id", "name", "path", "project", "score" (RRF), "lexical" (bool: the file
+    name matched), "clap_score"? (raw query's CLAP cosine)}`; ids are the same as `/api/search`'s.
+  - `lists`: names of the fused lists, e.g. `["clap:query", "clap:a sword swishing…", "lexical",
+    "not:music", "not-lexical:music"]`. `agent`: backend name ("rules", "openai", "anthropic", "local").
+  - `plan` (refined only): `{"plan": {"captions": [..], "keywords": [..], "negative": [..], "hint"},
+    "source": "llm:<backend>"|"rules"|"fallback"|"user", "ms", "cached", "error"?}` ("fallback": the
+    LLM failed or timed out, and `error` says why).
+  - `note`: present when CLAP is not usable (off, loading, still embedding this library, no audio for it,
+    or the embedding failed: rescan to retry) and the search matched file names only.
+  - 400 for an empty `text`, an unknown or unindexed library, or an invalid `plan`.
+- `POST /api/search` also takes `"hint_agent": true`: a hint of more than three words that contains a
+  stopword or a negation (a sentence, not a list of hint words) is replaced by a short one (a cached LLM
+  plan's `hint`, else the rules rewrite; never waits for a model, but starts the LLM plan in the
+  background). Only when the hint changed, the reply gets `"hint_rewrite": {"from", "to", "source"}`.
+- `GET /api/status` also returns `agent`: `{"backend", "error"}` (`error` non-empty when the configured
+  backend or `VOCALOCATE_LLM_TIMEOUT` could not be used and the rules backend or the 8 s default is used
+  instead).
+
 Security: every request, GETs included, must have `Host` `127.0.0.1:<port>`, `localhost:<port>` or
 `[::1]:<port>` (blocks DNS rebinding). Every non-GET request must also carry `Content-Type:
 application/json` and, if present, an `Origin` equal to the server's own origin. Otherwise 403.

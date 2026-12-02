@@ -220,7 +220,7 @@ test("a demo imitation searches, fills the hint and lists matches", async () => 
   await flush();
   assert.equal(app.$("#hint").value, "bark");
   const search = app.calls.find((c) => c.url === "/api/search");
-  assert.deepEqual(search.body, { library: "SFX", model: "m1", text: "bark", k: 30, example: 7 });
+  assert.deepEqual(search.body, { library: "SFX", model: "m1", text: "bark", k: 30, hint_agent: true, example: 7 });
   assert.equal(app.$("[data-ex='7']").getAttribute("aria-pressed"), "true");
   assert.equal(app.w.document.querySelectorAll("#r-list .row").length, 3);
   const sum = app.$("#r-sum").textContent;
@@ -1044,5 +1044,377 @@ test("the setup gate takes focus once and the app ignores keys while hidden", as
   dragEvent(app, "dragenter");
   assert.equal(app.$("#drop").hidden, true);
   dragEvent(app, "drop");
+  app.close();
+});
+
+// ------------------------------------------------------------------ text search and the LLM query-rewriting workflow
+const PLAN = (extra = {}) => ({
+  plan: { captions: ["a sword swishing through air"], keywords: ["whoosh", "sword"], negative: ["music"], hint: "whoosh" },
+  source: "llm:local", ms: 840, cached: false, ...extra,
+});
+const TEXT = (stage, extra = {}) => ({
+  library: "SFX", query: "sword whoosh", stage, searched: 3, ms: 3, folders: ["a"], lists: ["lexical"], agent: "local",
+  results: [
+    { id: 2, rank: 1, name: "swish.wav", path: "D:\\SFX\\w\\swish.wav", score: 0.033, lexical: true, clap_score: 0.41 },
+    { id: 3, rank: 2, name: "air.wav", path: "D:\\SFX\\w\\air.wav", score: 0.016, lexical: false },
+  ],
+  ...(stage === "refined" ? { plan: PLAN() } : {}),
+  ...extra,
+});
+// A fake /api/text-search: echoes the text, and a submitted plan comes back as the user's.
+const textRoute = (b) => ({
+  status: 200,
+  body: TEXT(b.refine ? "refined" : "instant", { query: b.text, ...(b.plan ? { plan: { plan: b.plan, source: "user", ms: 0, cached: false } } : {}) }),
+});
+const type = (app, text) => { const i = app.$("#tq"); i.value = text; i.dispatchEvent(new app.w.Event("input")); };
+const textCalls = (app) => app.calls.filter((c) => c.url === "/api/text-search");
+const rowCount = (app) => app.w.document.querySelectorAll("#r-list .row").length;
+
+test("typing searches by text at once, then swaps in the refined results and shows the plan", async () => {
+  const app = await boot({ routes: { "POST /api/text-search": textRoute } });
+  assert.match(app.$("#r-empty").textContent, /describe the sound in words/);
+  type(app, "sword whoosh");
+  assert.equal(textCalls(app).length, 0); // debounced
+  await wait(250);
+  await flush();
+  const [instant, refined] = textCalls(app);
+  assert.deepEqual(instant.body, { library: "SFX", text: "sword whoosh", k: 30, refine: false });
+  assert.deepEqual(refined.body, { library: "SFX", text: "sword whoosh", k: 30, refine: true });
+  assert.equal(rowCount(app), 2);
+  assert.match(app.$("#r-sum").textContent, /^2 of 3 files in SFX, 3 ms, “sword whoosh”, refined by local$/);
+  assert.equal(app.$("#t-plan").hidden, false);
+  assert.equal(app.$(".t-plan-text").textContent, "Searched for: a sword swishing through air · keywords: whoosh, sword · excluding: music");
+  assert.equal(app.$(".t-plan-meta .note").textContent, "LLM rewrite (local) · 840 ms");
+  assert.equal(app.$(".t-plan-err"), null);
+  const scores = [...app.w.document.querySelectorAll("#r-list .score")].map((s) => s.title);
+  assert.deepEqual(scores, ["fused 0.033, sound match 0.410, file name matches", "fused 0.016"]);
+  assert.equal(app.$("#r-busy").hidden, true);
+  assert.equal(app.$("#t-note").hidden, true);
+  // Enter re-runs the refined stage; Enter on an empty box does nothing.
+  key(app, { key: "Enter" }, app.$("#tq"));
+  await flush();
+  assert.equal(textCalls(app).length, 3);
+  assert.equal(textCalls(app)[2].body.refine, true);
+  app.$("#tq").value = ""; app.ev("S.text = ''");
+  key(app, { key: "Enter" }, app.$("#tq"));
+  await flush();
+  assert.equal(textCalls(app).length, 3);
+  app.close();
+});
+
+test("a finished rescan of the library re-runs the text search (old ids name other files now)", async () => {
+  const app = await boot({ routes: { ...searchRoute, "POST /api/text-search": textRoute } });
+  type(app, "sword whoosh");
+  await wait(250);
+  await flush();
+  assert.equal(textCalls(app).length, 2);
+  app.ev("S.sel = 1");
+  const voice = app.calls.filter((c) => c.url === "/api/search").length;
+  app.ev(`S.rescans.add('SFX'); S.statusKey = ''; applyStatus(${JSON.stringify({ ...READY(), libraries: [{ ...READY().libraries[0], state: "indexing" }] })})`);
+  await flush();
+  assert.equal(textCalls(app).length, 2); // still indexing: the old index (and its ids) is still served
+  app.ev(`applyStatus(${JSON.stringify(READY())})`);
+  await wait(10);
+  await flush();
+  const calls = textCalls(app);
+  assert.equal(calls.length, 4);
+  assert.deepEqual([calls[2].body.refine, calls[3].body.refine], [false, true]);
+  assert.equal(app.ev("S.sel"), -1); // the old selection's id is not carried over
+  assert.equal(app.ev("S.rescans.has('SFX')"), false);
+  assert.equal(app.calls.filter((c) => c.url === "/api/search").length, voice); // no voice search in text mode
+  app.close();
+});
+
+test("the refined reply keeps the selection; a refine for older text is ignored", async () => {
+  const held = [];
+  const app = await boot({
+    routes: { "POST /api/text-search": (b) => (b.refine ? new Promise((r) => held.push(() => r(textRoute(b)))) : textRoute(b)) },
+  });
+  type(app, "door");
+  await wait(250);
+  await flush();
+  assert.match(app.$("#r-sum").textContent, /“door”, instant$/);
+  assert.equal(app.$("#t-plan").textContent, "Working out better keywords…");
+  assert.equal(app.$("#r-busy").hidden, false);
+  assert.equal(app.$("#r-busy").textContent, "Refining");
+  app.w.select(1); // a keyboard user is previewing the instant results
+  held[0]();
+  await flush();
+  assert.match(app.$("#r-sum").textContent, /“door”, refined by local$/);
+  assert.equal(app.ev("S.sel"), 1);
+  assert.equal(app.w.document.activeElement, app.w.document.querySelectorAll("#r-list .row")[1]);
+  // Text typed while a refine is out makes that refine stale.
+  type(app, "glass");
+  assert.equal(app.$("#t-plan").hidden, true); // the old plan is gone as soon as the text changes
+  await wait(250);
+  await flush();
+  type(app, "glass break");
+  await wait(250);
+  await flush();
+  assert.equal(held.length, 3);
+  held[1]();
+  await flush();
+  assert.match(app.$("#r-sum").textContent, /“glass break”, instant$/);
+  assert.equal(app.$("#r-busy").hidden, false);
+  held[2]();
+  await flush();
+  assert.match(app.$("#r-sum").textContent, /“glass break”, refined by local$/);
+  assert.equal(app.$("#r-busy").hidden, true);
+  app.close();
+});
+
+test("Enter never skips the instant stage, and a stale refine error is ignored", async () => {
+  const held = [];
+  const app = await boot({
+    routes: { "POST /api/text-search": (b) => (b.refine ? new Promise((r) => held.push(r)) : textRoute(b)) },
+  });
+  // Enter inside the debounce still sends the instant search first; the refine follows.
+  type(app, "rain");
+  key(app, { key: "Enter" }, app.$("#tq"));
+  await flush();
+  assert.deepEqual(textCalls(app).map((c) => c.body.refine), [false, true]);
+  assert.match(app.$("#r-sum").textContent, /“rain”, instant$/);
+  // Once these results are on screen, Enter asks for the refined stage directly.
+  key(app, { key: "Enter" }, app.$("#tq"));
+  await flush();
+  assert.deepEqual(textCalls(app).map((c) => c.body.refine), [false, true, true]);
+  // A refine that fails after the text changed says nothing.
+  type(app, "rain heavy");
+  await wait(250);
+  await flush();
+  held[1]({ status: 500, body: { error: "late" } });
+  await flush();
+  assert.equal(app.$("#t-err").hidden, true);
+  assert.match(app.$("#r-sum").textContent, /“rain heavy”, instant$/);
+  app.close();
+});
+
+test("the plan can be edited and searched with; an invalid plan keeps the editor open", async () => {
+  const app = await boot({
+    routes: { "POST /api/text-search": (b) => (b.plan && b.plan.keywords.includes("bad") ? { status: 400, body: { error: "invalid plan" } } : textRoute(b)) },
+  });
+  type(app, "sword whoosh");
+  await wait(250);
+  await flush();
+  const edit = () => { app.$("#t-edit-btn").click(); return app.$(".t-edit"); };
+  // Cancel and Escape go back to the plan without searching.
+  edit();
+  assert.equal(app.w.document.activeElement, app.$("#te-cap"));
+  assert.equal(app.$("#te-cap").value, "a sword swishing through air");
+  assert.equal(app.$("#te-kw").value, "whoosh, sword");
+  assert.equal(app.$("#te-neg").value, "music");
+  [...app.w.document.querySelectorAll(".t-edit button")].find((b) => b.textContent === "Cancel").click();
+  assert.equal(app.$(".t-edit"), null);
+  assert.equal(app.w.document.activeElement, app.$("#t-edit-btn"));
+  edit();
+  key(app, { key: "a" }, app.$("#te-cap"));
+  assert.ok(app.$(".t-edit"));
+  key(app, { key: "Escape" }, app.$("#te-cap"));
+  assert.equal(app.$(".t-edit"), null);
+  // Status polls do not wipe a half-typed edit.
+  const form = edit();
+  app.$("#te-cap").value = "steel blade\n\n swing ";
+  app.$("#te-kw").value = "blade, ";
+  app.$("#te-neg").value = "";
+  app.ev("S.statusKey = ''");
+  await app.w.poll();
+  assert.equal(app.$("#te-cap").value, "steel blade\n\n swing ");
+  form.dispatchEvent(new app.w.Event("submit", { cancelable: true }));
+  await flush();
+  const sent = textCalls(app).at(-1).body;
+  assert.deepEqual(sent, { library: "SFX", text: "sword whoosh", k: 30, refine: true, plan: { captions: ["steel blade", "swing"], keywords: ["blade"], negative: [], hint: "whoosh" } });
+  assert.match(app.$("#r-sum").textContent, /refined by your plan$/);
+  assert.equal(app.$(".t-plan-text").textContent, "Searched for: steel blade; swing · keywords: blade");
+  assert.equal(app.$(".t-plan-meta .note").textContent, "your edit · 0 ms");
+  assert.equal(app.w.document.activeElement, app.$("#t-edit-btn"));
+  // A plan the engine refuses: the error shows and the editor stays as typed.
+  edit();
+  app.$("#te-kw").value = "bad";
+  app.$(".t-edit").dispatchEvent(new app.w.Event("submit", { cancelable: true }));
+  await flush();
+  assert.equal(app.$("#t-err").textContent, "Invalid plan.");
+  assert.equal(app.$("#te-kw").value, "bad");
+  // Typing clears the error.
+  type(app, "sword whoosh!");
+  assert.equal(app.$("#t-err").hidden, true);
+  app.close();
+});
+
+test("a fallback plan, the file-names-only note and empty text results are shown", async () => {
+  const note = "the text model is still loading, so only file names were matched";
+  const app = await boot({
+    routes: {
+      "POST /api/text-search": (b) => ({
+        status: 200,
+        body: TEXT(b.refine ? "refined" : "instant", { query: b.text, note, results: [], ...(b.refine ? { plan: PLAN({ source: "fallback", error: "timed out after 8 s", cached: true }) } : {}) }),
+      }),
+    },
+  });
+  type(app, "thunder");
+  await wait(250);
+  await flush();
+  assert.equal(app.$("#t-note").hidden, false);
+  assert.equal(app.$("#t-note").textContent, "The text model is still loading, so only file names were matched.");
+  assert.equal(app.$(".t-plan-meta .note").textContent, "built-in rules (fallback) · 840 ms · cached");
+  assert.equal(app.$(".t-plan-err").textContent, "The language model wasn't used: Timed out after 8 s.");
+  assert.match(app.$("#r-sum").textContent, /refined by rules$/);
+  assert.match(app.$("#r-list").textContent, /Try other words/);
+  key(app, { key: "ArrowDown" }, app.$("#tq")); // nothing to move into
+  assert.equal(app.ev("S.sel"), -1);
+  assert.equal(app.ev("planSource({ source: 'rules' })"), "built-in rules");
+  app.close();
+});
+
+test("text search reports errors, needs a library, and goes offline with the engine", async () => {
+  const app = await boot({ routes: { "POST /api/text-search": { status: 500, body: { error: "boom" } } } });
+  type(app, "bell");
+  await wait(250);
+  await flush();
+  assert.equal(app.$("#t-err").textContent, "Boom.");
+  assert.equal(app.$("#t-plan").hidden, true);
+  assert.equal(app.$("#r-busy").hidden, true);
+  app.set("POST /api/text-search", "offline");
+  app.set("GET /api/health", "offline");
+  key(app, { key: "Enter" }, app.$("#tq"));
+  await flush();
+  assert.equal(app.ev("S.online"), false);
+  app.close();
+  const none = await boot({ status: { ...READY(), libraries: [], needs: [] } });
+  type(none, "bell");
+  await wait(250);
+  assert.match(none.$("#t-err").textContent, /Add a library first/);
+  assert.equal(textCalls(none).length, 0);
+  none.close();
+});
+
+test("an engine without text search hides the box", async () => {
+  const app = await boot(); // no /api/text-search route: 404 "not found"
+  assert.equal(app.$("#tsearch").hidden, false);
+  type(app, "bell");
+  await wait(250);
+  await flush();
+  assert.equal(app.$("#tsearch").hidden, true);
+  assert.equal(app.ev("S.missing.has('text-search')"), true);
+  assert.equal(app.ev("S.text"), "");
+  assert.doesNotMatch(app.$("#r-empty").textContent, /describe the sound/);
+  app.close();
+});
+
+test("text and voice results take turns by a simple rule", async () => {
+  const app = await boot({ routes: { ...searchRoute, "POST /api/text-search": textRoute } });
+  const tq = app.$("#tq");
+  key(app, { key: "ArrowDown" }, tq); // no results yet: nothing happens
+  await app.w.chooseExample({ id: 7, name: "dog.wav" });
+  await flush();
+  assert.equal(rowCount(app), 3);
+  // Text typed and deleted before any text results showed leaves the voice results alone.
+  const searches = app.calls.length;
+  type(app, "s");
+  type(app, " ");
+  await wait(250);
+  await flush();
+  assert.equal(app.calls.length, searches);
+  assert.equal(rowCount(app), 3);
+  // Typing shows text results, even with a take.
+  type(app, "sword");
+  await wait(250);
+  await flush();
+  assert.equal(rowCount(app), 2);
+  assert.match(app.$("#r-sum").textContent, /“sword”/);
+  // Voice searches are held, and a voice reply that lands now is not shown.
+  const voice = () => app.calls.filter((c) => c.url === "/api/search").length;
+  const before = voice();
+  app.w.requestSearch();
+  assert.equal(voice(), before);
+  app.ev("S.lastSig = null");
+  await app.w.doSearch();
+  assert.match(app.$("#r-sum").textContent, /“sword”/);
+  // Space types in the box; Down moves into the matches and previews the first.
+  key(app, { code: "Space", key: " " }, tq);
+  assert.equal(app.ev("S.rec"), null);
+  key(app, { key: "a" }, tq);
+  key(app, { key: "ArrowDown" }, tq);
+  assert.equal(app.ev("S.sel"), 0);
+  assert.equal(app.ev("S.playing"), "r2");
+  // Escape empties the box and goes back to the take's results; a second Escape leaves the box.
+  tq.focus();
+  key(app, { key: "Escape" }, tq);
+  await flush();
+  assert.equal(tq.value, "");
+  assert.equal(rowCount(app), 3);
+  assert.match(app.$("#r-sum").textContent, /M1$/);
+  key(app, { key: "Escape" }, tq);
+  assert.notEqual(app.w.document.activeElement, tq);
+  // Choosing an imitation (or recording) empties the box and shows voice results.
+  type(app, "sword");
+  await wait(250);
+  await flush();
+  await app.w.chooseExample({ id: 7, name: "dog.wav" });
+  await flush();
+  assert.equal(tq.value, "");
+  assert.equal(rowCount(app), 3);
+  type(app, "sword");
+  await wait(250);
+  await flush();
+  app.w.setAudioQuery(new Float32Array(8000), 16000, "Your recording");
+  await flush();
+  assert.equal(tq.value, "");
+  assert.equal(app.$("#take-name").textContent, "Your recording");
+  // Clearing the take keeps text results; emptying the box then shows the empty state.
+  type(app, "sword");
+  await wait(250);
+  await flush();
+  click(app, "#take-clear");
+  assert.equal(rowCount(app), 2);
+  type(app, "  ");
+  assert.equal(app.$("#r-empty").hidden, false);
+  assert.equal(rowCount(app), 0);
+  // Leaving text mode while a voice search is in flight keeps its busy light on.
+  app.ev("S.inflight = true; showBusy('Searching'); resetText(); S.inflight = false");
+  assert.equal(app.$("#r-busy").hidden, false);
+  app.close();
+});
+
+test("switching library re-runs the text search there", async () => {
+  const two = { name: "Two", state: "ready", roots: ["E:\\Two"], files: 1, models_ready: ["m1"] };
+  const app = await boot({ status: { ...READY(), libraries: [...READY().libraries, two] }, routes: { "POST /api/text-search": textRoute } });
+  type(app, "sword");
+  await wait(250);
+  await flush();
+  click(app, "#lib-btn");
+  app.$("[data-k='pick-Two']").click();
+  await flush();
+  assert.deepEqual(textCalls(app).slice(-2).map((c) => [c.body.library, c.body.refine]), [["Two", false], ["Two", true]]);
+  app.close();
+});
+
+test("a sentence-long voice hint is shortened by the engine and the UI says so", async () => {
+  const app = await boot({
+    routes: {
+      "POST /api/search": (b) => ({ status: 200, body: { ...RESULTS(), ...(b.text.split(" ").length > 3 ? { hint_rewrite: { from: b.text, to: "whoosh", source: "rules" } } : {}) } }),
+    },
+  });
+  await app.w.chooseExample({ id: 7, name: "dog.wav" });
+  await flush();
+  const rw = app.$("#hint-rewrite");
+  assert.equal(rw.hidden, true);
+  const hint = app.$("#hint");
+  hint.value = "a sword swinging past my head";
+  hint.dispatchEvent(new app.w.Event("input"));
+  await wait(350);
+  await flush();
+  const last = app.calls.filter((c) => c.url === "/api/search").at(-1).body;
+  assert.equal(last.hint_agent, true);
+  assert.equal(rw.hidden, false);
+  assert.equal(rw.textContent, "Using hint “whoosh” from your sentence.");
+  hint.value = "short";
+  hint.dispatchEvent(new app.w.Event("input"));
+  await wait(350);
+  await flush();
+  assert.equal(rw.hidden, true);
+  // Clearing the take also clears the rewrite note.
+  rw.hidden = false;
+  click(app, "#take-clear");
+  assert.equal(rw.hidden, true);
   app.close();
 });

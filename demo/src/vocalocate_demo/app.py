@@ -226,6 +226,9 @@ class AppState:
         self.wh_lock = threading.RLock()  # warehouse reads vs the warehouse rebuild after a scan
         self.settings_lock = threading.RLock()  # settings read-modify-write from request threads
         self.clap_lock = threading.Lock()  # at most one CLAP load starts
+        # CLAP audio embedding of a library (voice-search hints, text search's background job): one at a
+        # time, so two threads never embed the same clips twice or write the same lake part at once.
+        self.clap_embed_lock = threading.Lock()
         self.libraries: dict[str, Library] = {}
         self.models: dict[str, tuple] = {}
         self.query_cache: dict[tuple[str, str], np.ndarray] = {}
@@ -681,7 +684,8 @@ class AppState:
             key = text.lower()
             scores_text = idx.text_score_cache.get(key)
             if scores_text is None:
-                scores_text = text_scores(self.cfg, library, idx, text, self.clap, lock=self.wh_lock, timings=timings)
+                with self.clap_embed_lock:
+                    scores_text = text_scores(self.cfg, library, idx, text, self.clap, lock=self.wh_lock, timings=timings)
                 idx.text_score_cache[key] = scores_text
                 t0 = time.perf_counter()
             else:
@@ -710,6 +714,155 @@ class AppState:
         }
         if ignored:
             out["text_ignored"] = ignored
+        return out
+
+    # -- text-only search and the LLM query-rewriting workflow (textsearch.py, query_agent.py) -------
+    def query_agent(self):
+        """The query-rewriting workflow, built on first use from VOCALOCATE_LLM_* (a misconfiguration
+        falls back to rules, or to the default timeout, and says so in `agent_error`)."""
+        with self.settings_lock:
+            if getattr(self, "_query_agent", None) is None:
+                from .query_agent import QueryAgent, RulesBackend, make_backend
+
+                errors = []
+                try:
+                    backend = make_backend()
+                except ValueError as exc:
+                    backend = RulesBackend()
+                    errors.append(str(exc))
+                raw = os.environ.get("VOCALOCATE_LLM_TIMEOUT") or "8"
+                try:
+                    timeout = float(raw)
+                    if not 0 < timeout < float("inf"):
+                        raise ValueError
+                except ValueError:
+                    timeout = 8.0
+                    errors.append(f"VOCALOCATE_LLM_TIMEOUT must be a positive number of seconds, not {raw!r} (using 8 s)")
+                self.agent_error = "; ".join(errors)
+                self._query_agent = QueryAgent(backend, timeout=timeout)
+            return self._query_agent
+
+    def voice_hint(self, text: str) -> tuple[str, str]:
+        """A short hint for the voice search when the user typed a sentence (never waits for a model)."""
+        return self.query_agent().hint(text)
+
+    def _text_vector(self, text: str) -> np.ndarray:
+        cache = self.__dict__.setdefault("_text_vectors", {})
+        key = (self.clap.version, text.lower())
+        vec = cache.get(key)
+        if vec is None:
+            if len(cache) > 512:
+                cache.clear()
+            vec = cache[key] = self.clap.embed_text([text])[0]
+        return vec
+
+    def _clap_audio(self, library: str, idx: LibraryIndex):
+        """(vectors, note) for the index. The vectors are cached on the index object itself, so they always
+        follow that index's clip order (a re-index builds a new index and starts over). Not ready yet:
+        start embedding in the background and return (None, why). A failed job is remembered on the
+        index for this CLAP version and not restarted on every keystroke; a rescan retries it."""
+        from .textsearch import library_clap_audio
+
+        version = self.clap.version
+        hit = getattr(idx, "_clap_audio", None)
+        if hit is not None and hit[0] == version:
+            return hit[1], (None if hit[1] is not None else "the text model has no audio for this library yet")
+        failed = getattr(idx, "_clap_failed", None)
+        if failed is not None and failed[0] == version:
+            return None, f"the text model could not read this library ({failed[1]}); rescan it to retry"
+        reading = (None, "the text model is still reading this library")
+        with self.lock:
+            jobs = self.__dict__.setdefault("_clap_jobs", set())
+            if id(idx) in jobs:
+                return reading
+            jobs.add(id(idx))
+        clap = self.clap
+
+        def run():
+            try:
+                with self.clap_embed_lock:
+                    library_clap_audio(self.cfg, library, idx, clap, lock=self.wh_lock)
+            except Exception as exc:
+                log.exception("CLAP embedding of %s failed", library)
+                idx._clap_failed = (clap.version, f"{type(exc).__name__}: {exc}")
+            finally:
+                with self.lock:
+                    jobs.discard(id(idx))
+
+        threading.Thread(target=run, name=f"clap-{library}", daemon=True).start()
+        return reading
+
+    def text_search(self, library: str, text: str, k: int = 30, refine: bool = False, plan: dict | None = None) -> dict:
+        """Search a library by typed text alone. Stage 1 (refine=False) never calls the LLM; refine uses
+        the query-rewriting workflow's plan (or `plan`, one the user edited) for multi-query RRF. See
+        textsearch.py. Only clips that some positive list ranks are returned (no padding with non-matches).
+        Nothing from the library (file names, paths) is ever sent to the LLM: it only sees `text`."""
+        from .query_agent import validate_plan
+        from .textsearch import LexicalIndex, fuse_lists, rank_lists
+
+        t0 = time.perf_counter()
+        text = " ".join(str(text or "").split())
+        if not text:
+            raise ValueError("type what you are looking for first")
+        lib = self.libraries.get(library)
+        idx = next(iter(lib.indexes.values()), None) if lib else None
+        if idx is None:
+            raise ValueError(f"library {library!r} is not indexed yet: add a sound folder first")
+        lex = getattr(idx, "_lexical", None)
+        if lex is None:
+            lex = idx._lexical = LexicalIndex.from_paths(idx.paths)
+        note, audio = "", None
+        if self.clap is None:
+            note = ("the text model is still loading; matching file names only" if self.text_state == "loading"
+                    else "the text model is off; matching file names only")
+        else:
+            audio, why = self._clap_audio(library, idx)
+            if audio is None:
+                note = why + "; matching file names only for now"
+
+        def clap_scores(q: str):
+            if audio is None:
+                return None
+            vectors, present = audio
+            return np.where(present, vectors @ self._text_vector(q), -np.inf)
+
+        agent = self.query_agent()
+        plan_out, the_plan = None, None
+        if refine and plan is not None:
+            the_plan = validate_plan(plan)
+            plan_out = {"plan": the_plan.to_dict(), "source": "user", "ms": 0.0, "cached": False}
+        elif refine:
+            res = agent.plan(text)
+            the_plan, plan_out = res.plan, res.public()
+        else:
+            agent.prefetch(text)  # warm the plan while the user looks at the instant results
+        lists = rank_lists(lex, clap_scores, text, the_plan)
+        n = len(idx.clip_ids)
+        fused = fuse_lists(lists, n)
+        clap_raw = next((x["scores"] for x in lists if x["name"] == "clap:query"), None)
+        lexical = next((x["scores"] for x in lists if x["name"] == "lexical"), np.full(n, -np.inf))
+        ranked = np.zeros(n, dtype=bool)
+        for x in lists:
+            if x["weight"] > 0:
+                ranked |= np.isfinite(x["scores"])
+        order = np.argsort(-fused, kind="stable")
+        top = order[ranked[order]][: max(1, int(k))]
+        results = []
+        for r, i in enumerate(top):
+            h = {"rank": r + 1, "id": int(i), "name": Path(idx.paths[i]).name, "path": idx.paths[i],
+                 "project": idx.projects[i], "score": float(fused[i]), "lexical": bool(np.isfinite(lexical[i]))}
+            if clap_raw is not None and np.isfinite(clap_raw[i]):
+                h["clap_score"] = float(clap_raw[i])
+            results.append(h)
+        out = {
+            "library": library, "query": text, "stage": "refined" if refine else "instant", "results": results,
+            "searched": n, "lists": [x["name"] for x in lists], "folders": lib.folders,
+            "agent": agent.name, "ms": round(1000 * (time.perf_counter() - t0), 1),
+        }
+        if plan_out is not None:
+            out["plan"] = plan_out
+        if note:
+            out["note"] = note
         return out
 
     def library_file(self, library: str, i: int) -> Path:
@@ -748,6 +901,7 @@ class AppState:
             "boot": dict(self.boot),
             "text_state": self.text_state,
             "text_error": self.text_error,
+            "agent": {"backend": self.query_agent().name, "error": self.agent_error},
             "needs": self.needs(),
             "settings": self.public_settings(),
             "home": str(self.home) if self.home is not None else None,
@@ -984,11 +1138,23 @@ def make_handler(state: AppState):
                     if not audio:
                         raise ValueError("record or choose an imitation first")
                     load_engine(wait=False)  # 503 while the boot thread is still importing torch
+                    text = body.get("text") or ""
+                    hint, hint_source = state.voice_hint(text) if body.get("hint_agent") and text.strip() else (text, "")
                     out = state.search(
                         body.get("library") or state.default_library(), body.get("model") or None, audio,
-                        body.get("text") or "", int(body.get("k") or 10),
+                        hint, int(body.get("k") or 10),
                     )
+                    if hint != text:
+                        out["hint_rewrite"] = {"from": text, "to": hint, "source": hint_source}
                     return self._json(out)
+                if url.path == "/api/text-search":
+                    plan = body.get("plan")
+                    if plan is not None and not isinstance(plan, dict):
+                        raise ValueError("plan must be a JSON object")
+                    return self._json(state.text_search(
+                        body.get("library") or state.default_library(), body.get("text") or "",
+                        int(body.get("k") or 30), refine=bool(body.get("refine")), plan=plan,
+                    ))
                 if url.path == "/api/pick-folder":
                     return self._json({"path": state.pick_folder(str(body.get("title") or "Choose a folder"))})
                 if url.path == "/api/models/import":

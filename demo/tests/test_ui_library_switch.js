@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../src/vocalocate_demo/ui/app.js'), 'utf8');
 const context = vm.createContext({ console, setTimeout, clearTimeout,
-  document: { querySelector: () => ({ hidden: false }) } });
+  document: { querySelector: () => ({ hidden: false, lastChild: { textContent: "" } }) } });
 const withoutBoot = source.replace(/\nboot\(\);\s*$/, '\n');
 assert.notEqual(withoutBoot, source, 'app.js must end with boot(); so the test can skip it');
 vm.runInContext(withoutBoot, context);

@@ -6,6 +6,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const MAX_REC_SEC = 15;
 const PREVIEW_SEC = 5;
 const HINT_DEBOUNCE_MS = 300;
+const TEXT_DEBOUNCE_MS = 200;
 const POLL_BUSY_MS = 1000;
 const POLL_IDLE_MS = 6000;
 const HEALTH_MS = 1500;
@@ -37,6 +38,10 @@ const S = {
   fallback: {},         // context -> true when the path text field is shown
   confirmRemove: null,
   sweepDone: false,
+  // Text search (see "text search" below): the box's text, its debounce timer, a counter that
+  // makes the newest request win, the plan shown for the current text, and whether it is being edited.
+  text: "", textT: null, textTok: 0, tplan: null, tedit: false, trefining: false,
+  tshown: "",           // library + text of the text results on screen
 };
 
 // ---------------------------------------------------------------- small utilities
@@ -202,13 +207,20 @@ function applyStatus(st) {
   if (S.restartNotice === "booting" && st.boot && st.boot.state === "ready") { S.restartNotice = false; showNotice(""); }
   const textNow = textReady(), textBefore = prev ? prev.text_state === "ready" || (prev.text && !prev.text_state) : false;
   // A rescan may complete before the first poll, so also track requests explicitly.
-  let refreshSearch = false;
+  let refreshSearch = false, refreshText = false;
   for (const name of S.rescans) if (!st.libraries.some((lib) => lib.name === name)) S.rescans.delete(name);
   for (const lib of st.libraries) {
     if (!S.rescans.has(lib.name) || (lib.state !== "ready" && lib.state !== "error")) continue;
     if (lib.state === "ready" && lib.name === S.lib && S.query && !canSearch()) continue;
     S.rescans.delete(lib.name);
     if (lib.name === S.lib && lib.state === "ready" && S.query && canSearch()) refreshSearch = true;
+    if (lib.name === S.lib && lib.state === "ready" && textMode()) refreshText = true;
+  }
+  if (refreshText) {
+    // Text results carry ids (positions) in the old index: re-run the text search on the new one,
+    // and drop the selection, since the same id may now name another file.
+    S.sel = -1;
+    textSearch(false);
   }
   if (refreshSearch) {
     // The query hasn't changed, but its candidate index has; bypass signature deduplication.
@@ -689,6 +701,7 @@ function setAudioQuery(samples, rate, label) {
   const wav = encodeWav(samples, rate);
   releaseQuery();
   stopPlayback();
+  leaveTextForVoice();
   S.query = {
     kind: "audio", b64: toBase64(wav), samples, label,
     url: URL.createObjectURL(new Blob([wav], { type: "audio/wav" })),
@@ -906,6 +919,7 @@ async function chooseExample(ex) {
   releaseQuery();
   stopPlayback();
   showNotice("");
+  leaveTextForVoice();
   const q = { kind: "example", exampleId: ex.id, url: `/api/example/${ex.id}`, label: ex.name.replace(/\.wav$/i, ""), samples: null };
   S.query = q;
   if (ex.hint && S.status.text_state !== "off" && S.status.text_state !== "error") { S.hint = ex.hint; $("#hint").value = ex.hint; renderChips(); }
@@ -935,9 +949,10 @@ function selectLibrary(name) {
   clearResults();
   if (S.query) requestSearch();
   else showNotice("");
+  textSearch(false); // a typed text search follows the library (a no-op when the box is empty)
 }
 function requestSearch() {
-  if (!S.query) return;
+  if (!S.query || textMode()) return; // text results are on screen; the voice search resumes when the box is cleared
   if (!canSearch()) {
     const lib = currentLib();
     if (lib && lib.state === "error") {
@@ -967,14 +982,19 @@ async function doSearch() {
   const q = S.query, lib = currentLib(), model = effModel(lib);
   const generation = S.selectionGeneration;
   const text = textReady() ? S.hint.trim() : "";
-  const body = { library: lib.name, model, text, k: K };
+  // hint_agent: the engine shortens a sentence-long hint to a few words and says so (hint_rewrite).
+  const body = { library: lib.name, model, text, k: K, hint_agent: true };
   if (q.kind === "example") body.example = q.exampleId; else body.audio = q.b64;
-  $("#r-busy").hidden = false;
+  showBusy("Searching");
   try {
     const res = await api("/api/search", { body });
-    // When another search is queued, never flash the superseded result in the UI.
-    if (!S.pending && generation === S.selectionGeneration && S.query === q) {
+    // When another search is queued, never flash the superseded result in the UI; nor a voice
+    // result that lands after the user switched library or switched to text search.
+    if (!S.pending && generation === S.selectionGeneration && S.query === q && !textMode()) {
       showNotice("");
+      const rw = $("#hint-rewrite");
+      rw.hidden = !res.hint_rewrite;
+      if (res.hint_rewrite) rw.textContent = `Using hint “${res.hint_rewrite.to}” from your sentence.`;
       S.results = res;
       S.resultsQuery = q;
       S.lastSig = JSON.stringify([q.kind, q.exampleId, q.b64 && q.b64.length, q.url, lib.name, model, text]);
@@ -1002,6 +1022,158 @@ function clearResults() {
   $("#r-sum").textContent = "";
   renderEmpty();
 }
+function showBusy(label) { const b = $("#r-busy"); b.lastChild.textContent = label; b.hidden = false; }
+
+// ---------------------------------------------------------------- text search (stage 1 instant, stage 2 refined)
+// Mode rule: while the "Describe the sound" box has text, the list shows text results and voice
+// searches are held (requestSearch returns). Recording, loading a file or choosing a demo imitation
+// empties the box and goes back to voice results; emptying the box by hand does too (re-searching
+// with the take, or showing the empty state when there is none). The LLM never blocks the first
+// results: every debounced keystroke sends the instant search, and the refined one replaces it
+// in place when it lands, unless something newer was asked for since (S.textTok).
+function textMode() { return !!S.text.trim(); }
+function textKey() { return S.lib + "\n" + S.text.trim(); }
+// Enter: refine what is on screen, but never skip the instant stage for text not shown yet.
+function submitText() { textSearch(S.tshown === textKey()); }
+// The box is empty again: re-show voice results only if text results replaced them.
+function exitText() { if (S.results && S.results.stage) leaveText(); else resetText(); }
+function scheduleText() {
+  clearTimeout(S.textT);
+  if (!textMode()) return exitText();
+  // The plan on screen belongs to the old text.
+  S.tplan = null; S.tedit = false; S.trefining = false;
+  renderPlan();
+  S.textT = setTimeout(() => textSearch(false), TEXT_DEBOUNCE_MS);
+}
+async function textSearch(refine, plan) {
+  clearTimeout(S.textT);
+  const text = S.text.trim();
+  if (!text) return;
+  const lib = currentLib();
+  if (!lib) return setErr("#t-err", "Add a library first: open Libraries at the top right.");
+  const tok = ++S.textTok;
+  const body = { library: lib.name, text, k: K, refine };
+  if (plan) body.plan = plan;
+  // While refining, a plan (or the plan editor) already on screen stays until the new one lands.
+  if (refine) { S.trefining = true; if (!S.tplan) renderPlan(); }
+  showBusy(refine ? "Refining" : "Searching");
+  try {
+    const res = await api("/api/text-search", { body });
+    if (tok !== S.textTok) return; // superseded: newer text, a newer refine, or back to voice
+    setErr("#t-err", "");
+    const hadFocus = $("#r-list").contains(document.activeElement);
+    const keep = S.results && S.results.results[S.sel];
+    S.results = res;
+    S.resultsQuery = null;
+    S.tshown = lib.name + "\n" + text;
+    S.sel = keep ? res.results.findIndex((h) => h.id === keep.id) : -1;
+    const note = $("#t-note");
+    note.hidden = !res.note;
+    note.textContent = res.note ? sentence(res.note) : "";
+    renderResults();
+    if (hadFocus && S.sel >= 0) syncSel(true);
+    const n = res.results.length;
+    if (!refine) {
+      announce(n ? `${plural(n, "match")} for “${text}”. Refining…` : `Nothing matches “${text}” yet. Refining…`);
+      return textSearch(true); // stage 2; its reply replaces these rows in place
+    }
+    S.trefining = false; S.tplan = res.plan; S.tedit = false;
+    renderPlan();
+    if (plan) $("#t-edit-btn").focus();
+    announce(`Refined by ${planBy(res.plan)}: ${plural(n, "match")}.`);
+  } catch (e) {
+    if (tok !== S.textTok) return;
+    S.trefining = false;
+    if (!S.tplan) renderPlan();
+    if (e.offline) return goOffline();
+    if (e.missing) return dropTextSearch();
+    setErr("#t-err", e.message);
+  } finally {
+    if (tok === S.textTok) $("#r-busy").hidden = true;
+  }
+}
+// Empty the box and forget text results; the caller decides what the list shows next.
+function resetText() {
+  clearTimeout(S.textT);
+  S.textTok++;
+  S.text = ""; S.tshown = "";
+  $("#tq").value = "";
+  S.tplan = null; S.tedit = false; S.trefining = false;
+  renderPlan();
+  setErr("#t-err", "");
+  $("#t-note").hidden = true;
+  if (!S.inflight) $("#r-busy").hidden = true;
+}
+// The box was emptied by hand: back to the take's results, or the empty state.
+function leaveText() {
+  resetText();
+  clearResults();
+  requestSearch();
+}
+// A new imitation is about to search: drop text mode without re-searching the old take.
+function leaveTextForVoice() {
+  if (!textMode()) return;
+  resetText();
+  clearResults();
+}
+function dropTextSearch() {
+  S.missing.add("text-search");
+  $("#tsearch").hidden = true;
+  leaveText();
+  announce("This version of the engine can't search by text. Voice search still works.");
+}
+function planBy(p) { return p.source === "user" ? "your plan" : p.source.startsWith("llm:") ? p.source.slice(4) : "rules"; }
+function planSource(p) {
+  if (p.source === "user") return "your edit";
+  if (p.source.startsWith("llm:")) return `LLM rewrite (${p.source.slice(4)})`;
+  return p.source === "fallback" ? "built-in rules (fallback)" : "built-in rules";
+}
+function splitList(s, sep) { return s.split(sep).map((x) => x.trim()).filter(Boolean); }
+// The plan is rebuilt only when a text reply lands or the user edits it, never from render() (polls
+// would wipe a half-typed edit).
+function renderPlan() {
+  const box = $("#t-plan");
+  const p = S.tplan;
+  box.hidden = !p && !S.trefining;
+  if (!p) {
+    box.replaceChildren(el("p", { class: "note" }, S.trefining ? "Working out better keywords…" : ""));
+    return;
+  }
+  if (S.tedit) return box.replaceChildren(planEditor(p));
+  const plan = p.plan;
+  const seg = (label, list, sep) => (list.length ? [el("span", { class: "dim" }, label + " "), list.join(sep)] : null);
+  const segs = [seg("Searched for:", plan.captions, "; "), seg("keywords:", plan.keywords, ", "), seg("excluding:", plan.negative, ", ")].filter(Boolean);
+  box.replaceChildren(
+    el("p", { class: "t-plan-text" }, segs.flatMap((s, i) => (i ? [" · ", ...s] : s))),
+    el("div", { class: "t-plan-meta" },
+      el("span", { class: "note" }, `${planSource(p)} · ${fmt(p.ms, 0)} ms${p.cached ? " · cached" : ""}`),
+      el("button", {
+        type: "button", class: "btn ghost small", id: "t-edit-btn", "aria-label": "Edit the search plan",
+        onclick: () => { S.tedit = true; renderPlan(); $("#te-cap").focus(); },
+      }, "Edit")),
+    p.error ? el("p", { class: "note t-plan-err" }, `The language model wasn't used: ${sentence(p.error)}`) : null);
+}
+function planEditor(p) {
+  const plan = p.plan;
+  const cap = el("textarea", { id: "te-cap", rows: "3", spellcheck: "false" });
+  cap.value = plan.captions.join("\n");
+  const kw = el("input", { id: "te-kw", type: "text", autocomplete: "off", spellcheck: "false", value: plan.keywords.join(", ") });
+  const neg = el("input", { id: "te-neg", type: "text", autocomplete: "off", spellcheck: "false", value: plan.negative.join(", ") });
+  return el("form", {
+    class: "t-edit", "aria-label": "Edit the search plan",
+    onsubmit: (e) => {
+      e.preventDefault();
+      textSearch(true, { captions: splitList(cap.value, "\n"), keywords: splitList(kw.value, ","), negative: splitList(neg.value, ","), hint: plan.hint });
+    },
+    onkeydown: (e) => { if (e.key === "Escape") { S.tedit = false; renderPlan(); $("#t-edit-btn").focus(); } },
+  },
+  el("label", { for: "te-cap" }, "Describe the sound, one description per line"), cap,
+  el("label", { for: "te-kw" }, "File name keywords, comma-separated"), kw,
+  el("label", { for: "te-neg" }, "Leave out, comma-separated"), neg,
+  el("div", { class: "t-edit-acts" },
+    el("button", { type: "submit", class: "btn primary small" }, "Search with this plan"),
+    el("button", { type: "button", class: "btn ghost small", onclick: () => { S.tedit = false; renderPlan(); $("#t-edit-btn").focus(); } }, "Cancel")));
+}
 
 // ---------------------------------------------------------------- results
 function renderEmpty() {
@@ -1027,6 +1199,7 @@ function renderEmpty() {
     el("p", {}, `Searching ${lib.files != null ? plural(lib.files, "file") + " in " : ""}${lib.name}.`),
     el("dl", { class: "keys" },
       el("dt", {}, el("kbd", {}, "Space")), el("dd", {}, "Record, then stop to search"),
+      S.missing.has("text-search") ? null : [el("dt", {}, "Type"), el("dd", {}, "Or describe the sound in words, above")],
       el("dt", {}, el("kbd", {}, "↑"), " ", el("kbd", {}, "↓")), el("dd", {}, "Move through matches and hear each one"),
       el("dt", {}, el("kbd", {}, "Enter")), el("dd", {}, "Play or stop the selected match"),
       el("dt", {}, "Drag"), el("dd", {}, "Pull a row into your editor or a folder")));
@@ -1050,13 +1223,15 @@ function renderResults() {
     el("b", { class: "num" }, String(r.results.length)), ` of ${plural(r.searched, "file")} in ${r.library}`,
     folders > 1 ? `, ${folders} folders` : "",
     el("span", { class: "ms", title: stageTitle(r.timings) }, `, ${r.ms < 1 ? "under 1" : fmt(r.ms, 0)} ms`),
-    r.text && r.text_ignored ? el("span", { class: "hint-ignored", title: sentence(r.text_ignored) },
-      `, hint ignored: text model ${hintState()}`)
-      : r.text ? el("span", {}, `, hint “${r.text}”`) : "",
-    `, ${shortModel(r.model_label || modelLabel(r.model))}`);
+    ...(r.stage ? [`, “${r.query}”, `, el("span", { class: "stage " + r.stage }, r.stage === "refined" ? `refined by ${planBy(r.plan)}` : "instant")]
+      : [r.text && r.text_ignored ? el("span", { class: "hint-ignored", title: sentence(r.text_ignored) },
+        `, hint ignored: text model ${hintState()}`)
+        : r.text ? el("span", {}, `, hint “${r.text}”`) : "",
+      `, ${shortModel(r.model_label || modelLabel(r.model))}`]));
   const list = $("#r-list");
   if (!r.results.length) {
-    list.replaceChildren(el("li", { class: "r-foot" }, "No matches in this library. Try a longer or more exaggerated imitation."));
+    list.replaceChildren(el("li", { class: "r-foot" }, r.stage ? "No matches in this library. Try other words, or describe the sound itself."
+      : "No matches in this library. Try a longer or more exaggerated imitation."));
     return;
   }
   const scores = r.results.map((x) => x.score);
@@ -1109,11 +1284,18 @@ function resultRow(h, i, library, rel) {
   el("div", { class: "r-main" },
     el("div", { class: "r-name", title: h.name }, h.name),
     el("div", { class: "r-where" }, el("span", { class: "proj" }, folder), el("span", { class: "path", title: h.path }, shownDir(h.path, folder)))),
-  el("div", { class: "score", title: h.text_score != null ? `voice ${fmt(h.voice_score, 3)}, text ${fmt(h.text_score, 3)}` : `similarity ${fmt(h.score, 3)}` },
+  el("div", { class: "score", title: scoreTitle(h) },
     el("div", { class: "meter", "aria-hidden": "true" }, el("i", { style: `width:${lit * 9}px` })),
     el("b", {}, fmt(h.score, 3))),
   el("div", { class: "r-acts" }, acts));
   return row;
+}
+// Text results (they carry `lexical`) have no voice score: say what the fused score is made of.
+function scoreTitle(h) {
+  if (h.lexical != null) {
+    return [`fused ${fmt(h.score, 3)}`, h.clap_score != null ? `sound match ${fmt(h.clap_score, 3)}` : null, h.lexical ? "file name matches" : null].filter(Boolean).join(", ");
+  }
+  return h.text_score != null ? `voice ${fmt(h.voice_score, 3)}, text ${fmt(h.text_score, 3)}` : `similarity ${fmt(h.score, 3)}`;
 }
 // Parent location of the file, minus the folder name already shown beside it.
 function shownDir(path, folder) {
@@ -1342,7 +1524,22 @@ function bind() {
   $("#take-play").addEventListener("click", () => S.query && play("query", S.query.url));
   $("#take-clear").addEventListener("click", () => {
     stopPlayback(); releaseQuery(); S.query = null; S.waiting = false;
-    showNotice(""); syncExamples(); renderTake(); clearResults();
+    showNotice(""); syncExamples(); renderTake();
+    $("#hint-rewrite").hidden = true;
+    if (!textMode()) clearResults(); // text results stay on screen
+  });
+  const tq = $("#tq");
+  tq.addEventListener("input", (e) => { S.text = e.target.value; setErr("#t-err", ""); scheduleText(); });
+  tq.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); submitText(); }
+    else if (e.key === "Escape") {
+      // First Escape empties the box (back to voice results), the next one leaves it.
+      if (tq.value) { exitText(); announce("Text search cleared."); } else tq.blur();
+    } else if (e.key === "ArrowDown" && S.results && S.results.results.length) {
+      e.preventDefault(); // like Spotlight: down from the box goes into the matches
+      select(0);
+      previewSel();
+    }
   });
   $("#file-in").addEventListener("change", (e) => { handleFile(e.target.files[0]); e.target.value = ""; });
   $("#hint").addEventListener("input", (e) => { S.hint = e.target.value; renderChips(); scheduleHint(); });

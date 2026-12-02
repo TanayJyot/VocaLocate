@@ -6,7 +6,7 @@ const vm = require("vm");
 
 const source = fs.readFileSync(path.join(__dirname, "../src/vocalocate_demo/ui/app.js"), "utf8");
 const context = vm.createContext({ console, setTimeout, clearTimeout,
-  document: { querySelector: () => ({ hidden: false }) } });
+  document: { querySelector: () => ({ hidden: false, lastChild: { textContent: "" } }) } });
 vm.runInContext(source.replace(/\nboot\(\);\s*$/, "\n"), context);
 vm.runInContext(`
   render = () => {};

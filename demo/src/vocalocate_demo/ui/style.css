@@ -505,3 +505,24 @@ input[type="text"]:disabled { opacity: 0.5; cursor: not-allowed; }
   .pad.on { box-shadow: 0 0 0 2px var(--rec-wash); }
 }
 .hint-ignored { color: var(--ink-dim); font-style: italic; }
+
+/* ---------------------------------------------------------------- text search (above the matches) */
+.tsearch { margin-bottom: 16px; }
+.tsearch .dim { font: 400 var(--t-sm)/1.3 var(--f-ui); margin-left: 6px; }
+#tq { min-height: 48px; font-size: var(--t-md); }
+textarea {
+  width: 100%; padding: 10px 12px; resize: vertical; font: inherit;
+  border: 1px solid var(--rule); border-radius: var(--r1);
+  background: var(--bg); color: var(--ink);
+}
+textarea:hover { border-color: var(--ink-faint); }
+textarea:focus-visible { outline-offset: 0; border-color: var(--signal-ink); }
+.t-plan { padding: 8px 12px; border-left: 2px solid var(--signal-line); background: var(--panel); border-radius: 0 var(--r1) var(--r1) 0; }
+.t-plan-text { margin: 0; font-size: var(--t-sm); overflow-wrap: anywhere; }
+.t-plan-meta { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.t-plan-err { font-style: italic; }
+.t-edit { display: grid; gap: 6px; padding: 4px 0; }
+.t-edit label { font: 500 var(--t-sm)/1.3 var(--f-display); }
+.t-edit-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.stage { color: var(--ink); }
+.stage.refined { color: var(--signal-ink); }

@@ -87,6 +87,7 @@
           <label for="hint">Hint <span class="dim">optional, re-ranks as you type</span></label>
           <input id="hint" type="text" autocomplete="off" spellcheck="false" placeholder="metallic, distant, short…">
           <div id="chips" class="chips" aria-label="Hint suggestions"></div>
+          <p id="hint-rewrite" class="note" hidden></p>
           <p id="hint-note" class="note" hidden></p>
         </div>
 
@@ -105,6 +106,13 @@
       </section>
 
       <section class="results" aria-labelledby="r-title">
+        <div class="field tsearch" id="tsearch" role="search">
+          <label for="tq">Describe the sound <span class="dim">no recording needed; Enter refines it with an LLM rewrite</span></label>
+          <input id="tq" type="text" autocomplete="off" spellcheck="false" aria-describedby="t-note" placeholder="the whoosh when a sword swings past, no music">
+          <p id="t-note" class="note" hidden></p>
+          <p id="t-err" class="error" role="alert" hidden></p>
+          <div id="t-plan" class="t-plan" hidden></div>
+        </div>
         <div class="r-head">
           <h2 id="r-title">Matches</h2>
           <p id="r-sum" class="r-sum"></p>

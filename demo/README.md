@@ -139,6 +139,192 @@ model present in the order `shared`, `metadata` (B), `retrieval` (A), `baseline`
 default, so a recipe folder opens on the shared model. The lake only holds the user's library
 index, so it can be a fresh folder.
 
+## Text search and the LLM query-rewriting workflow
+
+You can also search the library by typing, with no imitation at all ("the whoosh when a sword
+swings past, no music"). This is the generative part of the project: a language model rewrites the
+request into the queries the two retrievers understand. Two pieces of course feedback shaped it:
+add a generative component, and do not be slower than a Spotlight bar. So **the LLM never blocks
+the first results**.
+
+**Two stages** (`textsearch.py`, `POST /api/text-search`, contract in `APP_CONTRACT.md`):
+
+1. *Instant* (every debounced keystroke). The raw text goes to two retrievers, and their rankings are
+   merged with Reciprocal Rank Fusion (RRF, k = 60). One retriever is BM25 over the tokens of each
+   file name and its two parent folders; SFX libraries are usually named descriptively. The other is
+   CLAP text-to-audio, using the library's cached CLAP audio embeddings. No LLM call is made here;
+   the request only starts planning the query in the background.
+2. *Refined* (sent automatically once the instant results are on screen). The LLM rewrite's plan
+   adds 2-4 CLAP-style captions, each its own ranking. Its file-name keywords, with synonyms and
+   onomatopoeia, are added to the BM25 query. Its negative terms enter as down-weighted lists
+   (weight -0.5). Everything is fused with RRF, and the UI swaps the refined results in place. It
+   also shows the plan ("Searched for: ..."), which the user can edit and re-run.
+
+**The query-rewriting workflow** (`query_agent.py`; the code calls it the "query agent") asks the model for a JSON plan
+`{captions, keywords, negative, hint}`. How the output is shaped depends on the backend:
+* `anthropic`: Claude structured outputs (`output_config.format` with the plan's JSON schema), so the
+  reply is schema-constrained. No forced tool call and no `temperature`: the default model, Claude
+  Haiku 5.5, rejects non-default sampling parameters with a 400, and newer Opus and Sonnet models reject
+  forced `tool_choice`, so structured outputs is the mechanism that works across current models.
+* `openai`: the JSON schema as `response_format` (`json_schema`, strict). The output is
+  schema-constrained only if the server honours that field. We have not tested this against a real
+  server; the adapter is tested against a fake one.
+* `local`: **prompting only, not constrained decoding.** The model gets the schema in the system
+  prompt plus one worked example, and its reply is prefilled with `{`. Nothing stops it from writing
+  an invalid plan (the 0.5B model does, for 87 of 1,000 CAPTDURE captions even after the retry).
+
+So only the API backends get true schema-constrained output. Every reply, from every backend, is
+validated against the schema afterwards. A reply that is not a valid plan is retried once, with
+the validation error (transport errors are not retried). The plan is cached per query (LRU). Any
+error, or the hard timeout (`VOCALOCATE_LLM_TIMEOUT`, default 8 s), falls back to
+a deterministic **rules** plan: stopwords stripped, negations ("no music") turned into negative
+terms, and a small sound-synonym lexicon. A call that times out still finishes in the background
+and fills the cache.
+
+Backends are chosen by environment variables only; no host or key lives in the repo:
+
+| `VOCALOCATE_LLM_BACKEND` | what it uses | settings |
+|---|---|---|
+| `openai` (default if `VOCALOCATE_LLM_URL` is set) | any OpenAI-compatible `/v1/chat/completions`: Ollama, vLLM, LM Studio, llama.cpp | `VOCALOCATE_LLM_URL` (base URL ending in `/v1`), `VOCALOCATE_LLM_MODEL`, `VOCALOCATE_LLM_KEY` |
+| `anthropic` (only when set explicitly) | Claude Messages API | `ANTHROPIC_API_KEY`, `VOCALOCATE_ANTHROPIC_MODEL` (default `claude-haiku-5-5`) |
+| `local` | a Hugging Face instruct model run with transformers, loaded on first use | `VOCALOCATE_LOCAL_LLM` (default `Qwen/Qwen2.5-0.5B-Instruct`), `VOCALOCATE_LLM_DEVICE` (`cpu` default, `cuda`, `auto`) |
+| `rules` (default otherwise) | no model | none |
+
+**Privacy.** The product promise is that audio and libraries never leave the device, and the rewrite
+keeps it. The only thing sent to a model is the text the user typed into the search box (or a
+sentence-long voice-search hint), with a fixed system prompt and one worked example; on a retry, also
+the validation error about the model's own reply. File names, folder names, paths and audio are never
+sent: the plan is made from the typed text alone, and retrieval over the library runs afterwards, on
+this machine. A test plants a marker in the library's file and folder names and checks every request
+body (`test_only_the_typed_text_ever_reaches_a_remote_llm`). Nothing is sent anywhere unless a backend
+is configured. `rules` and `local` never use the network to plan, although `local` downloads its model
+weights from Hugging Face on first use. `openai` sends the typed text to the URL you give it, which
+can be a server on your own machine. `anthropic` sends it to the Claude API and is never switched on
+just because an `ANTHROPIC_API_KEY` happens to be set.
+
+Voice search uses the rewrite too. When the hint typed next to an imitation is a sentence (more than
+three words, including a stopword or a negation), `/api/search` with `hint_agent: true` replaces it with the plan's short `hint`. That is
+a cached LLM plan if one exists, else the rules rewrite, so the voice search never waits for a model
+either.
+
+*Workflow, not agent.* This is an LLM query-rewriting **workflow**, not an autonomous agent (the
+distinction from the course's Week 4). It makes one structured call per query: the model does not
+choose tools, loop or observe results, and the retrieval steps around it are fixed code. Only the
+identifiers keep the course feedback's word "agent" (`query_agent.py`, `QueryAgent`, the `agent` JSON
+field). Making it a true agent (letting the model see the first results and re-plan) is the obvious next
+step. It would cost one more LLM round trip, which the latency numbers below show is only
+affordable on a GPU.
+
+### Does the LLM help? (human-written queries; `demo/results/text_agent/`)
+
+`python scripts/eval_text_agent.py plans|eval|latency` reproduces everything (the exact commands are in
+the script's docstring). Every query is written by a person: the 50 ESC-50 class labels, and the
+CAPTDURE crowd captions (written in Japanese; we use the English translations that ship with the
+dataset). The LLMs only rewrite the queries. Planners:
+* `rules`
+* Qwen2.5-Instruct 0.5B, 1.5B and 3B.
+
+The quality plans were generated greedily on the GPU in fp16. The same weights in fp32 on the CPU give
+the identical plan for 46/50 (0.5B) and 49/50 (1.5B) ESC-50 labels. 95% CIs are percentile
+bootstrap over queries, and differences are paired against the raw query.
+
+| ESC-50, 50 labels x 2,000 clips | mAP | R@1 | nDCG@10 | mAP diff vs raw [95% CI] |
+|---|---|---|---|---|
+| raw label -> CLAP | **0.869** | 0.92 | 0.911 | - |
+| "the sound of a {label}" -> CLAP | 0.809 | 0.90 | 0.897 | -0.060 [-0.101, -0.017] |
+| rules plan, raw + captions, RRF | 0.857 | 0.92 | 0.912 | -0.012 [-0.040, +0.012] |
+| Qwen 0.5B plan, raw + captions, RRF | 0.771 | 0.92 | 0.856 | -0.098 [-0.152, -0.046] |
+| Qwen 1.5B plan, raw + captions, RRF | 0.826 | 0.94 | 0.907 | -0.043 [-0.088, -0.001] |
+| Qwen 3B plan, raw + captions, RRF | 0.789 | 0.84 | 0.858 | -0.080 [-0.136, -0.025] |
+| Qwen 3B plan, captions only | 0.699 | 0.80 | 0.784 | -0.170 [-0.248, -0.095] |
+
+| CAPTDURE, same 1,000 captions x 1,044 clips | MRR | R@10 | nDCG@10 | class R@1 | MRR diff vs raw [95% CI] |
+|---|---|---|---|---|---|
+| raw caption -> CLAP (= `benchmark-text`) | 0.053 | 0.110 | 0.190 | 0.448 | - |
+| file-name BM25 only | 0.023 | 0.041 | 0.123 | 0.324 | -0.030 [-0.040, -0.020] |
+| stage 1: CLAP + BM25, RRF | 0.057 | 0.117 | 0.208 | 0.502 | +0.004 [-0.002, +0.010] |
+| refined, rules plan | **0.062** | **0.128** | **0.211** | **0.515** | +0.009 [-0.000, +0.018] |
+| refined, Qwen 0.5B plan | 0.055 | 0.119 | 0.196 | 0.476 | +0.002 [-0.007, +0.011] |
+| refined, Qwen 1.5B plan | 0.053 | 0.125 | 0.205 | 0.496 | +0.000 [-0.007, +0.008] |
+| refined, Qwen 3B plan | 0.055 | 0.114 | 0.198 | 0.494 | +0.002 [-0.007, +0.011] |
+
+On all 4,902 CAPTDURE captions, Qwen 1.5B's refined search is +0.002 MRR [-0.001, +0.005] over the
+raw query; with its captions alone it is -0.007 [-0.011, -0.003]. The raw row reproduces our earlier `vocalocate-demo benchmark-text` run on CAPTDURE exactly (a local
+output, `runs_real/bench_text_captdure.txt`, not in the repository)
+(MRR 0.052, R@10 0.112, nDCG@10 0.195). Stage 1 is +0.003 MRR [+0.001, +0.006], and the refined
+rules-plan search is +0.005 [+0.002, +0.009] with class R@1 0.454 -> 0.525. Both gains are small, but
+their intervals exclude zero.
+
+Two caveats on these numbers:
+* **ESC-50 may be partly in CLAP's training data.** ESC-50 clips come from Freesound, which is in
+  LAION-Audio-630K (see `text.py`). The absolute ESC-50 numbers may therefore be optimistic. The
+  paired comparisons between query rewrites over the same clips still hold.
+* **The rules lexicon contains some CAPTDURE class words** (clock, door, keyboard, knock, tap, water). The
+  refined rules row is therefore partly a fit of the lexicon to this benchmark, so the hybrid claim
+  below rests on stage 1, which uses no lexicon.
+
+What this says, honestly:
+* **The LLM rewrite does not improve retrieval on these benchmarks; on ESC-50 it hurts.** A clean
+  class label such as "dog" is already the ideal CLAP query. Replacing it with paraphrases (the 3B
+  model's "a woof from a canine") moves away from CLAP's training captions, and the captions-only
+  rows show the damage. Keeping the raw query in the fusion limits it. Weighting the raw query as
+  much as all the captions together (an ablation in `results.md`) halves the loss for 0.5B and 3B
+  (-0.098 -> -0.044, -0.080 -> -0.040 mAP) but barely changes it for 1.5B (-0.043 -> -0.039).
+* **Model size does not rescue it.** 1.5B is the least harmful on ESC-50 and 3B is not better than
+  1.5B. On CAPTDURE no LLM planner differs from the raw query by more than the CI. The 0.5B model also
+  produced 87 plans out of 1,000 that were still invalid after one retry. They fell back to rules,
+  which is the fallback working as designed.
+* **What helps is the hybrid**, i.e. file names fused with CLAP by RRF. Stage 1, which uses no
+  lexicon and no LLM, gives +0.003 MRR [+0.001, +0.006] and lifts class R@1 from 0.45 to 0.51 on all
+  4,902 captions. CAPTDURE's file names name the class (`microwave/...`), so BM25 cannot find the
+  exact take, only the class. In a real SFX library with descriptive names this signal is stronger,
+  and these benchmarks cannot measure it.
+* **RRF vs score fusion (ablation; paired CIs in `results.md`).** Over the same CLAP lists, a mean
+  of per-query z-scored cosines beats RRF on ESC-50 for every planner, by +0.018 to +0.028 mAP (all
+  CIs exclude zero). On CAPTDURE the two tie, with differences of at most +0.002 MRR inside the CI.
+  RRF stays in the app because it also has to fuse BM25, whose scores are on an unrelated scale and
+  undefined for non-matching files. A better design suggested by this ablation: z-fuse the CLAP
+  lists into one list first, then RRF that list with BM25.
+* Neither benchmark has what the rewrite is for: vague or compositional requests ("the whoosh when a
+  sword swings past, no music") over files named in a different vocabulary. A human-written benchmark
+  of such requests over a descriptively named library would be the right test; we have none, and
+  we did not let an LLM write one.
+
+### Latency (`demo/results/text_agent/latency.md`)
+
+The figures below are for 60 queries run one at a time on a laptop (20-thread CPU, RTX 3070 Ti
+Laptop 8 GB, fp16 on the GPU), with a library of 1,044 clips. **Latency on this laptop is not stable
+from run to run.** We measured three times: once before the final review fixes, then twice on the
+final code (they do not change the planners, and add well under 1 ms to the retrieval stages). Each
+cell gives the range over the three runs, as low-high. Identical code differed by up to 3x between
+runs, with GPU and CPU rows moving independently (thermal and background load on a laptop, on mains
+power). `latency.md` and `latency.json` hold the latest run, and `latency_run1.md` holds the other
+run on the final code; the first run is in git history.
+
+| stage or planner | p50 | p95 |
+|---|---|---|
+| stage 1, instant (CLAP text encoder on CPU + BM25 + RRF) | **23-56 ms** | **33-78 ms** |
+| refine retrieval once a plan exists (captions embedded + RRF) | 24-62 ms | 37-80 ms |
+| plan: rules | < 0.1 ms | < 0.1 ms |
+| plan: Qwen2.5 0.5B, GPU | 2.1-5.8 s | 3.1-10.4 s |
+| plan: Qwen2.5 1.5B, GPU | 2.4-6.1 s | 3.7-9.2 s |
+| plan: Qwen2.5 3B, GPU | 3.5-10.4 s | 5.7-12.2 s |
+| plan: Qwen2.5 0.5B, CPU (the reproducible default for `local`) | 3.4-7.2 s | 5.0-10.5 s |
+| plan: Qwen2.5 1.5B, CPU | 8.3-15.2 s | 11.4-19.4 s |
+
+Stage 1 stayed under the 50 ms target in two of the three runs (p50 29 ms and 23 ms) and missed it
+in the slowest (56 ms). Even then it stayed far below the LLM, which costs seconds on this hardware
+in every run. That gap is exactly why the LLM never blocks the first results.
+
+With the default 8 s timeout, some CPU 0.5B plans fall back to the rules plan (the slowest ones, and
+the first, which includes the model load). The CPU 1.5B model falls back for most queries (p50 above
+8 s in every run), so raise `VOCALOCATE_LLM_TIMEOUT` if you use it. A call that falls back still
+finishes in the background and is cached.
+
+A local server with a GPU (llama.cpp, vLLM) or a hosted model via the `openai` or `anthropic`
+backends is the practical way to get sub-second plans. We could not reach either during the
+evaluation, so those adapters are tested only against fake servers.
+
 ## Latency
 
 People judge a search box against Spotlight, so we measure the query path the app actually runs:
