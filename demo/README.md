@@ -587,6 +587,13 @@ any source already in a lake. For example, VimSketch after
 `vocalocate-pipeline ingest-dataset --source vimsketch`, with
 `--frames 1000` for its 10-second clips.
 
+## Offline fusion calibration
+
+With the demo's `text` dependencies installed, run
+`python -m vocalocate_demo.fusion_calibration.calibrate_fusion` to select a voice/text weight on validation recordings and evaluate it on held-out recordings.
+Both phases use a saved voice checkpoint and a local CLAP snapshot directory.
+See the [calibration guide](src/vocalocate_demo/fusion_calibration/README.md) for the manifest requirements and commands.
+
 ## Results
 
 All runs: 5 seeds (490–494) on an RTX 3070 Laptop GPU, `--sweep` (mining settings tuned on
