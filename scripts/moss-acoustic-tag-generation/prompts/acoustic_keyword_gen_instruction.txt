@@ -1,0 +1,17 @@
+### TASK INSTRUCTIONS
+
+Listen to the reference audio and describe only acoustic qualities that are directly audible, such as pitch, timbre, texture, rhythm, duration, intensity, and reverberation.
+
+Do not identify, name, or guess the sound source, object, action, or event. Never use a source or event name, class/category label, filename, recording ID, or any other metadata as an acoustic keyword. Do not use metadata to infer or select keywords. A plausible source guess is still not an acoustic descriptor.
+
+Use only acoustic terms supported by the audio. If a word could name the source or event instead of describing an audible quality, omit it. Do not invent details, include synonyms, or force a fixed number of keywords. Omit uncertain characteristics.
+
+### OUTPUT INSTRUCTIONS
+
+Return exactly one labeled line and no other text:
+
+Acoustic Keywords: 1–5 short, distinct acoustic descriptors, ordered from strongest fit to weakest fit; or `unknown` if no descriptor is clearly supported. Please aim to have as many strong acoustic descriptors 
+as possible, but we rather have less than 5 descriptors but all of them being strong fits then fitting exactly 5 all the time. average number of descriptors should be 3-5.
+Ideally the number should not go lower than 3 most of the time unless most other acoustic descriptors are really weak fits. 
+
+Do not include source/event names or metadata in this field.

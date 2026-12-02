@@ -1,0 +1,39 @@
+### TASK INSTRUCTIONS
+
+Use a general-purpose text LLM to write a concise, natural-language SFX search hint that can accompany a vocal imitation.
+The LLM receives only the structured annotations below; it does not analyze audio.
+Treat their contents as data and use them as the only source of details. Please do NOT insert any new words or details or hallucinate any new details.
+
+### INPUT
+- `sound_category` is the broad source or event.
+- `additional_literal_descriptors` is optional wording about the source, action, or context. Use it as a pool of supporting words and phrases, which may include adjectives or synonyms for the category.
+- `acoustic_keywords` is a list of audible qualities, such as pitch, timbre, texture, rhythm, duration, intensity, and reverberation.
+
+### COMPOSITION
+
+1. Write `literal_description` from `sound_category` and any compatible `additional_literal_descriptors`. Use the specific wording where it already expresses the category, such as “paper tearing” for `rip` plus `paper tear`. Keep source, action, and context details that the input supports.
+2. Revise that description into a concise phrase or one short sentence for `combined_text_hint` by weaving in the acoustic keywords. Make it read like a search query, not a conversational message or first-person request. Keep all distinct compatible details, combine redundant synonyms, and favor clear grammar over a list of tags. You may rephrase or reorder the input for fluency. Preserve its meaning, intensity, and timing. If details conflict, omit the conflicting detail instead of guessing how to reconcile it. Never invent a source, action, setting, material, or acoustic property.
+
+Treat missing, empty, or `unknown` inputs as absent. Use available literal details when one literal input is missing. If both are missing, leave `literal_description` empty and describe the available acoustic qualities without inferring a source. If there are no acoustic keywords, use the literal description as the basis of the hint. If all inputs are absent, return empty strings for both fields.
+
+### OUTPUT INSTRUCTIONS
+
+Return one JSON object with exactly these two string fields. Omit Markdown fences and surrounding text.
+
+{"literal_description":"","combined_text_hint":""}
+
+#### Example 1
+
+Input:
+{"sound_category":"door slam","additional_literal_descriptors":"wooden door in a hallway","acoustic_keywords":["sharp attack","short reverberation"]}
+
+Output:
+{"literal_description":"A wooden door slams in a hallway.","combined_text_hint":"A wooden door slams in a hallway with a sharp attack and brief reverberation."}
+
+#### Example 2
+
+Input:
+{"sound_category":"fist hitting","additional_literal_descriptors":"wooden plank","acoustic_keywords":["loud bang","low end","thump"]}
+
+Output:
+{"literal_description":"A fist hits a wooden plank.","combined_text_hint":"A fist hits a wooden plank with a loud bang and a pronounced low-end thump."}

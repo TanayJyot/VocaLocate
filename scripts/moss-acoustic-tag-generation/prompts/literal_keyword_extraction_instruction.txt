@@ -1,0 +1,56 @@
+## TASK INSTRUCTIONS
+
+The output has three display columns:
+
+- **Sound category:** the broad literal class or event name supplied by the dataset.
+- **Additional literal descriptors:** more specific source wording that adds detail beyond the Sound category, when available.
+- **Literal phrase:** the full normalized phrase from the source, including any category wording that appears in that phrase. Use the normalized category when no separate phrase is available.
+
+Use only the structured text fields specified below. Do not analyze audio, generate semantic content, add synonyms or acoustic claims, or include unsupported words. IDs and paths are locators only: do not look them up or infer descriptions from them.
+
+### QVIM
+
+- Use `Class` for **Sound category**.
+- Extract the clear human-readable wording from the basename of the reference `Items` filename. Ignore extensions, obvious numeric IDs or counters, opaque codes, and the directory path. Preserve the wording and word order. Do not expand abbreviations or guess their meaning.
+- For **Additional literal descriptors**, select one useful, contiguous span of the extracted filename wording that does not repeat the Sound category. If no such span is available, use an empty string.
+- For **Literal phrase**, use the full extracted filename wording in its original order after normalization. If no clear filename wording is available, use the normalized Sound category.
+- If the class and filename wording conflict or are ambiguous, preserve each in its own column and add a short review note. Do not resolve the conflict by guessing.
+
+For example, `Class: Rain` and `Items: R22-23-Rain Falls Hard on Cement.wav` yield category `rain`, additional descriptors `falls hard on cement`, and literal phrase `rain falls hard on cement`.
+
+For example, `Class: Rip` and `Items: PAPRRip_Paper Tear Light Slow 3_PSE_BR-C_fd20o.wav` yield category `rip`, additional descriptors `paper tear light slow`, and literal phrase `paper tear light slow`.
+
+### ESC-50-Voice
+
+- Use `category` for **Sound category**. Normalize underscores to spaces.
+- The current paired-manifest fields provide no **Additional literal descriptors**; use an empty string.
+- **Literal phrase** is the normalized category.
+- Treat `voice_file`, `sfx_file`, `recording_id`, and `imitator_id` as locators or identifiers only. Do not read descriptions from filenames, look up IDs, or infer extra wording.
+
+For example, `category: keyboard_typing` yields category and literal phrase `keyboard typing`, with no additional descriptors.
+
+### Normalization and provenance
+
+Split CamelCase words, replace underscores and hyphens with spaces, and lowercase the selected wording. Keep the selected source words and their order. In `provenance`, record the exact source field and the exact supporting raw value or filename substring. Use an empty `review_note` when there is no ambiguity or conflict; otherwise give a concise note.
+
+### OUTPUT INSTRUCTIONS
+
+Return exactly one valid JSON object with the keys and value types shown below. Omit Markdown fences and surrounding text.
+
+```json
+{
+  "sound_category": "normalized source wording or empty string",
+  "additional_literal_descriptors": "normalized source wording or empty string",
+  "literal_phrase": "normalized source wording or empty string",
+  "provenance": {
+    "sound_category": {
+      "source_field": "exact input field name",
+      "source_text": "exact supporting raw value"
+    },
+    "additional_literal_descriptors": null
+  },
+  "review_note": "short note or empty string"
+}
+```
+
+For each nonempty `sound_category` or `additional_literal_descriptors` value, use a provenance object containing `source_field` and `source_text`. Use the exact input field name, such as `Class`, `Items`, or `category`. For an empty value, set its provenance to `null`.
