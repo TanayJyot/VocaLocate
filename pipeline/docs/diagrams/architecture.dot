@@ -9,7 +9,7 @@ digraph G {
     vim   [label="VimSketch / Vocal\nImitation Set"];
     qvim  [label="QVIM DEV set\n(held-out benchmark)"];
     esc   [label="ESC-50, CAPTDURE\n(stand-in library, text test)"];
-    team  [label="Team recordings\n+ text hints (CSV)"];
+    team  [label="Team recordings\n+ text hints (CSV)\nsupported, not collected", style="rounded,dashed", fontcolor="#7d8794"];
   }
   lib   [label="User's SFX folders\n(stay on device;\nsame code runs locally)", fillcolor="#eef3f8", color="#c5d3e0"];
 
@@ -42,12 +42,15 @@ digraph G {
     label="Consumers"; style="rounded,filled"; fillcolor="#eef3f8"; color="#c5d3e0";
     train [label="Fine-tuning on Modal GPUs\nMobileNetV3 (PyTorch)\n→ S3 models bucket"];
     evalb [label="Evaluation\nMRR on QVIM DEV"];
-    idx   [label="Search index\nFAISS (planned)"];
+    gate  [label="Promotion gate\nQVIM DEV MRR >= 0.273\n→ model_card.json + fusion.json"];
+    idx   [label="Voice search (app)\nbrute-force cosine over\ncached embeddings (NumPy)"];
+    clap  [label="CLAP text search\nfused with voice (α)"];
+    llm   [label="text search + LLM query rewrite\n(feat/llm-query-agent)", style="rounded,dashed"];
   }
 
   orch [label="Orchestration: Step Functions runs each stage as an ECS Fargate task; EventBridge starts it\non team uploads and on schedules. Failures alert by email (SNS). All of it is Terraform (infra/), dev + prod.\nLineage: pipeline_runs table (run_id, counts, config fingerprint)", shape=note, fillcolor="#fffbe6", color="#c9b458", fontsize=10];
 
-  vim -> ing; qvim -> ing; esc -> ing; team -> ing;
+  vim -> ing; qvim -> ing; esc -> ing; team -> ing [style=dashed];
   lib -> scan;
   ing -> bronze; scan -> bronze;
   bronze -> clean -> silver;
@@ -55,6 +58,8 @@ digraph G {
   feat -> gold; split -> gold;
   gold -> wh; silver -> wh [style=dashed];
   wh -> train; wh -> evalb; wh -> idx;
+  train -> gate; evalb -> gate; gate -> idx [label="models"];
+  clap -> idx; llm -> clap [style=dashed];
   {rank=same; orch; bronze}
   orch -> bronze [style=invis];
 }

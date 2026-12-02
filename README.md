@@ -10,6 +10,17 @@ imitating it with their voice ("pshhh", "bonk"), optionally adding a short text 
 the search model, the AWS infrastructure that runs it, and the model experiments and local search
 app built on top.
 
+## Non-functional requirements
+
+| Requirement | Target | How it is met or checked |
+| --- | --- | --- |
+| Privacy | Audio never leaves the device | The app indexes the user's folders and embeds voice queries locally; its server listens on `127.0.0.1` by default. AWS holds only public research datasets and trained models |
+| Latency | Warm voice search p95 under 150 ms on a laptop CPU | A target. Search is brute-force cosine over cached embeddings, with no index service. Measured on a separate branch |
+| Cost | AWS under $50/month; about $25 per training sweep | An AWS Budgets alert fires at 80% of actual and 100% of forecast spend ([`infra/bootstrap/main.tf`](infra/bootstrap/main.tf)). GPU training runs on Modal |
+| Reproducibility | Any result can be rerun from the repo | Seeded splits and training (3 seeds per reported number), a config fingerprint in `pipeline_runs`, and results tables in [`demo/README.md`](demo/README.md) |
+| Model quality | No model reaches the app below the bar | `vocalocate-promote` requires QVIM DEV MRR of at least 0.273, and no drop of 0.01 or more from the promoted model. It writes a `model_card.json` ([`demo/results/promotion/`](demo/results/promotion)) |
+| Reliability / DR | Prod can be destroyed and rebuilt | Data is replicated to a backup stack in another region, and the infrastructure is rebuilt from Terraform. The drill is in [`infra/disaster-recovery.md`](infra/disaster-recovery.md) |
+
 ## Code coverage
 
 <!-- coverage:start -->

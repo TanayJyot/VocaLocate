@@ -1,0 +1,99 @@
+{
+  "name": "shared",
+  "model_version": "vimsketch-recipe-shared-492",
+  "checkpoint": {
+    "file": "shared.pt",
+    "source_file": "shared.pt",
+    "sha256": "5b29595b9fe136a29cd85b88b06797ed9c5a5a640b358c105f480e9ae278a3ce"
+  },
+  "git_commit": "2a6b9e971024f5c47845d397a8599e23fde80242",
+  "date": "2026-11-30",
+  "seed": 492,
+  "training_recipe": {
+    "recipe": {
+      "name": "shared",
+      "shared": true,
+      "augment": true,
+      "negatives": "none",
+      "margin": 0.6,
+      "triplet_weight": 1.0,
+      "n_cands": 2,
+      "pool_size": 20,
+      "min_shared_tags": 2,
+      "excluded_match": "related",
+      "remine_every": 5,
+      "epochs": 30,
+      "lr_max": 0.0002,
+      "lr_min": 5e-05,
+      "warmup_epochs": 1,
+      "weight_decay": 0.0001,
+      "tau": 0.07,
+      "learn_tau": false,
+      "amp": true
+    },
+    "train": {
+      "frames": 1000,
+      "encoder": "mobilenetv3",
+      "pretrained": "mn10_as",
+      "dim": 128,
+      "width": 16,
+      "batch_size": 64,
+      "epochs": 30,
+      "lr": 0.0003,
+      "tau": 0.07,
+      "ft_epochs": 12,
+      "ft_lr": 5e-05,
+      "triplet_margin": 0.2,
+      "triplet_weight": 1.0,
+      "freq_mask": 16,
+      "seed": 492
+    }
+  },
+  "dataset": {
+    "trained_on": "vimsketch",
+    "benchmark": "qvim_dev",
+    "split": "test",
+    "n_queries": 969,
+    "n_candidates": 119
+  },
+  "metrics": {
+    "n_queries": 969,
+    "n_candidates": 119,
+    "recall@1": 0.1434468524251806,
+    "recall@5": 0.43550051599587203,
+    "recall@10": 0.6057791537667698,
+    "mrr": 0.2823331335232421,
+    "fine_mrr": 0.5255458908709683,
+    "ndcg@10": 0.3823755107865351
+  },
+  "gate": {
+    "metric": "mrr",
+    "threshold": 0.273,
+    "tie_margin": 0.01,
+    "previous": null,
+    "comparison": "none",
+    "checks": [
+      {
+        "check": "checkpoint chosen on validation, not on the benchmark",
+        "passed": true,
+        "detail": "vimsketch-recipe-shared-492"
+      },
+      {
+        "check": "benchmark has queries",
+        "passed": true,
+        "detail": "969 queries"
+      },
+      {
+        "check": "mrr >= threshold",
+        "passed": true,
+        "detail": "0.2823 vs 0.2730"
+      }
+    ],
+    "passed": true
+  },
+  "fusion": {
+    "alpha": 0.5,
+    "tuned": false,
+    "note": "source 'vimsketch' has no text hints in the warehouse, so alpha cannot be tuned; alpha = 0.5 is the app's default, recorded explicitly"
+  }
+}

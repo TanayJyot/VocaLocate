@@ -510,6 +510,24 @@ All on the same pipeline, the same cleaned queries and the same test sets:
   A recipe folder has no `fusion.json`, so the app uses α = 0.5 until `recipe-text` is run for
   the VimSketch models.
 
+**The rule as a gate.** `vocalocate-promote` (or `python -m vocalocate_demo.promote`) applies this
+rule before a model reaches the app. It refuses a checkpoint selected on the benchmark
+(`*.benchsel.pt`), scores the candidate on QVIM DEV with `evaluate_split`, and requires an MRR of at
+least 0.273, the challenge's published baseline. It also fails a model that is 0.01 or more worse
+than the promoted model already in the target. A model that passes is copied, through the
+pipeline's sync helper, to a local folder or an `s3://` prefix, together with its `model_card.json`
+and `fusion.json`. A model that fails exits with code 1 and is not copied.
+
+```bash
+vocalocate-promote runs_vim/models/vimsketch/recipe-492/shared.pt --lake runs_vim/lake \
+  --target lake/models/installed --date 2026-11-30 --trained-on vimsketch \
+  --alpha-source vimsketch --record-dir results/promotion
+```
+
+`--alpha-source <source with text hints>` tunes α on that source's validation split. Without it, or
+when the source has no hints (VimSketch and QVIM have none), α = 0.5 is written explicitly with the
+reason. The run for the shipped model is in [`results/promotion/`](results/promotion/).
+
 ## Same-class negatives: the Fine-grained Vocal Imitation Set
 
 None of the negatives above can be "another recording of the same class" whose wrongness we know:

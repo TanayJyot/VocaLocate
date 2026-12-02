@@ -26,6 +26,8 @@ onnx = ["onnxruntime>=1.16"]
 
 [project.scripts]
 vocalocate-demo = "vocalocate_demo.cli:main"
+# The model promotion gate (CD: model serving): score, gate, write model_card.json, copy if it passes.
+vocalocate-promote = "vocalocate_demo.promote:main"
 
 [project.gui-scripts]
 # The desktop app: starts the backend in the background (single instance) and opens the app window.

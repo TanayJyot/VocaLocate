@@ -1,0 +1,8 @@
+{
+  "alpha": {
+    "shared": 0.5
+  },
+  "notes": {
+    "shared": "source 'vimsketch' has no text hints in the warehouse, so alpha cannot be tuned; alpha = 0.5 is the app's default, recorded explicitly"
+  }
+}
