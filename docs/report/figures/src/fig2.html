@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body { margin: 0; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #333; }
+  #fig { position: relative; width: 980px; height: 532px; background: #fff; }
+  #wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 5; pointer-events: none; }
+  .lbl { font-size: 11.5px; fill: #444; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+  .num { font-size: 12px; fill: #444; }
+  .region { position: absolute; border: 1.6px dashed #a9a9a9; }
+  .vpc { position: absolute; border: 1.6px solid #8c8c8c; background: #fff; }
+  .subnet { position: absolute; background: #f1f6e9; border: 1px solid #cfe0b8; }
+  .hdr { position: absolute; left: 6px; top: 5px; font-size: 13.5px; color: #555; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .hdr i { display: inline-block; width: 18px; height: 18px; border-radius: 2px; }
+  .svc { position: absolute; width: 120px; text-align: center; font-size: 12.5px; line-height: 1.2; z-index: 6; }
+  .svc .ic { width: 46px; height: 46px; margin: 0 auto 4px; border-radius: 6px; color: #fff; font-weight: bold;
+             font-size: 13px; display: flex; align-items: center; justify-content: center; }
+  .svc small { display: block; font-size: 10.5px; color: #666; }
+  .ext { position: absolute; border: 1.3px solid #9a9a9a; border-radius: 4px; background: #fff; text-align: center;
+         font-size: 12.5px; padding: 6px; box-sizing: border-box; line-height: 1.25; z-index: 6; }
+  .ext small { display: block; font-size: 10.5px; color: #666; }
+  .ep { position: absolute; width: 24px; height: 24px; border-radius: 50%; border: 2.5px solid #8c4fff; background: #fff; z-index: 7; }
+  .ep::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 2px solid #8c4fff; }
+  .eplbl { position: absolute; font-size: 11px; color: #6b3fd0; text-align: center; z-index: 7; }
+  .dot { position: absolute; width: 1px; height: 1px; }
+</style></head>
+<body>
+<div id="fig">
+  <svg id="wires"><defs></defs></svg>
+
+  <!-- outside, left -->
+  <div class="ext" id="laptop" style="left:8px; top:64px; width:156px; height:58px;">Team laptop<small>sync datasets to raw,<br>upload recordings.csv</small></div>
+  <div class="ext" id="gha" style="left:8px; top:206px; width:156px; height:58px;">GitHub Actions<small>build + push image,<br>terraform test (OIDC)</small></div>
+
+  <!-- region / VPC / subnet -->
+  <div class="region" style="left:186px; top:12px; width:580px; height:512px;">
+    <div class="hdr"><i style="border:1.5px solid #888;"></i>AWS ca-central-1 · prod <span style="font-size:11.5px;color:#777">(dev uses the same Terraform module)</span></div>
+  </div>
+  <div class="vpc" style="left:206px; top:304px; width:330px; height:200px;">
+    <div class="hdr"><i style="border:1.5px solid #888; background:#f4f4f4"></i>VPC <span style="font-size:11.5px;color:#777">· outbound only, no NAT</span></div>
+  </div>
+  <div class="subnet" style="left:222px; top:338px; width:298px; height:152px;">
+    <div class="hdr" style="color:#3c7a17"><i style="background:#7aa116"></i>Public subnets</div>
+  </div>
+
+  <!-- services, row 1: event-driven orchestration -->
+  <div class="svc" style="left:200px; top:60px;"><div class="ic" id="raw" style="background:#3f8624">S3</div>raw bucket<small>datasets as downloaded</small></div>
+  <div class="svc" style="left:344px; top:60px;"><div class="ic" id="evb" style="background:#e7157b">EB</div>EventBridge<small>upload rule +<br>weekly schedule</small></div>
+  <div class="svc" style="left:488px; top:60px;"><div class="ic" id="sfn" style="background:#e7157b">SFN</div>Step Functions<small>Ingest → LoadWarehouse<br>→ Report → Catalog</small></div>
+  <div class="svc" style="left:634px; top:60px;"><div class="ic" id="glue" style="background:#8c4fff">Glue</div>Data Catalog<small>+ Athena workgroup</small></div>
+  <!-- row 2 -->
+  <div class="svc" style="left:200px; top:200px;"><div class="ic" id="ecr" style="background:#ed7100">ECR</div>pipeline image</div>
+  <div class="svc" style="left:634px; top:200px;"><div class="ic" id="cw" style="background:#e7157b">CW</div>CloudWatch<small>logs, failure alarm<br>→ SNS email</small></div>
+  <!-- VPC -->
+  <div class="svc" style="left:330px; top:380px;"><div class="ic" id="task" style="background:#ed7100">ECS</div>Fargate task<small>4 vCPU, 16 GB<br>runs the pipeline flows</small></div>
+  <div class="ep" id="ep" style="left:523px; top:392px;"></div>
+  <div class="eplbl" style="left:500px; top:364px; width:70px;">S3 gateway<br>endpoint</div>
+  <!-- buckets -->
+  <div class="svc" style="left:634px; top:330px;"><div class="ic" id="lake" style="background:#3f8624">S3</div>lake bucket<small>bronze / silver / gold,<br>DuckDB warehouse</small></div>
+  <div class="svc" style="left:634px; top:438px;"><div class="ic" id="models" style="background:#3f8624">S3</div>models bucket<small>checkpoints, results</small></div>
+  <div class="dot" id="rep" style="left:766px; top:37px;"></div>
+
+  <!-- outside, right -->
+  <div class="ext" id="backup" style="left:800px; top:12px; width:170px; height:62px; border-color:#c77; background:#fdf2f2;">AWS us-east-2 backup<small>replicas of all 3 buckets,<br>own Terraform state</small></div>
+  <div class="ext" id="modal" style="left:800px; top:260px; width:170px; height:62px; border-color:#6f8fb3; background:#eef4fb;">Modal GPU training<small>pull lake → train → publish,<br>OIDC role, no keys</small></div>
+  <div class="ext" id="app" style="left:800px; top:430px; width:170px; height:62px;">Desktop app<small>gets the release that passed<br>the promotion gate</small></div>
+</div>
+<script src="common.js"></script>
+<script>
+  link('laptop', 'raw', {from: 'r', to: 'l', label: 'upload'});
+  link('gha', 'ecr', {from: 'r', to: 'l', label: 'push'});
+  link('raw', 'evb', {label: 'object created', dy: -2});
+  link('evb', 'sfn', {});
+  link('sfn', 'glue', {label: 'crawl'});
+  link('sfn', 'cw', {from: 'r', to: 'l', ff: 0.85, via: [[628, null], [628, 223]], dash: true, label: 'on failure', labelAt: 2, dy: -2});
+  link('sfn', 'task', {from: 'l', to: 't', ff: 0.85, via: [[468, null], [468, 290], [376, 290]], label: 'RunTask', labelAt: 2});
+  link('ecr', 'task', {from: 'b', to: 'l', dash: true, elbow: 'v', label: 'image', labelAt: 1, dx: -10});
+  link('task', 'ep', {from: 'r', to: 'l'});
+  link('ep', 'lake', {from: 'r', to: 'l', tf: 0.6, label: 'read raw, write lake', dy: -8, dx: 4});
+  link('lake', 'modal', {from: 'r', to: 'l', ff: 0.3, tf: 0.3, via: [[760, null], [760, 278]], label: 'features', labelAt: 0, dx: 4, dy: -2});
+  link('modal', 'models', {from: 'l', to: 'r', ff: 0.85, tf: 0.35, via: [[782, null], [782, 454]], label: 'publish', labelAt: 1, dx: -24});
+  link('models', 'app', {from: 'r', to: 'l', ff: 0.8, tf: 0.8, label: 'promote', dy: 18});
+  link('rep', 'backup', {from: 'r', to: 'l', dash: true, tf: 0.4});
+</script>
+</body></html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body { margin: 0; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #333; }
+  #fig { position: relative; width: 980px; height: 640px; background: #fff; }
+  #wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .num { font-size: 12px; fill: #555; }
+  .lbl { font-size: 11.5px; fill: #555; }
+  .lane { position: absolute; font-weight: bold; font-size: 15px; color: #222; }
+  .stage { position: absolute; border: 1.4px solid #9a9a9a; border-radius: 14px; background: #fff;
+           text-align: center; box-sizing: border-box; padding: 8px 6px 6px; }
+  .stage h4 { margin: 0 0 6px; font-size: 14px; font-weight: normal; line-height: 1.2; }
+  .stage h4 b.blue { color: #2f6db5; } .stage h4 b.red { color: #a82424; }
+  .cyl { position: relative; margin: 0 auto; width: 104px; height: 58px; }
+  .cyl svg { position: absolute; inset: 0; }
+  .cyl span { position: absolute; left: 0; right: 0; top: 19px; font-size: 11.5px; line-height: 1.2; color: #333; }
+  .box { position: absolute; border: 1.3px solid #9a9a9a; border-radius: 3px; background: #fff; text-align: center;
+         font-size: 13px; line-height: 1.25; padding: 6px 6px; box-sizing: border-box; }
+  .box small, .stage small { display: block; font-size: 11px; color: #666; margin-top: 3px; }
+  .io { position: absolute; font-size: 13px; text-align: center; line-height: 1.25; }
+  .io small { display:block; font-size: 11px; color: #666; }
+  .rule { position: absolute; height: 3px; }
+  .tag { position: absolute; font-weight: bold; font-size: 14px; }
+  .med { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
+  .med div { font-size: 10.5px; width: 44px; }
+  .med i { display:block; margin: 0 auto 2px; width: 26px; height: 18px; border-radius: 50% / 28%; }
+</style></head>
+<body>
+<div id="fig">
+  <svg id="wires"><defs></defs></svg>
+
+  <div class="lane" style="left:14px; top:8px;">Online <span style="font-weight:normal;font-size:13px;color:#555">· on the user's machine, per query</span></div>
+  <div class="lane" style="left:14px; top:612px;">Offline <span style="font-weight:normal;font-size:13px;color:#555">· batch: AWS pipeline, Modal GPUs, local indexing</span></div>
+
+  <!-- online inputs -->
+  <div class="io" id="req" style="left:4px; top:96px; width:96px;">Voice<br>imitation<small>recorded or file,<br>up to 20 s</small></div>
+  <div class="io" id="hint" style="left:676px; top:34px; width:150px;">Text hint <small>optional, a few words</small></div>
+  <div class="io" id="typed" style="left:10px; top:248px; width:84px;">Typed<br>description<small>no recording</small></div>
+
+  <!-- online stages, row 1 (voice) -->
+  <div class="stage" id="s1" style="left:112px; top:62px; width:150px; height:130px;">
+    <h4>Clean + log-mel<br>the recording</h4>
+    <div class="cyl"><svg viewBox="0 0 104 58"><path d="M4 10 v38 a48 9 0 0 0 96 0 v-38" fill="#cfe0f3" stroke="#6f8fb3"/><ellipse cx="52" cy="10" rx="48" ry="9" fill="#e3eefa" stroke="#6f8fb3"/></svg><span>pipeline<br>cleaner</span></div>
+  </div>
+  <div class="stage" id="s2" style="left:300px; top:62px; width:150px; height:130px;">
+    <h4><b class="blue">Embed</b> the<br>imitation</h4>
+    <div class="cyl"><svg viewBox="0 0 104 58"><path d="M4 10 v38 a48 9 0 0 0 96 0 v-38" fill="#cfe0f3" stroke="#6f8fb3"/><ellipse cx="52" cy="10" rx="48" ry="9" fill="#e3eefa" stroke="#6f8fb3"/></svg><span>query tower<br>(ONNX, CPU)</span></div>
+  </div>
+  <div class="stage" id="s3" style="left:488px; top:62px; width:150px; height:130px;">
+    <h4><b class="blue">Score</b> every<br>library clip</h4>
+    <div class="cyl"><svg viewBox="0 0 104 58"><path d="M4 10 v38 a48 9 0 0 0 96 0 v-38" fill="#cfe0f3" stroke="#6f8fb3"/><ellipse cx="52" cy="10" rx="48" ry="9" fill="#e3eefa" stroke="#6f8fb3"/></svg><span>SFX index<br>(in memory)</span></div>
+  </div>
+  <div class="stage" id="s4" style="left:676px; top:62px; width:150px; height:130px;">
+    <h4><b class="red">Fuse</b> voice<br>+ text scores</h4>
+    <div class="cyl"><svg viewBox="0 0 104 58"><path d="M4 10 v38 a48 9 0 0 0 96 0 v-38" fill="#cfe0f3" stroke="#6f8fb3"/><ellipse cx="52" cy="10" rx="48" ry="9" fill="#e3eefa" stroke="#6f8fb3"/></svg><span>CLAP audio<br>matrix</span></div>
+  </div>
+  <div class="io" id="res" style="left:864px; top:106px; width:106px;">Top-k<br>results<small>warm p50 26 ms</small></div>
+
+  <!-- online row 2 (typed text search) -->
+  <div class="stage" id="t1" style="left:488px; top:222px; width:116px; height:86px;">
+    <h4>Stage 1: <b class="blue">BM25</b><br>names + CLAP</h4><small>RRF, instant</small>
+  </div>
+  <div class="stage" id="t2" style="left:676px; top:222px; width:112px; height:86px;">
+    <h4>Stage 2: <b class="red">LLM</b><br>rewrite</h4><small>optional, ≤ 8 s</small>
+  </div>
+  <div class="io" id="res2" style="left:864px; top:246px; width:106px;">Ranked<br>files</div>
+
+  <!-- divider -->
+  <div class="rule" style="left:14px; top:356px; width:952px; background:linear-gradient(90deg,#2f6db5,#2f6db5 45%,#a82424 70%,#a82424);"></div>
+  <div class="tag" style="left:14px; top:334px; color:#2f6db5;">Retrieval</div>
+  <div class="tag" style="left:868px; top:334px; color:#a82424; width:98px; text-align:right;">Fusion</div>
+
+  <!-- offline, column by column under the stage each one feeds -->
+  <div class="box" id="o1" style="left:102px; top:430px; width:170px; height:92px;">Medallion data pipeline<small>AWS Fargate, Step Functions</small>
+    <div class="med"><div><i style="background:#d9a066"></i>Bronze</div><div><i style="background:#b9bec6"></i>Silver</div><div><i style="background:#e8c34e"></i>Gold</div></div></div>
+  <div class="box" id="o3" style="left:300px; top:380px; width:150px; height:56px;">Promotion gate<small>MRR ≥ 0.273 on QVIM DEV, versioned release</small></div>
+  <div class="box" id="o2" style="left:300px; top:470px; width:150px; height:52px;">Train shared encoder<small>Modal L40S, 3 seeds</small></div>
+  <div class="box" id="o5" style="left:488px; top:470px; width:150px; height:52px;">Embed user's library<small>SFX tower, 256-clip chunks</small></div>
+  <div class="box" id="o6" style="left:676px; top:470px; width:150px; height:52px;">CLAP-embed library<small>background, after indexing</small></div>
+  <div class="box" id="o7" style="left:864px; top:464px; width:106px; height:64px;">Choose α on<br>QVIM DEV<small>fusion.json</small></div>
+
+  <div class="io" id="d1" style="left:102px; top:556px; width:170px;">VimSketch, QVIM, ESC-50<small>raw files in S3</small></div>
+  <div class="io" id="d3" style="left:488px; top:556px; width:150px;">User's SFX folders<small>never leave the machine</small></div>
+  <div class="io" id="d4" style="left:864px; top:556px; width:106px;">Paired text hints</div>
+</div>
+<script src="common.js"></script>
+<script>
+  // online flow, numbered like the course diagram
+  link('req', 's1', {});
+  link('s1', 's2', {n: 1});
+  link('s2', 's3', {n: 2});
+  link('s3', 's4', {n: 3});
+  link('s4', 'res', {n: 4});
+  link('hint', 's4', {from: 'b', to: 't'});
+  link('typed', 't1', {});
+  link('t1', 't2', {dash: true, label: 'refine'});
+  link('t2', 'res2', {});
+  link('o5', 't1', {from: 't', to: 'b', ff: 0.3, tf: 0.39, dash: true, label: 'file names', dx: -34, dy: 40});
+  // offline flow
+  link('d1', 'o1', {from: 't', to: 'b'});
+  link('o1', 'o2', {from: 'r', to: 'l', tf: 0.5, ff: 0.55});
+  link('o2', 'o3', {from: 't', to: 'b'});
+  link('o3', 'o5', {from: 'r', to: 't', tf: 0.6, elbow: 'h', label: 'model', labelAt: 0});
+  link('o5', 'o6', {});
+  link('d3', 'o5', {from: 't', to: 'b'});
+  link('d4', 'o7', {from: 't', to: 'b'});
+  // offline artifacts used online (dashed, straight up like the course diagram)
+  link('o1', 's1', {from: 't', to: 'b', dash: true, label: 'same cleaning code', dx: 0, labelAt: 0});
+  link('o3', 's2', {from: 't', to: 'b', dash: true, label: 'promoted release'});
+  link('o5', 's3', {from: 't', to: 'b', ff: 0.89, tf: 0.89, dash: true, label: 'index', dx: 22});
+  link('o6', 's4', {from: 't', to: 'b', ff: 0.8, tf: 0.8, dash: true, label: 'CLAP', dx: 20});
+  link('o7', 's4', {from: 't', to: 'b', tf: 0.95, dash: true, via: [[917, 330], [818, 330]], label: 'α', labelAt: 1});
+</script>
+</body></html>
